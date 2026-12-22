@@ -3,6 +3,7 @@
 pub(super) const AR: &[(&str, &str)] = &[
     ("1 video", "فيديو واحد"),
     ("A fast, simple video player.", "مشغّل فيديو سريع وبسيط."),
+    ("A new version is out", "صدر إصدار جديد"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "مشغّل فيديو صغير وسريع لنظام Windows، مبني بلغة Rust وواجهة Rune.",
@@ -36,6 +37,7 @@ pub(super) const AR: &[(&str, &str)] = &[
     ("Cancel download", "إلغاء التنزيل"),
     ("Cancelled", "أُلغي"),
     ("Change…", "تغيير…"),
+    ("Check for updates", "البحث عن تحديثات"),
     (
         "Check that the file still exists and you can read it.",
         "تأكد من أن الملف ما زال موجودًا وأنه يمكنك قراءته.",
@@ -191,6 +193,10 @@ pub(super) const AR: &[(&str, &str)] = &[
         "لا شيء في المكتبة يطابق «{query}».",
     ),
     ("Off", "إيقاف"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "مرة يوميًا، اسأل GitHub إن كان قد صدر إصدار أحدث من voidreel. لا يُرسَل أي شيء عنك.",
+    ),
     ("Open a link", "فتح رابط"),
     (
         "Open a video before adding subtitles",
@@ -363,6 +369,10 @@ pub(super) const AR: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "توقف التنزيل."),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "لم يطابق yt-dlp الذي تم تنزيله المجموع الاختباري المنشور، لذا حذفه voidreel.",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "yt-dlp الذي نُزّل لا يعمل.",
     ),
@@ -406,6 +416,7 @@ pub(super) const AR: &[(&str, &str)] = &[
     ("Update", "تحديث"),
     ("Update voidreel", "تحديث voidreel"),
     ("Updating voidreel…", "جارٍ تحديث voidreel…"),
+    ("Updating yt-dlp…", "جارٍ تحديث yt-dlp…"),
     ("Version and credits", "الإصدار والشكر"),
     ("Version {v}", "الإصدار {v}"),
     (
@@ -451,6 +462,14 @@ pub(super) const AR: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "تمت إزالة voidreel"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "صدر voidreel {v}. ستجد التنزيل في الإعدادات › حول.",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} جاهز للتنزيل. لديك الإصدار {current}.",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · {n} سمة من OpenCode، لكل منها نسخة فاتحة وداكنة",
     ),
@@ -462,6 +481,7 @@ pub(super) const AR: &[(&str, &str)] = &[
 pub(super) const ZH: &[(&str, &str)] = &[
     ("1 video", "1 个视频"),
     ("A fast, simple video player.", "快速、简洁的视频播放器。"),
+    ("A new version is out", "有新版本可用"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "一款小巧快速的 Windows 视频播放器，使用 Rust 和 Rune 打造。",
@@ -495,6 +515,7 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ("Cancel download", "取消下载"),
     ("Cancelled", "已取消"),
     ("Change…", "更改…"),
+    ("Check for updates", "检查更新"),
     (
         "Check that the file still exists and you can read it.",
         "请确认文件仍然存在并且可以读取。",
@@ -641,6 +662,10 @@ pub(super) const ZH: &[(&str, &str)] = &[
         "媒体库中没有与“{query}”匹配的内容。",
     ),
     ("Off", "关"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "每天询问一次 GitHub 是否有更新的 voidreel。不会发送任何关于你的信息。",
+    ),
     ("Open a link", "打开链接"),
     (
         "Open a video before adding subtitles",
@@ -810,6 +835,10 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "下载已停止。"),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "下载的 yt-dlp 与其公布的校验和不符，voidreel 已将其删除。",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "下载的 yt-dlp 无法运行。",
     ),
@@ -853,6 +882,7 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ("Update", "更新"),
     ("Update voidreel", "更新 voidreel"),
     ("Updating voidreel…", "正在更新 voidreel…"),
+    ("Updating yt-dlp…", "正在更新 yt-dlp…"),
     ("Version and credits", "版本和致谢"),
     ("Version {v}", "版本 {v}"),
     (
@@ -898,6 +928,14 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "voidreel 已移除"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "voidreel {v} 已发布。可在“设置 › 关于”中下载。",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} 可以下载了。你当前的版本是 {current}。",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · 来自 OpenCode 的 {n} 个主题，每个都有浅色和深色版本",
     ),
@@ -912,6 +950,7 @@ pub(super) const ES: &[(&str, &str)] = &[
         "A fast, simple video player.",
         "Un reproductor de vídeo rápido y sencillo.",
     ),
+    ("A new version is out", "Hay una versión nueva"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "Un reproductor de vídeo pequeño y rápido para Windows, hecho con Rust y Rune.",
@@ -951,6 +990,7 @@ pub(super) const ES: &[(&str, &str)] = &[
     ("Cancel download", "Cancelar descarga"),
     ("Cancelled", "Cancelado"),
     ("Change…", "Cambiar…"),
+    ("Check for updates", "Buscar actualizaciones"),
     (
         "Check that the file still exists and you can read it.",
         "Comprueba que el archivo sigue existiendo y que puedes leerlo.",
@@ -1115,6 +1155,10 @@ pub(super) const ES: &[(&str, &str)] = &[
         "Nada en la biblioteca coincide con «{query}».",
     ),
     ("Off", "Desactivado"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "Una vez al día, pregunta a GitHub si hay un voidreel más nuevo. No se envía nada sobre ti.",
+    ),
     ("Open a link", "Abrir un enlace"),
     (
         "Open a video before adding subtitles",
@@ -1293,6 +1337,10 @@ pub(super) const ES: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "La descarga se detuvo."),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "El yt-dlp descargado no coincidía con su suma de comprobación publicada, así que voidreel lo eliminó.",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "El yt-dlp descargado no funciona.",
     ),
@@ -1339,6 +1387,7 @@ pub(super) const ES: &[(&str, &str)] = &[
     ("Update", "Actualizar"),
     ("Update voidreel", "Actualizar voidreel"),
     ("Updating voidreel…", "Actualizando voidreel…"),
+    ("Updating yt-dlp…", "Actualizando yt-dlp…"),
     ("Version and credits", "Versión y créditos"),
     ("Version {v}", "Versión {v}"),
     (
@@ -1384,6 +1433,14 @@ pub(super) const ES: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "Se quitó voidreel"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "Ya está voidreel {v}. Lo puedes descargar en Ajustes › Acerca de.",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} está listo para descargar. Tienes la {current}.",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · {n} temas de OpenCode, cada uno con versión clara y oscura",
     ),
@@ -1397,6 +1454,10 @@ pub(super) const FR: &[(&str, &str)] = &[
     (
         "A fast, simple video player.",
         "Un lecteur vidéo rapide et simple.",
+    ),
+    (
+        "A new version is out",
+        "Une nouvelle version est disponible",
     ),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
@@ -1437,6 +1498,7 @@ pub(super) const FR: &[(&str, &str)] = &[
     ("Cancel download", "Annuler le téléchargement"),
     ("Cancelled", "Annulé"),
     ("Change…", "Modifier…"),
+    ("Check for updates", "Rechercher des mises à jour"),
     (
         "Check that the file still exists and you can read it.",
         "Vérifiez que le fichier existe toujours et que vous pouvez le lire.",
@@ -1610,6 +1672,10 @@ pub(super) const FR: &[(&str, &str)] = &[
         "Rien dans la bibliothèque ne correspond à « {query} ».",
     ),
     ("Off", "Désactivé"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "Une fois par jour, demande à GitHub si une version plus récente de voidreel est sortie. Rien vous concernant n'est envoyé.",
+    ),
     ("Open a link", "Ouvrir un lien"),
     (
         "Open a video before adding subtitles",
@@ -1791,6 +1857,10 @@ pub(super) const FR: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "Le téléchargement s’est arrêté."),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "Le yt-dlp téléchargé ne correspondait pas à sa somme de contrôle publiée, voidreel l'a donc supprimé.",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "Le yt-dlp téléchargé ne fonctionne pas.",
     ),
@@ -1837,6 +1907,7 @@ pub(super) const FR: &[(&str, &str)] = &[
     ("Update", "Mettre à jour"),
     ("Update voidreel", "Mettre à jour voidreel"),
     ("Updating voidreel…", "Mise à jour de voidreel…"),
+    ("Updating yt-dlp…", "Mise à jour de yt-dlp…"),
     ("Version and credits", "Version et crédits"),
     ("Version {v}", "Version {v}"),
     (
@@ -1885,6 +1956,14 @@ pub(super) const FR: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "voidreel a été supprimé"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "voidreel {v} est sorti. Le téléchargement est dans Réglages › À propos.",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} est prêt à être téléchargé. Vous avez la version {current}.",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · {n} thèmes d’OpenCode, chacun en version claire et sombre",
     ),
@@ -1902,6 +1981,7 @@ pub(super) const DE: &[(&str, &str)] = &[
         "A fast, simple video player.",
         "Ein schneller, einfacher Videoplayer.",
     ),
+    ("A new version is out", "Eine neue Version ist da"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "Ein kleiner, schneller Videoplayer für Windows, gebaut mit Rust und Rune.",
@@ -1944,6 +2024,7 @@ pub(super) const DE: &[(&str, &str)] = &[
     ("Cancel download", "Download abbrechen"),
     ("Cancelled", "Abgebrochen"),
     ("Change…", "Ändern…"),
+    ("Check for updates", "Nach Updates suchen"),
     (
         "Check that the file still exists and you can read it.",
         "Prüfe, ob die Datei noch existiert und lesbar ist.",
@@ -2108,6 +2189,10 @@ pub(super) const DE: &[(&str, &str)] = &[
         "Nichts in der Mediathek passt zu „{query}“.",
     ),
     ("Off", "Aus"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "Fragt einmal am Tag bei GitHub nach, ob es ein neueres voidreel gibt. Es wird nichts über dich gesendet.",
+    ),
     ("Open a link", "Link öffnen"),
     (
         "Open a video before adding subtitles",
@@ -2292,6 +2377,10 @@ pub(super) const DE: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "Der Download wurde angehalten."),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "Das heruntergeladene yt-dlp passte nicht zu seiner veröffentlichten Prüfsumme, daher hat voidreel es gelöscht.",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "Das heruntergeladene yt-dlp läuft nicht.",
     ),
@@ -2341,6 +2430,7 @@ pub(super) const DE: &[(&str, &str)] = &[
     ("Update", "Aktualisieren"),
     ("Update voidreel", "voidreel aktualisieren"),
     ("Updating voidreel…", "voidreel wird aktualisiert…"),
+    ("Updating yt-dlp…", "yt-dlp wird aktualisiert …"),
     ("Version and credits", "Version und Mitwirkende"),
     ("Version {v}", "Version {v}"),
     (
@@ -2389,6 +2479,14 @@ pub(super) const DE: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "voidreel wurde entfernt"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "voidreel {v} ist da. Den Download findest du unter Einstellungen › Info.",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} steht zum Download bereit. Du hast {current}.",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · {n} Themen von OpenCode, jeweils in Hell und Dunkel",
     ),
@@ -2403,6 +2501,7 @@ pub(super) const PT: &[(&str, &str)] = &[
         "A fast, simple video player.",
         "Um reprodutor de vídeo rápido e simples.",
     ),
+    ("A new version is out", "Há uma nova versão"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "Um reprodutor de vídeo pequeno e rápido para Windows, feito com Rust e Rune.",
@@ -2445,6 +2544,7 @@ pub(super) const PT: &[(&str, &str)] = &[
     ("Cancel download", "Cancelar download"),
     ("Cancelled", "Cancelado"),
     ("Change…", "Alterar…"),
+    ("Check for updates", "Procurar atualizações"),
     (
         "Check that the file still exists and you can read it.",
         "Verifique se o arquivo ainda existe e se você pode lê-lo.",
@@ -2612,6 +2712,10 @@ pub(super) const PT: &[(&str, &str)] = &[
         "Nada na biblioteca corresponde a “{query}”.",
     ),
     ("Off", "Desligado"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "Uma vez por dia, pergunta ao GitHub se há um voidreel mais novo. Nada sobre você é enviado.",
+    ),
     ("Open a link", "Abrir um link"),
     (
         "Open a video before adding subtitles",
@@ -2790,6 +2894,10 @@ pub(super) const PT: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "O download parou."),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "O yt-dlp baixado não correspondeu à soma de verificação publicada, então o voidreel o apagou.",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "O yt-dlp baixado não funciona.",
     ),
@@ -2836,6 +2944,7 @@ pub(super) const PT: &[(&str, &str)] = &[
     ("Update", "Atualizar"),
     ("Update voidreel", "Atualizar o voidreel"),
     ("Updating voidreel…", "Atualizando o voidreel…"),
+    ("Updating yt-dlp…", "Atualizando o yt-dlp…"),
     ("Version and credits", "Versão e créditos"),
     ("Version {v}", "Versão {v}"),
     (
@@ -2884,6 +2993,14 @@ pub(super) const PT: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "O voidreel foi removido"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "O voidreel {v} saiu. O download está em Configurações › Sobre.",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "O voidreel {v} está pronto para baixar. Você tem a {current}.",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · {n} temas do OpenCode, cada um com versão clara e escura",
     ),
@@ -2898,6 +3015,7 @@ pub(super) const RU: &[(&str, &str)] = &[
         "A fast, simple video player.",
         "Быстрый и простой видеоплеер.",
     ),
+    ("A new version is out", "Вышла новая версия"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "Маленький и быстрый видеоплеер для Windows на Rust и Rune.",
@@ -2931,6 +3049,7 @@ pub(super) const RU: &[(&str, &str)] = &[
     ("Cancel download", "Отменить загрузку"),
     ("Cancelled", "Отменено"),
     ("Change…", "Изменить…"),
+    ("Check for updates", "Проверять обновления"),
     (
         "Check that the file still exists and you can read it.",
         "Убедитесь, что файл существует и доступен для чтения.",
@@ -3089,6 +3208,10 @@ pub(super) const RU: &[(&str, &str)] = &[
         "В медиатеке нет ничего по запросу «{query}».",
     ),
     ("Off", "Выкл."),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "Раз в день спрашивать у GitHub, не вышла ли новая версия voidreel. Никаких данных о вас не отправляется.",
+    ),
     ("Open a link", "Открыть ссылку"),
     (
         "Open a video before adding subtitles",
@@ -3261,6 +3384,10 @@ pub(super) const RU: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "Загрузка остановилась."),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "Загруженный yt-dlp не совпал с опубликованной контрольной суммой, поэтому voidreel удалил его.",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "Скачанный yt-dlp не запускается.",
     ),
@@ -3304,6 +3431,7 @@ pub(super) const RU: &[(&str, &str)] = &[
     ("Update", "Обновить"),
     ("Update voidreel", "Обновление voidreel"),
     ("Updating voidreel…", "Обновление voidreel…"),
+    ("Updating yt-dlp…", "Обновление yt-dlp…"),
     ("Version and credits", "Версия и авторы"),
     ("Version {v}", "Версия {v}"),
     (
@@ -3352,6 +3480,14 @@ pub(super) const RU: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "voidreel удалён"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "Вышел voidreel {v}. Скачать можно в разделе Настройки › О программе.",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} можно скачать. У вас версия {current}.",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · тем из OpenCode: {n}, у каждой есть светлый и тёмный вариант",
     ),
@@ -3366,6 +3502,7 @@ pub(super) const JA: &[(&str, &str)] = &[
         "A fast, simple video player.",
         "軽快でシンプルな動画プレーヤー。",
     ),
+    ("A new version is out", "新しいバージョンがあります"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "Rust と Rune で作られた、Windows 向けの小さくて速い動画プレーヤー。",
@@ -3405,6 +3542,7 @@ pub(super) const JA: &[(&str, &str)] = &[
     ("Cancel download", "ダウンロードをキャンセル"),
     ("Cancelled", "キャンセルしました"),
     ("Change…", "変更…"),
+    ("Check for updates", "アップデートを確認"),
     (
         "Check that the file still exists and you can read it.",
         "ファイルがまだ存在し、読み取れることを確認してください。",
@@ -3569,6 +3707,10 @@ pub(super) const JA: &[(&str, &str)] = &[
         "ライブラリに「{query}」に一致するものはありません。",
     ),
     ("Off", "オフ"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "1 日に 1 回、新しい voidreel が出ていないか GitHub に確認します。あなたに関する情報は送信されません。",
+    ),
     ("Open a link", "リンクを開く"),
     (
         "Open a video before adding subtitles",
@@ -3747,6 +3889,10 @@ pub(super) const JA: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "ダウンロードが停止しました。"),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "ダウンロードした yt-dlp が公開されているチェックサムと一致しなかったため、voidreel が削除しました。",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "ダウンロードした yt-dlp が動きません。",
     ),
@@ -3790,6 +3936,7 @@ pub(super) const JA: &[(&str, &str)] = &[
     ("Update", "アップデート"),
     ("Update voidreel", "voidreel をアップデート"),
     ("Updating voidreel…", "voidreel をアップデートしています…"),
+    ("Updating yt-dlp…", "yt-dlp を更新しています…"),
     ("Version and credits", "バージョンとクレジット"),
     ("Version {v}", "バージョン {v}"),
     (
@@ -3838,6 +3985,14 @@ pub(super) const JA: &[(&str, &str)] = &[
     ),
     ("voidreel was removed", "voidreel を削除しました"),
     (
+        "voidreel {v} is out. Settings › About has the download.",
+        "voidreel {v} が公開されました。設定 › このアプリについて からダウンロードできます。",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} をダウンロードできます。現在のバージョンは {current} です。",
+    ),
+    (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · OpenCode の {n} 個のテーマ、それぞれライトとダーク付き",
     ),
@@ -3852,6 +4007,7 @@ pub(super) const TR: &[(&str, &str)] = &[
         "A fast, simple video player.",
         "Hızlı ve sade bir video oynatıcı.",
     ),
+    ("A new version is out", "Yeni bir sürüm çıktı"),
     (
         "A small, fast video player for Windows, built with Rust and Rune.",
         "Windows için Rust ve Rune ile yapılmış küçük ve hızlı bir video oynatıcı.",
@@ -3888,6 +4044,7 @@ pub(super) const TR: &[(&str, &str)] = &[
     ("Cancel download", "İndirmeyi iptal et"),
     ("Cancelled", "İptal edildi"),
     ("Change…", "Değiştir…"),
+    ("Check for updates", "Güncellemeleri denetle"),
     (
         "Check that the file still exists and you can read it.",
         "Dosyanın hâlâ var olduğunu ve okunabildiğini kontrol et.",
@@ -4046,6 +4203,10 @@ pub(super) const TR: &[(&str, &str)] = &[
         "Kitaplıkta “{query}” ile eşleşen bir şey yok.",
     ),
     ("Off", "Kapalı"),
+    (
+        "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
+        "Günde bir kez GitHub'a daha yeni bir voidreel çıkıp çıkmadığını sorar. Seninle ilgili hiçbir şey gönderilmez.",
+    ),
     ("Open a link", "Bağlantı aç"),
     (
         "Open a video before adding subtitles",
@@ -4218,6 +4379,10 @@ pub(super) const TR: &[(&str, &str)] = &[
     ),
     ("The download stopped.", "İndirme durdu."),
     (
+        "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        "İndirilen yt-dlp yayımlanan sağlama toplamıyla eşleşmedi, bu yüzden voidreel onu sildi.",
+    ),
+    (
         "The downloaded yt-dlp doesn't run.",
         "İndirilen yt-dlp çalışmıyor.",
     ),
@@ -4264,6 +4429,7 @@ pub(super) const TR: &[(&str, &str)] = &[
     ("Update", "Güncelle"),
     ("Update voidreel", "voidreel'i güncelle"),
     ("Updating voidreel…", "voidreel güncelleniyor…"),
+    ("Updating yt-dlp…", "yt-dlp güncelleniyor…"),
     ("Version and credits", "Sürüm ve emeği geçenler"),
     ("Version {v}", "Sürüm {v}"),
     (
@@ -4308,6 +4474,14 @@ pub(super) const TR: &[(&str, &str)] = &[
         "voidreel hâlâ açık. Kapatıp tekrar dene.",
     ),
     ("voidreel was removed", "voidreel kaldırıldı"),
+    (
+        "voidreel {v} is out. Settings › About has the download.",
+        "voidreel {v} çıktı. İndirme bağlantısı Ayarlar › Hakkında'da.",
+    ),
+    (
+        "voidreel {v} is ready to download. You have {current}.",
+        "voidreel {v} indirilmeye hazır. Sendeki sürüm {current}.",
+    ),
     (
         "{name} · {n} themes from OpenCode, each with a light and dark version",
         "{name} · OpenCode'dan {n} tema, her birinin açık ve koyu sürümü var",

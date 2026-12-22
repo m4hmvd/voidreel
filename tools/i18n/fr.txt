@@ -1,273 +1,280 @@
 1|1 vidéo
 2|Un lecteur vidéo rapide et simple.
-3|Un lecteur vidéo léger et rapide pour Windows, conçu avec Rust et Rune.
-4|Boucle A-B
-5|À propos
-6|Ajouter un dossier à la bibliothèque
-7|Ajoutez un dossier à votre bibliothèque
-8|Ajouter un dossier
-9|Ajouter un dossier…
-10|Ajouter un fichier de sous-titres…
-11|Ajouter des sous-titres
-12|Ajoute voidreel à Ouvrir avec pour les vidéos MP4, MKV, WebM et autres.
-13|Ajout de voidreel au menu Démarrer…
-14|Tous les fichiers
-15|Toutes les vidéos
-16|Supprimer aussi mes réglages
-17|Toujours au premier plan
-18|Apparence
-19|Retour à l’app
-20|Retour à la vidéo
-21|Créez votre bibliothèque
-22|Impossible d’ouvrir la vidéo
-23|Annuler
-24|Annuler le téléchargement
-25|Annulé
-26|Modifier…
-27|Vérifiez que le fichier existe toujours et que vous pouvez le lire.
-28|Vérification…
-29|Choisissez le thème de couleurs, clair ou sombre
-30|Choisir où vont les téléchargements
-31|Fermer
-32|Fermer la file
-33|Fermeture de voidreel…
-34|Jeu de couleurs
-35|Reprendre la lecture
-36|Reprendre {name}
-37|Copie de voidreel…
-38|Impossible de télécharger yt-dlp. {why}
-39|Dossier Images introuvable
-40|Impossible de lire les sous-titres de {name}
-41|Impossible d’enregistrer l’image
-42|Impossible d’enregistrer l’image : {why}
-43|Sombre
-44|Décalage {s} s
-45|Raccourci sur le bureau
-46|Détails
-47|Fermer
-48|Télécharger
-49|Téléchargement…
-50|Téléchargements
-51|Déposez des fichiers ou un dossier n’importe où dans la fenêtre, ou choisissez-les sur votre ordinateur.
-52|Déposer pour lire
-53|Tous les raccourcis clavier
-54|Quitter le plein écran
-55|Fichier
-56|Remplir
-57|Retrouvez-le dans le menu Démarrer, ou ouvrez-le maintenant.
-58|Recherche de la vidéo sur cette page…
-59|Recherche…
-60|Ajuster
-61|Dossier
-62|Suivre Windows, ou toujours utiliser la version claire ou sombre du thème.
-63|Images par seconde
-64|Plein écran
-65|Général
-66|Obtenir les outils de téléchargement
-67|Obtenir yt-dlp, nécessaire pour des sites comme YouTube
-68|Préparation de la vidéo…
-69|Préparation…
-70|Les MP4 en H.264 / AAC fonctionnent le mieux
-71|Saut des flèches et des boutons de saut. Maj+flèche saute toujours de 30 s.
-72|Installer
-73|Installer dans
-74|Installer voidreel
-75|Installer voidreel dans
-76|Installation de voidreel…
-77|S'installe pour vous seul. Aucun droit d'administrateur requis.
-78|Interface par Rune, licence MIT
-79|Aller à 0–90 %
-80|Le garder
-81|Garder l’écran allumé
-82|Garder la fenêtre au premier plan
-83|Clavier
-84|Langue
-85|Plus grand
-86|Durée
-87|Bibliothèque
-88|Clair
-89|Lien
-90|Charger les sous-titres correspondants
-91|Chargement automatique des sous-titres, taille et synchro
-92|Plus long
-93|Recherche de vidéos…
-94|Boucle depuis {from}. Appuyez de nouveau sur B pour fixer la fin
-95|Boucle désactivée
-96|Boucle {from} – {to}
-97|Fait pour regarder, pas pour attendre.
-98|Fait avec Rust
-99|Faire de voidreel votre lecteur vidéo par défaut
-100|Mini-lecteur
-101|Mode
-102|Couper le son
-103|Nom
-104|Plus récent
-105|Vidéo suivante / précédente
-106|Vidéo suivante
-107|Aucune piste audio
-108|Aucun dossier
-109|Aucun dossier pour yt-dlp.
-110|Aucun dossier pour l’instant. Ajoutez les dossiers où vous gardez vos vidéos.
-111|N’est plus au premier plan
-112|Aucun résultat
-113|Aucun réglage ne correspond
-114|Pas de sous-titres. Déposez un fichier .srt, .vtt ou .ass sur la fenêtre
-115|Aucune vidéo trouvée
-116|Vitesse normale
-117|Rien dans la bibliothèque ne correspond à « {query} ».
-118|Désactivé
-119|Ouvrir un lien
-120|Ouvrez une vidéo avant d’ajouter des sous-titres
-121|Ouvrez une vidéo pour commencer
-122|Ouvrir automatiquement un fichier .srt, .vtt ou .ass portant le même nom que la vidéo.
-123|Ouvrez plusieurs vidéos ou un dossier pour remplir la file.
-124|Ouvrir le dernier rapport de plantage
-125|Ouvrir une vidéo
-126|Ouvrir des vidéos
-127|Ouvrir les vidéos avec voidreel
-128|Ouvrir voidreel
-129|Ouvrir {name}
-130|Ouverture de la vidéo
-131|Ouvre les Applications par défaut de Windows, où vous le choisissez.
-132|Collez un lien de YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo et de la plupart des sites, ou d’un fichier vidéo ou d’un flux. Lisez-le maintenant ou téléchargez-le pour plus tard.
-133|Pause
-134|Image
-135|Ajustement de l’image
-136|Taille de l’image
-137|Image : {fit}
-138|Lire
-139|Lecture ou pause
-140|File de lecture
-141|Lire la vidéo suivante
-142|Lire {name}
-143|Lecture
-144|Position de lecture
-145|Vitesse de lecture
-146|Appuyez sur Z ou X pendant la lecture pour afficher les sous-titres 0,1 s plus tôt ou plus tard.
-147|Vidéo précédente
-148|Place voidreel sur le bureau en plus du menu Démarrer.
-149|File
-150|Lecture des vidéos… {done} sur {n}
-151|Récents
-152|Retirer
-153|Retirer de la file
-154|Supprimer voidreel ?
-155|Suppression de voidreel…
-156|Rouvrir une vidéo de plus d’une minute reprend à la dernière position.
-157|Répéter
-158|Tout répéter
-159|Sans répétition
-160|Répéter cette vidéo
-161|Répétition : tout
-162|Répétition : non
-163|Répétition : cette vidéo
-164|Revoir
-165|Reprendre là où vous en étiez
-166|Reprise, lecture auto, veille de l’écran et durée de saut
-167|Reprise à {time}. Appuyez sur Début pour recommencer
-168|Comme Windows
-169|Enregistrer les téléchargements dans
-170|Enregistrer l’image
-171|Enregistré
-172|{name} enregistré
-173|« {title} » enregistré
-174|Enregistrement de l’image…
-175|Analyser à nouveau
-176|Analyser à nouveau les dossiers
-177|Analyse… {n} vidéos trouvées
-178|Rechercher
-179|Rechercher dans les réglages
-180|Rechercher dans la bibliothèque
-181|Réglages
-182|Sections des réglages
-183|Installation
-184|L'installation n'a pas pu aboutir
-185|Raccourcis
-186|Afficher dans le dossier
-187|Sous-titres plus tôt
-188|Sous-titres plus tard
-189|Aléatoire
-190|Aléatoire désactivé
-191|Aléatoire activé
-192|Des sites comme YouTube nécessitent yt-dlp. Utilisez Obtenir les outils de téléchargement dans la fenêtre de lien (Ctrl+U).
-193|Taille
-194|Sauter 10 s
-195|Sauter 30 s
-196|Reculer
-197|Reculer / avancer
-198|Avancer
-199|Durée de saut
-200|Plus lent / plus rapide
-201|Trier par
-202|Son
-203|Vitesse
-204|Vitesse {rate}
-205|Début / fin
-206|Accueil
-207|Démarrage…
-208|Rester au-dessus des autres fenêtres. Ctrl+T bascule ; le mini-lecteur (Ctrl+M) est toujours au premier plan.
-209|Image par image
-210|Empêcher Windows de se mettre en veille ou d’assombrir l’écran pendant la lecture.
-211|Ne plus surveiller
-212|Ne plus surveiller ce dossier
-213|Arrêté à {time}
-214|Étirer
-215|Décalage des sous-titres {s} s
-216|Taille des sous-titres {size}
-217|Synchro des sous-titres
-218|Sous-titres
-219|Sous-titres désactivés
-220|Les sous-titres suivent la taille de la fenêtre, à partir de cette taille.
-221|Sous-titres : {name}
-222|Système
-223|Taille du texte
-224|Merci d'avoir regardé avec lui.
-225|Ce dossier ne contient aucune vidéo lisible par voidreel.
-226|Ce dossier n’est pas disponible
-227|Ce n’est pas un lien. Les liens commencent par http:// ou https://.
-228|Ce lien ne contient aucune vidéo lisible par voidreel.
-229|Le téléchargement s’est arrêté.
-230|Le yt-dlp téléchargé ne fonctionne pas.
-231|Le sélecteur de fichiers n’a pas pu s’ouvrir. Déposez plutôt une vidéo ici.
-232|Les dossiers que voidreel surveille
-233|Thème
-234|Thèmes d’OpenCode, licence MIT, © 2025 opencode
-235|Aucun dossier pour enregistrer les téléchargements. Choisissez-en un dans Réglages › Bibliothèque.
-236|Ces dossiers ne contiennent aucune vidéo lisible par voidreel. Ajoutez un autre dossier ou relancez l’analyse.
-237|Cela supprime voidreel, ses raccourcis et sa place dans Ouvrir avec. Vos vidéos restent où elles sont.
-238|Cela prend quelques secondes.
-239|Synchro
-240|Lecture/pause
-241|Réessayer
-242|Essayez un autre fichier ou un MP4 en H.264.
-243|Composé en Inter et OpenMono
-244|Inconnu
-245|Rétablir le son
-246|À suivre
-247|Mettre à jour
-248|Mettre à jour voidreel
-249|Mise à jour de voidreel…
-250|Version et crédits
-251|Version {v}
-252|Vidéo par Windows Media Foundation
-253|Détails de la vidéo
-254|Vidéos
-255|Les vidéos et dossiers rejoignent la file. Les sous-titres s’ajoutent à la vidéo ouverte.
-256|Vidéos et sous-titres
-257|Volume
-258|Dossiers surveillés
-259|Surveillance de {name}
-260|À la fin d’une vidéo, la file passe à la suivante.
-261|Windows n'a pas permis de supprimer voidreel. Fermez voidreel et réessayez.
-262|Windows n'a pas indiqué où vont les programmes.
-263|Oui
-264|Votre thème, votre bibliothèque, votre historique et les outils de téléchargement.
-265|voidreel s’est fermé de façon inattendue la dernière fois. Réglages › À propos contient le rapport.
-266|voidreel n'a pas pu être supprimé
-267|voidreel est prêt
-268|voidreel est encore ouvert. Fermez-le et réessayez.
-269|voidreel a été supprimé
-270|{name} · {n} thèmes d’OpenCode, chacun en version claire et sombre
-271|{n} vidéos
-272|{n} vidéos dans la bibliothèque
-273|{time} restantes
+3|Une nouvelle version est disponible
+4|Un lecteur vidéo léger et rapide pour Windows, conçu avec Rust et Rune.
+5|Boucle A-B
+6|À propos
+7|Ajouter un dossier à la bibliothèque
+8|Ajoutez un dossier à votre bibliothèque
+9|Ajouter un dossier
+10|Ajouter un dossier…
+11|Ajouter un fichier de sous-titres…
+12|Ajouter des sous-titres
+13|Ajoute voidreel à Ouvrir avec pour les vidéos MP4, MKV, WebM et autres.
+14|Ajout de voidreel au menu Démarrer…
+15|Tous les fichiers
+16|Toutes les vidéos
+17|Supprimer aussi mes réglages
+18|Toujours au premier plan
+19|Apparence
+20|Retour à l’app
+21|Retour à la vidéo
+22|Créez votre bibliothèque
+23|Impossible d’ouvrir la vidéo
+24|Annuler
+25|Annuler le téléchargement
+26|Annulé
+27|Modifier…
+28|Rechercher des mises à jour
+29|Vérifiez que le fichier existe toujours et que vous pouvez le lire.
+30|Vérification…
+31|Choisissez le thème de couleurs, clair ou sombre
+32|Choisir où vont les téléchargements
+33|Fermer
+34|Fermer la file
+35|Fermeture de voidreel…
+36|Jeu de couleurs
+37|Reprendre la lecture
+38|Reprendre {name}
+39|Copie de voidreel…
+40|Impossible de télécharger yt-dlp. {why}
+41|Dossier Images introuvable
+42|Impossible de lire les sous-titres de {name}
+43|Impossible d’enregistrer l’image
+44|Impossible d’enregistrer l’image : {why}
+45|Sombre
+46|Décalage {s} s
+47|Raccourci sur le bureau
+48|Détails
+49|Fermer
+50|Télécharger
+51|Téléchargement…
+52|Téléchargements
+53|Déposez des fichiers ou un dossier n’importe où dans la fenêtre, ou choisissez-les sur votre ordinateur.
+54|Déposer pour lire
+55|Tous les raccourcis clavier
+56|Quitter le plein écran
+57|Fichier
+58|Remplir
+59|Retrouvez-le dans le menu Démarrer, ou ouvrez-le maintenant.
+60|Recherche de la vidéo sur cette page…
+61|Recherche…
+62|Ajuster
+63|Dossier
+64|Suivre Windows, ou toujours utiliser la version claire ou sombre du thème.
+65|Images par seconde
+66|Plein écran
+67|Général
+68|Obtenir les outils de téléchargement
+69|Obtenir yt-dlp, nécessaire pour des sites comme YouTube
+70|Préparation de la vidéo…
+71|Préparation…
+72|Les MP4 en H.264 / AAC fonctionnent le mieux
+73|Saut des flèches et des boutons de saut. Maj+flèche saute toujours de 30 s.
+74|Installer
+75|Installer dans
+76|Installer voidreel
+77|Installer voidreel dans
+78|Installation de voidreel…
+79|S'installe pour vous seul. Aucun droit d'administrateur requis.
+80|Interface par Rune, licence MIT
+81|Aller à 0–90 %
+82|Le garder
+83|Garder l’écran allumé
+84|Garder la fenêtre au premier plan
+85|Clavier
+86|Langue
+87|Plus grand
+88|Durée
+89|Bibliothèque
+90|Clair
+91|Lien
+92|Charger les sous-titres correspondants
+93|Chargement automatique des sous-titres, taille et synchro
+94|Plus long
+95|Recherche de vidéos…
+96|Boucle depuis {from}. Appuyez de nouveau sur B pour fixer la fin
+97|Boucle désactivée
+98|Boucle {from} – {to}
+99|Fait pour regarder, pas pour attendre.
+100|Fait avec Rust
+101|Faire de voidreel votre lecteur vidéo par défaut
+102|Mini-lecteur
+103|Mode
+104|Couper le son
+105|Nom
+106|Plus récent
+107|Vidéo suivante / précédente
+108|Vidéo suivante
+109|Aucune piste audio
+110|Aucun dossier
+111|Aucun dossier pour yt-dlp.
+112|Aucun dossier pour l’instant. Ajoutez les dossiers où vous gardez vos vidéos.
+113|N’est plus au premier plan
+114|Aucun résultat
+115|Aucun réglage ne correspond
+116|Pas de sous-titres. Déposez un fichier .srt, .vtt ou .ass sur la fenêtre
+117|Aucune vidéo trouvée
+118|Vitesse normale
+119|Rien dans la bibliothèque ne correspond à « {query} ».
+120|Désactivé
+121|Une fois par jour, demande à GitHub si une version plus récente de voidreel est sortie. Rien vous concernant n'est envoyé.
+122|Ouvrir un lien
+123|Ouvrez une vidéo avant d’ajouter des sous-titres
+124|Ouvrez une vidéo pour commencer
+125|Ouvrir automatiquement un fichier .srt, .vtt ou .ass portant le même nom que la vidéo.
+126|Ouvrez plusieurs vidéos ou un dossier pour remplir la file.
+127|Ouvrir le dernier rapport de plantage
+128|Ouvrir une vidéo
+129|Ouvrir des vidéos
+130|Ouvrir les vidéos avec voidreel
+131|Ouvrir voidreel
+132|Ouvrir {name}
+133|Ouverture de la vidéo
+134|Ouvre les Applications par défaut de Windows, où vous le choisissez.
+135|Collez un lien de YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo et de la plupart des sites, ou d’un fichier vidéo ou d’un flux. Lisez-le maintenant ou téléchargez-le pour plus tard.
+136|Pause
+137|Image
+138|Ajustement de l’image
+139|Taille de l’image
+140|Image : {fit}
+141|Lire
+142|Lecture ou pause
+143|File de lecture
+144|Lire la vidéo suivante
+145|Lire {name}
+146|Lecture
+147|Position de lecture
+148|Vitesse de lecture
+149|Appuyez sur Z ou X pendant la lecture pour afficher les sous-titres 0,1 s plus tôt ou plus tard.
+150|Vidéo précédente
+151|Place voidreel sur le bureau en plus du menu Démarrer.
+152|File
+153|Lecture des vidéos… {done} sur {n}
+154|Récents
+155|Retirer
+156|Retirer de la file
+157|Supprimer voidreel ?
+158|Suppression de voidreel…
+159|Rouvrir une vidéo de plus d’une minute reprend à la dernière position.
+160|Répéter
+161|Tout répéter
+162|Sans répétition
+163|Répéter cette vidéo
+164|Répétition : tout
+165|Répétition : non
+166|Répétition : cette vidéo
+167|Revoir
+168|Reprendre là où vous en étiez
+169|Reprise, lecture auto, veille de l’écran et durée de saut
+170|Reprise à {time}. Appuyez sur Début pour recommencer
+171|Comme Windows
+172|Enregistrer les téléchargements dans
+173|Enregistrer l’image
+174|Enregistré
+175|{name} enregistré
+176|« {title} » enregistré
+177|Enregistrement de l’image…
+178|Analyser à nouveau
+179|Analyser à nouveau les dossiers
+180|Analyse… {n} vidéos trouvées
+181|Rechercher
+182|Rechercher dans les réglages
+183|Rechercher dans la bibliothèque
+184|Réglages
+185|Sections des réglages
+186|Installation
+187|L'installation n'a pas pu aboutir
+188|Raccourcis
+189|Afficher dans le dossier
+190|Sous-titres plus tôt
+191|Sous-titres plus tard
+192|Aléatoire
+193|Aléatoire désactivé
+194|Aléatoire activé
+195|Des sites comme YouTube nécessitent yt-dlp. Utilisez Obtenir les outils de téléchargement dans la fenêtre de lien (Ctrl+U).
+196|Taille
+197|Sauter 10 s
+198|Sauter 30 s
+199|Reculer
+200|Reculer / avancer
+201|Avancer
+202|Durée de saut
+203|Plus lent / plus rapide
+204|Trier par
+205|Son
+206|Vitesse
+207|Vitesse {rate}
+208|Début / fin
+209|Accueil
+210|Démarrage…
+211|Rester au-dessus des autres fenêtres. Ctrl+T bascule ; le mini-lecteur (Ctrl+M) est toujours au premier plan.
+212|Image par image
+213|Empêcher Windows de se mettre en veille ou d’assombrir l’écran pendant la lecture.
+214|Ne plus surveiller
+215|Ne plus surveiller ce dossier
+216|Arrêté à {time}
+217|Étirer
+218|Décalage des sous-titres {s} s
+219|Taille des sous-titres {size}
+220|Synchro des sous-titres
+221|Sous-titres
+222|Sous-titres désactivés
+223|Les sous-titres suivent la taille de la fenêtre, à partir de cette taille.
+224|Sous-titres : {name}
+225|Système
+226|Taille du texte
+227|Merci d'avoir regardé avec lui.
+228|Ce dossier ne contient aucune vidéo lisible par voidreel.
+229|Ce dossier n’est pas disponible
+230|Ce n’est pas un lien. Les liens commencent par http:// ou https://.
+231|Ce lien ne contient aucune vidéo lisible par voidreel.
+232|Le téléchargement s’est arrêté.
+233|Le yt-dlp téléchargé ne correspondait pas à sa somme de contrôle publiée, voidreel l'a donc supprimé.
+234|Le yt-dlp téléchargé ne fonctionne pas.
+235|Le sélecteur de fichiers n’a pas pu s’ouvrir. Déposez plutôt une vidéo ici.
+236|Les dossiers que voidreel surveille
+237|Thème
+238|Thèmes d’OpenCode, licence MIT, © 2025 opencode
+239|Aucun dossier pour enregistrer les téléchargements. Choisissez-en un dans Réglages › Bibliothèque.
+240|Ces dossiers ne contiennent aucune vidéo lisible par voidreel. Ajoutez un autre dossier ou relancez l’analyse.
+241|Cela supprime voidreel, ses raccourcis et sa place dans Ouvrir avec. Vos vidéos restent où elles sont.
+242|Cela prend quelques secondes.
+243|Synchro
+244|Lecture/pause
+245|Réessayer
+246|Essayez un autre fichier ou un MP4 en H.264.
+247|Composé en Inter et OpenMono
+248|Inconnu
+249|Rétablir le son
+250|À suivre
+251|Mettre à jour
+252|Mettre à jour voidreel
+253|Mise à jour de voidreel…
+254|Mise à jour de yt-dlp…
+255|Version et crédits
+256|Version {v}
+257|Vidéo par Windows Media Foundation
+258|Détails de la vidéo
+259|Vidéos
+260|Les vidéos et dossiers rejoignent la file. Les sous-titres s’ajoutent à la vidéo ouverte.
+261|Vidéos et sous-titres
+262|Volume
+263|Dossiers surveillés
+264|Surveillance de {name}
+265|À la fin d’une vidéo, la file passe à la suivante.
+266|Windows n'a pas permis de supprimer voidreel. Fermez voidreel et réessayez.
+267|Windows n'a pas indiqué où vont les programmes.
+268|Oui
+269|Votre thème, votre bibliothèque, votre historique et les outils de téléchargement.
+270|voidreel s’est fermé de façon inattendue la dernière fois. Réglages › À propos contient le rapport.
+271|voidreel n'a pas pu être supprimé
+272|voidreel est prêt
+273|voidreel est encore ouvert. Fermez-le et réessayez.
+274|voidreel a été supprimé
+275|voidreel {v} est sorti. Le téléchargement est dans Réglages › À propos.
+276|voidreel {v} est prêt à être téléchargé. Vous avez la version {current}.
+277|{name} · {n} thèmes d’OpenCode, chacun en version claire et sombre
+278|{n} vidéos
+279|{n} vidéos dans la bibliothèque
+280|{time} restantes

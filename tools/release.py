@@ -1,7 +1,7 @@
 """Builds voidreel's release files into dist/.
 
     python -P tools/release.py            # builds the release exe first
-    python -P tools/release.py --no-build # packages the exe that's already built
+    python -P tools/release.py --no-build # packages target/dist/voidreel.exe as it is
 
 Makes:
   dist/voidreel-<version>-setup.exe        the installer (voidreel.exe plus a short footer)
@@ -39,8 +39,9 @@ def sha256(path: Path) -> str:
 
 def main() -> None:
     if "--no-build" not in sys.argv:
-        subprocess.run(["cargo", "build", "--release"], cwd=ROOT, check=True)
-    exe = ROOT / "target" / "release" / "voidreel.exe"
+        # The `dist` profile is `release` plus link-time optimisation (see Cargo.toml).
+        subprocess.run(["cargo", "build", "--profile", "dist", "--locked"], cwd=ROOT, check=True)
+    exe = ROOT / "target" / "dist" / "voidreel.exe"
     app = exe.read_bytes()
     v = version()
     dist = ROOT / "dist"

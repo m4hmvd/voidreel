@@ -1,5 +1,6 @@
 1 video
 A fast, simple video player.
+A new version is out
 A small, fast video player for Windows, built with Rust and Rune.
 A-B loop
 About
@@ -24,6 +25,7 @@ Cancel
 Cancel download
 Cancelled
 Change…
+Check for updates
 Check that the file still exists and you can read it.
 Checking…
 Choose the color theme and whether it is light or dark
@@ -116,6 +118,7 @@ No videos found
 Normal speed
 Nothing in the library matches “{query}”.
 Off
+Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.
 Open a link
 Open a video before adding subtitles
 Open a video to start
@@ -227,6 +230,7 @@ That folder isn't available
 That isn't a link. Links start with http:// or https://.
 That link has no video voidreel can play.
 The download stopped.
+The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.
 The downloaded yt-dlp doesn't run.
 The file picker couldn't open. Drop a video here instead.
 The folders voidreel watches for videos
@@ -247,6 +251,7 @@ Up next
 Update
 Update voidreel
 Updating voidreel…
+Updating yt-dlp…
 Version and credits
 Version {v}
 Video by Windows Media Foundation
@@ -267,6 +272,8 @@ voidreel couldn't be removed
 voidreel is ready
 voidreel is still open. Close it and try again.
 voidreel was removed
+voidreel {v} is out. Settings › About has the download.
+voidreel {v} is ready to download. You have {current}.
 {name} · {n} themes from OpenCode, each with a light and dark version
 {n} videos
 {n} videos in the library

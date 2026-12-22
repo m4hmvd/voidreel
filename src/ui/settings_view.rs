@@ -772,6 +772,33 @@ fn shortcuts() -> El {
     )
 }
 
+/// Whether a newer voidreel is out, with its download, and the switch for looking.
+fn update_card(s: &State) -> El {
+    let mut rows = Vec::new();
+    if let Some(v) = &s.update_available {
+        rows.push(setting(
+            "setting-update",
+            t("A new version is out"),
+            tf(
+                "voidreel {v} is ready to download. You have {current}.",
+                &[("v", v), ("current", &crate::update::CURRENT)],
+            ),
+            small_button("get-update", t("Download"), t("Download")).on_press(
+                |_: &mut State, tx: &mut Tx| {
+                    let _ = tx.open_url(crate::update::RELEASES);
+                },
+            ),
+        ));
+    }
+    rows.push(setting(
+        "setting-check-updates",
+        t("Check for updates"),
+        t("Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent."),
+        switch("check_updates", t("Check for updates"), s.check_updates),
+    ));
+    col().w_full().max_w(560.0).mt(18.0).child(group(rows))
+}
+
 fn about(s: &State) -> El {
     let line = |words: String, color: Tok| {
         text(words)
@@ -825,7 +852,8 @@ fn about(s: &State) -> El {
         .child(line(
             t("Made for watching, not for waiting.").into(),
             TEXT_FAINT,
-        ));
+        ))
+        .child(update_card(s));
     if !crashed {
         return about;
     }

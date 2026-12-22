@@ -73,20 +73,70 @@ pub(crate) fn fetch_tools() -> Result<(), String> {
     if have_ytdlp() { Ok(()) } else { fetch_ytdlp() }
 }
 
-/// Downloads `url` to `target` with Windows' own curl, through a `.part` file.
-fn fetch(url: &str, target: &Path) -> Result<(), String> {
+const YTDLP_EXE: &str = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe";
+const YTDLP_SUMS: &str = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS";
+/// How long voidreel's copy of yt-dlp goes before it looks for a newer one.
+const YTDLP_CHECK_EVERY: std::time::Duration = std::time::Duration::from_secs(7 * 24 * 60 * 60);
+
+/// Windows' own curl, HTTPS only, failing on HTTP errors.
+fn curl() -> Command {
+    let mut cmd = quiet("curl.exe");
+    cmd.args([
+        "--fail",
+        "--location",
+        "--silent",
+        "--show-error",
+        "--proto",
+        "=https",
+        "--max-time",
+        "300",
+    ]);
+    cmd
+}
+
+/// Downloads `url` into memory as text.
+pub(crate) fn fetch_text(url: &str) -> Result<String, String> {
+    let out = curl()
+        .arg(url)
+        .output()
+        .map_err(|e| format!("Couldn't run curl: {e}"))?;
+    if out.status.success() {
+        Ok(String::from_utf8_lossy(&out.stdout).into_owned())
+    } else {
+        Err(String::from_utf8_lossy(&out.stderr).trim().to_owned())
+    }
+}
+
+/// The SHA-256 of a file, in lowercase hex.
+fn sha256_file(path: &Path) -> std::io::Result<String> {
+    use sha2::{Digest, Sha256};
+    let mut file = std::fs::File::open(path)?;
+    let mut hasher = Sha256::new();
+    std::io::copy(&mut file, &mut hasher)?;
+    Ok(hasher
+        .finalize()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect())
+}
+
+/// Finds `name`'s hash in a `sha256sum`-style list ("<hex>  <name>" per line).
+fn listed_hash(sums: &str, name: &str) -> Option<String> {
+    sums.lines().find_map(|line| {
+        let (hash, file) = line.trim().split_once(char::is_whitespace)?;
+        let file = file.trim_start().trim_start_matches('*');
+        (file == name && hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_hexdigit()))
+            .then(|| hash.to_ascii_lowercase())
+    })
+}
+
+/// Downloads `url` to `target` through a `.part` file, keeping it only if its SHA-256 is
+/// `expected`.
+fn fetch_verified(url: &str, target: &Path, expected: &str) -> Result<(), String> {
     let dir = target.parent().ok_or(t("No folder for yt-dlp."))?;
     std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't make {}: {e}", dir.display()))?;
     let part = target.with_extension("part");
-    let out = quiet("curl.exe")
-        .args([
-            "--fail",
-            "--location",
-            "--silent",
-            "--show-error",
-            "--proto",
-            "=https",
-        ])
+    let out = curl()
         .arg("--output")
         .arg(&part)
         .arg(url)
@@ -96,6 +146,14 @@ fn fetch(url: &str, target: &Path) -> Result<(), String> {
         let _ = std::fs::remove_file(&part);
         let why = String::from_utf8_lossy(&out.stderr).trim().to_owned();
         return Err(tf("Couldn't download yt-dlp. {why}", &[("why", &why)]));
+    }
+    let actual = sha256_file(&part).map_err(|e| format!("Couldn't read {}: {e}", part.display()));
+    if actual.as_deref() != Ok(expected) {
+        let _ = std::fs::remove_file(&part);
+        return Err(t(
+            "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.",
+        )
+        .into());
     }
     // Antivirus scans a new file right after it lands and holds it open meanwhile: retry.
     let mut renamed = std::fs::rename(&part, target);
@@ -109,19 +167,71 @@ fn fetch(url: &str, target: &Path) -> Result<(), String> {
     renamed.map_err(|e| format!("Couldn't save {}: {e}", target.display()))
 }
 
+/// The SHA-256 yt-dlp publishes for its latest `yt-dlp.exe`.
+fn latest_ytdlp_hash() -> Result<String, String> {
+    let sums = fetch_text(YTDLP_SUMS)
+        .map_err(|why| tf("Couldn't download yt-dlp. {why}", &[("why", &why)]))?;
+    listed_hash(&sums, "yt-dlp.exe").ok_or_else(|| {
+        tf(
+            "Couldn't download yt-dlp. {why}",
+            &[("why", &"SHA2-256SUMS has no yt-dlp.exe")],
+        )
+    })
+}
+
 /// Fetches the latest yt-dlp.exe from its GitHub releases into voidreel's own folder, using the
-/// `curl` that ships with Windows. Runs on the calling thread.
+/// `curl` that ships with Windows, and checks it against the SHA-256 yt-dlp publishes beside
+/// it. Runs on the calling thread.
 pub(crate) fn fetch_ytdlp() -> Result<(), String> {
     let target = own_ytdlp().ok_or("voidreel has no folder to keep yt-dlp in.")?;
-    fetch(
-        "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
-        &target,
-    )?;
+    let mut result = Err(String::new());
+    // A release landing between the two requests makes the hash and the file disagree once.
+    for _ in 0..2 {
+        result = latest_ytdlp_hash().and_then(|hash| fetch_verified(YTDLP_EXE, &target, &hash));
+        if result.is_ok() {
+            break;
+        }
+    }
+    result?;
     if have_ytdlp() {
         Ok(())
     } else {
         Err(t("The downloaded yt-dlp doesn't run.").into())
     }
+}
+
+/// Whether downloads run voidreel's own copy of yt-dlp (not `VOIDREEL_YTDLP` or one on `PATH`),
+/// which voidreel may replace.
+fn uses_own_ytdlp() -> bool {
+    std::env::var_os("VOIDREEL_YTDLP").is_none_or(|p| p.is_empty())
+        && own_ytdlp().is_some_and(|p| p.is_file())
+}
+
+/// Brings voidreel's own yt-dlp up to date. Unless `force`, does nothing when it was checked in
+/// the last week. Returns whether it was replaced. Runs on the calling thread.
+pub(crate) fn refresh_ytdlp(force: bool) -> Result<bool, String> {
+    if !uses_own_ytdlp() {
+        return Ok(false);
+    }
+    let Some(own) = own_ytdlp() else {
+        return Ok(false);
+    };
+    let checked = std::fs::metadata(&own)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|at| at.elapsed().ok());
+    if !force && checked.is_some_and(|age| age < YTDLP_CHECK_EVERY) {
+        return Ok(false);
+    }
+    let latest = latest_ytdlp_hash()?;
+    if sha256_file(&own).is_ok_and(|have| have == latest) {
+        // Up to date: remember when that was known, in the file's own date.
+        if let Ok(f) = std::fs::File::options().write(true).open(&own) {
+            let _ = f.set_modified(std::time::SystemTime::now());
+        }
+        return Ok(false);
+    }
+    fetch_ytdlp().map(|()| true)
 }
 
 /// What a running download reports.
@@ -135,6 +245,8 @@ pub(crate) enum Event {
     },
     Done(PathBuf),
     Failed(String),
+    /// A line to show in place of the progress, such as "Updating yt-dlp…".
+    Note(String),
 }
 
 /// One video being saved.
@@ -199,6 +311,7 @@ impl Download {
                     self.percent = percent;
                     self.detail = progress_detail(percent, &speed, &eta);
                 }
+                Event::Note(note) => self.detail = note,
                 Event::Done(path) => {
                     self.percent = 100.0;
                     self.state = State::Done(path);
@@ -390,29 +503,40 @@ fn run(
         &[Mode::Separate, Mode::Single]
     };
     let mut why = String::new();
-    for &mode in modes {
-        match attempt(link, dir, mode, tx, child, &wake) {
-            Ok(files) => {
-                let done = if mode == Mode::Separate {
-                    finish_separate(&files)
-                } else {
-                    files
-                        .into_iter()
-                        .next_back()
-                        .ok_or_else(|| t("The download stopped.").to_owned())
-                };
-                match done {
-                    Ok(path) => send(Event::Done(path)),
-                    Err(e) => send(Event::Failed(e)),
+    // Sites change often and an old yt-dlp stops working with them: when a download fails on
+    // voidreel's own copy, update it once and try again.
+    for round in 0..2 {
+        for &mode in modes {
+            match attempt(link, dir, mode, tx, child, &wake) {
+                Ok(files) => {
+                    let done = if mode == Mode::Separate {
+                        finish_separate(&files)
+                    } else {
+                        files
+                            .into_iter()
+                            .next_back()
+                            .ok_or_else(|| t("The download stopped.").to_owned())
+                    };
+                    match done {
+                        Ok(path) => send(Event::Done(path)),
+                        Err(e) => send(Event::Failed(e)),
+                    }
+                    return;
                 }
+                Err(e) => why = e,
+            }
+            if cancelled.load(Ordering::Relaxed) {
                 return;
             }
-            Err(e) => why = e,
+            if why != NO_FORMAT {
+                break;
+            }
         }
-        if cancelled.load(Ordering::Relaxed) {
-            return;
+        if round > 0 || why == NO_FORMAT || !uses_own_ytdlp() {
+            break;
         }
-        if why != NO_FORMAT {
+        send(Event::Note(t("Updating yt-dlp…").into()));
+        if !matches!(refresh_ytdlp(true), Ok(true)) || cancelled.load(Ordering::Relaxed) {
             break;
         }
     }
@@ -591,5 +715,57 @@ mod tests {
         );
         let odd = Path::new("C:\\d\\a.final cut [x].f140-drc.m4a");
         assert_eq!(joined_path(odd), Path::new("C:\\d\\a.final cut [x].mp4"));
+    }
+
+    #[test]
+    fn finds_yt_dlp_exe_in_the_published_checksums() {
+        let exe = "a".repeat(64);
+        let sums = format!(
+            "{}  yt-dlp\n{}  yt-dlp.exe\n{}  yt-dlp_x86.exe\n",
+            "b".repeat(64),
+            exe.to_uppercase(),
+            "c".repeat(64)
+        );
+        assert_eq!(listed_hash(&sums, "yt-dlp.exe"), Some(exe));
+        assert_eq!(listed_hash(&sums, "yt-dlp_linux"), None);
+        // Binary-mode markers and stray whitespace still match; short or non-hex hashes don't.
+        assert!(listed_hash(&format!(" {} *yt-dlp.exe\r", "d".repeat(64)), "yt-dlp.exe").is_some());
+        assert_eq!(listed_hash("abc  yt-dlp.exe", "yt-dlp.exe"), None);
+        assert_eq!(
+            listed_hash(&format!("{}  yt-dlp.exe", "z".repeat(64)), "yt-dlp.exe"),
+            None
+        );
+    }
+
+    /// Run with `RUNE_DIRS_ROOT` set to a scratch folder so it doesn't touch the real copy.
+    #[test]
+    #[ignore = "downloads yt-dlp from GitHub; set RUNE_DIRS_ROOT to a scratch folder"]
+    fn fetches_verifies_and_refreshes_yt_dlp() {
+        assert!(std::env::var_os("RUNE_DIRS_ROOT").is_some(), "set RUNE_DIRS_ROOT");
+        let own = own_ytdlp().unwrap();
+        let _ = std::fs::remove_file(&own);
+        fetch_ytdlp().unwrap();
+        assert!(have_ytdlp());
+        // Current and checked just now: nothing to do, even when forced.
+        assert_eq!(refresh_ytdlp(false), Ok(false));
+        assert_eq!(refresh_ytdlp(true), Ok(false));
+        // A copy that no longer matches the latest release is replaced and verified again.
+        let mut bytes = std::fs::read(&own).unwrap();
+        bytes.extend_from_slice(b"stale");
+        std::fs::write(&own, bytes).unwrap();
+        assert_eq!(refresh_ytdlp(true), Ok(true));
+        assert_eq!(sha256_file(&own).unwrap(), latest_ytdlp_hash().unwrap());
+    }
+
+    #[test]
+    fn hashes_files_with_sha256() {
+        let file = std::env::temp_dir().join(format!("voidreel-sha-{}.txt", std::process::id()));
+        std::fs::write(&file, b"abc").unwrap();
+        let hash = sha256_file(&file).unwrap();
+        let _ = std::fs::remove_file(&file);
+        assert_eq!(
+            hash,
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
     }
 }

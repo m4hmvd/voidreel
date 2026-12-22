@@ -1,6 +1,6 @@
 [package]
 name = "voidreel"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "A small, fast video player for Windows, built with Rust and Rune."
 license = "MIT"
@@ -10,6 +10,8 @@ publish = false
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "a7d992412fea7099612f56abfa0741921b1bfd36", features = ["native-file-dialog"] }
 png = "0.17"
+# Checks the yt-dlp voidreel downloads against the SHA-256 yt-dlp publishes.
+sha2 = "0.10"
 
 [target.'cfg(windows)'.dependencies]
 # Always on top: Rune's own Win32 bindings, at the same revision as Rune.
@@ -26,6 +28,13 @@ debug = 0
 
 [profile.release]
 strip = "symbols"
+
+# What tools/release.py ships: the release build with whole-program optimisation, about 15%
+# smaller (55 MB -> 47 MB) for a build that takes minutes instead of seconds.
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
 
 # rune-media-av with sound at speeds other than 1x on Windows (pitch-preserving time-stretch).
 # See vendor/rune-media-av/PATCHES.md.

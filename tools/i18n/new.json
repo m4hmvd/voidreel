@@ -515,5 +515,82 @@
     "ru": "voidreel удалён",
     "ja": "voidreel を削除しました",
     "tr": "voidreel kaldırıldı"
+  },
+  "A new version is out": {
+    "ar": "صدر إصدار جديد",
+    "zh": "有新版本可用",
+    "es": "Hay una versión nueva",
+    "fr": "Une nouvelle version est disponible",
+    "de": "Eine neue Version ist da",
+    "pt": "Há uma nova versão",
+    "ru": "Вышла новая версия",
+    "ja": "新しいバージョンがあります",
+    "tr": "Yeni bir sürüm çıktı"
+  },
+  "Check for updates": {
+    "ar": "البحث عن تحديثات",
+    "zh": "检查更新",
+    "es": "Buscar actualizaciones",
+    "fr": "Rechercher des mises à jour",
+    "de": "Nach Updates suchen",
+    "pt": "Procurar atualizações",
+    "ru": "Проверять обновления",
+    "ja": "アップデートを確認",
+    "tr": "Güncellemeleri denetle"
+  },
+  "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.": {
+    "ar": "مرة يوميًا، اسأل GitHub إن كان قد صدر إصدار أحدث من voidreel. لا يُرسَل أي شيء عنك.",
+    "zh": "每天询问一次 GitHub 是否有更新的 voidreel。不会发送任何关于你的信息。",
+    "es": "Una vez al día, pregunta a GitHub si hay un voidreel más nuevo. No se envía nada sobre ti.",
+    "fr": "Une fois par jour, demande à GitHub si une version plus récente de voidreel est sortie. Rien vous concernant n'est envoyé.",
+    "de": "Fragt einmal am Tag bei GitHub nach, ob es ein neueres voidreel gibt. Es wird nichts über dich gesendet.",
+    "pt": "Uma vez por dia, pergunta ao GitHub se há um voidreel mais novo. Nada sobre você é enviado.",
+    "ru": "Раз в день спрашивать у GitHub, не вышла ли новая версия voidreel. Никаких данных о вас не отправляется.",
+    "ja": "1 日に 1 回、新しい voidreel が出ていないか GitHub に確認します。あなたに関する情報は送信されません。",
+    "tr": "Günde bir kez GitHub'a daha yeni bir voidreel çıkıp çıkmadığını sorar. Seninle ilgili hiçbir şey gönderilmez."
+  },
+  "The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.": {
+    "ar": "لم يطابق yt-dlp الذي تم تنزيله المجموع الاختباري المنشور، لذا حذفه voidreel.",
+    "zh": "下载的 yt-dlp 与其公布的校验和不符，voidreel 已将其删除。",
+    "es": "El yt-dlp descargado no coincidía con su suma de comprobación publicada, así que voidreel lo eliminó.",
+    "fr": "Le yt-dlp téléchargé ne correspondait pas à sa somme de contrôle publiée, voidreel l'a donc supprimé.",
+    "de": "Das heruntergeladene yt-dlp passte nicht zu seiner veröffentlichten Prüfsumme, daher hat voidreel es gelöscht.",
+    "pt": "O yt-dlp baixado não correspondeu à soma de verificação publicada, então o voidreel o apagou.",
+    "ru": "Загруженный yt-dlp не совпал с опубликованной контрольной суммой, поэтому voidreel удалил его.",
+    "ja": "ダウンロードした yt-dlp が公開されているチェックサムと一致しなかったため、voidreel が削除しました。",
+    "tr": "İndirilen yt-dlp yayımlanan sağlama toplamıyla eşleşmedi, bu yüzden voidreel onu sildi."
+  },
+  "Updating yt-dlp…": {
+    "ar": "جارٍ تحديث yt-dlp…",
+    "zh": "正在更新 yt-dlp…",
+    "es": "Actualizando yt-dlp…",
+    "fr": "Mise à jour de yt-dlp…",
+    "de": "yt-dlp wird aktualisiert …",
+    "pt": "Atualizando o yt-dlp…",
+    "ru": "Обновление yt-dlp…",
+    "ja": "yt-dlp を更新しています…",
+    "tr": "yt-dlp güncelleniyor…"
+  },
+  "voidreel {v} is out. Settings › About has the download.": {
+    "ar": "صدر voidreel {v}. ستجد التنزيل في الإعدادات › حول.",
+    "zh": "voidreel {v} 已发布。可在“设置 › 关于”中下载。",
+    "es": "Ya está voidreel {v}. Lo puedes descargar en Ajustes › Acerca de.",
+    "fr": "voidreel {v} est sorti. Le téléchargement est dans Réglages › À propos.",
+    "de": "voidreel {v} ist da. Den Download findest du unter Einstellungen › Info.",
+    "pt": "O voidreel {v} saiu. O download está em Configurações › Sobre.",
+    "ru": "Вышел voidreel {v}. Скачать можно в разделе Настройки › О программе.",
+    "ja": "voidreel {v} が公開されました。設定 › このアプリについて からダウンロードできます。",
+    "tr": "voidreel {v} çıktı. İndirme bağlantısı Ayarlar › Hakkında'da."
+  },
+  "voidreel {v} is ready to download. You have {current}.": {
+    "ar": "voidreel {v} جاهز للتنزيل. لديك الإصدار {current}.",
+    "zh": "voidreel {v} 可以下载了。你当前的版本是 {current}。",
+    "es": "voidreel {v} está listo para descargar. Tienes la {current}.",
+    "fr": "voidreel {v} est prêt à être téléchargé. Vous avez la version {current}.",
+    "de": "voidreel {v} steht zum Download bereit. Du hast {current}.",
+    "pt": "O voidreel {v} está pronto para baixar. Você tem a {current}.",
+    "ru": "voidreel {v} можно скачать. У вас версия {current}.",
+    "ja": "voidreel {v} をダウンロードできます。現在のバージョンは {current} です。",
+    "tr": "voidreel {v} indirilmeye hazır. Sendeki sürüm {current}."
   }
 }

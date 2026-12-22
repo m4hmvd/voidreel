@@ -14,6 +14,7 @@ mod subs;
 mod theme;
 mod themes;
 mod ui;
+mod update;
 mod window;
 
 use crate::i18n::{t, tf};
@@ -153,6 +154,11 @@ struct State {
     ytdlp_ready: Option<bool>,
     /// A yt-dlp check or fetch in flight.
     ytdlp_job: Option<mpsc::Receiver<Result<(), String>>>,
+    /// Whether voidreel looks for a newer version of itself once a day.
+    check_updates: bool,
+    /// A newer voidreel that's out, by version ("0.1.1").
+    update_available: Option<String>,
+    update_job: Option<mpsc::Receiver<Option<String>>>,
     /// The interface language, or `None` to follow Windows.
     lang: Option<i18n::Lang>,
     prefs: Prefs,
@@ -246,6 +252,9 @@ impl Default for State {
             download_dir: None,
             ytdlp_ready: None,
             ytdlp_job: None,
+            check_updates: true,
+            update_available: None,
+            update_job: None,
             lang: None,
             prefs: Prefs::memory(),
             message: None,
@@ -352,6 +361,10 @@ impl State {
             .filter(|s| SKIP_CHOICES.contains(s))
             .unwrap_or(5.0);
         self.auto_subs = prefs.get("auto_subs").unwrap_or(true);
+        self.check_updates = prefs.get("check_updates").unwrap_or(true);
+        self.update_available = prefs
+            .get::<String>("update_latest")
+            .filter(|v| self.check_updates && update::is_newer(v, update::CURRENT));
         let folders: Vec<String> = prefs.get("library_folders").unwrap_or_default();
         self.library.folders = folders.into_iter().map(PathBuf::from).collect();
         self.library.sort = library::Sort::from_code(prefs.get("library_sort").unwrap_or(0));
@@ -1142,6 +1155,7 @@ impl State {
             "stay_awake" => &mut self.stay_awake,
             "auto_subs" => &mut self.auto_subs,
             "on_top" => &mut self.on_top,
+            "check_updates" => &mut self.check_updates,
             _ => return,
         };
         *slot = !*slot;
@@ -1150,6 +1164,64 @@ impl State {
         if key == "on_top" && self.mini.is_none() {
             window::set_on_top(value);
         }
+        if key == "check_updates" {
+            if value {
+                self.check_for_update(true);
+            } else {
+                self.update_available = None;
+            }
+        }
+    }
+
+    /// Asks GitHub for the latest voidreel off the UI thread, unless it was asked in the last
+    /// day (or `now`).
+    fn check_for_update(&mut self, now: bool) {
+        if !self.check_updates || self.update_job.is_some() {
+            return;
+        }
+        let last: u64 = self.prefs.get("update_checked").unwrap_or(0);
+        if !now && update::now_secs().saturating_sub(last) < update::CHECK_EVERY {
+            return;
+        }
+        let (tx, rx) = mpsc::channel();
+        let waker = self.waker.clone();
+        std::thread::Builder::new()
+            .name("voidreel-update".into())
+            .spawn(move || {
+                let _ = tx.send(update::latest());
+                if let Some(w) = waker {
+                    w();
+                }
+            })
+            .ok();
+        self.update_job = Some(rx);
+    }
+
+    fn receive_update(&mut self) -> bool {
+        let Some(latest) = self.update_job.as_ref().and_then(|rx| rx.try_recv().ok()) else {
+            return false;
+        };
+        self.update_job = None;
+        // Offline or GitHub unreachable: try again next launch.
+        let Some(latest) = latest else {
+            return false;
+        };
+        self.save("update_checked", &update::now_secs());
+        self.save("update_latest", &latest);
+        if !update::is_newer(&latest, update::CURRENT) {
+            self.update_available = None;
+            return true;
+        }
+        let seen: Option<String> = self.prefs.get("update_told");
+        if seen.as_deref() != Some(latest.as_str()) {
+            self.save("update_told", &latest);
+            self.toast(tf(
+                "voidreel {v} is out. Settings › About has the download.",
+                &[("v", &latest)],
+            ));
+        }
+        self.update_available = Some(latest);
+        true
     }
 
     /// Keeps the window above others, or stops, and says so.
@@ -1567,6 +1639,17 @@ fn setup(s: &mut State, waker: Waker) {
     s.images = Some(images);
     s.waker = Some(waker.clone());
     s.library.rescan(Some(waker));
+    // Screenshot runs (`VOIDREEL_CLEAN`) stay offline.
+    if std::env::var_os("VOIDREEL_CLEAN").is_none() {
+        s.check_for_update(false);
+        // Keep voidreel's own yt-dlp current; it looks at most once a week.
+        std::thread::Builder::new()
+            .name("voidreel-ytdlp-refresh".into())
+            .spawn(|| {
+                let _ = download::refresh_ytdlp(false);
+            })
+            .ok();
+    }
 }
 
 fn poll(s: &mut State, now: f64, tx: &mut Tx) -> bool {
@@ -1576,7 +1659,8 @@ fn poll(s: &mut State, now: f64, tx: &mut Tx) -> bool {
         s.toast = None;
     }
     s.now = now;
-    let link_changed = s.receive_link() | s.poll_downloads() | s.receive_ytdlp();
+    let link_changed =
+        s.receive_link() | s.poll_downloads() | s.receive_ytdlp() | s.receive_update();
     if !s.top_applied {
         s.top_applied = !s.on_top || window::set_on_top(true);
         if !s.top_applied {
