@@ -1,0 +1,34 @@
+[package]
+name = "voidreel"
+version = "0.1.0"
+edition = "2024"
+description = "A simple local video player for Windows"
+license = "MIT"
+repository = "https://github.com/m4hmvd/voidreel"
+publish = false
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "a7d992412fea7099612f56abfa0741921b1bfd36", features = ["native-file-dialog"] }
+png = "0.17"
+
+[target.'cfg(windows)'.dependencies]
+# Always on top: Rune's own Win32 bindings, at the same revision as Rune.
+rune-win32 = { git = "https://github.com/anomalyco/rune", rev = "a7d992412fea7099612f56abfa0741921b1bfd36" }
+# The installer: per-user install, Start menu shortcut, Apps & features entry, file types, and
+# a clean uninstall (Rune's own, so it matches what Rune apps do).
+rune-update = { git = "https://github.com/anomalyco/rune", rev = "a7d992412fea7099612f56abfa0741921b1bfd36", default-features = false, features = ["win-install"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = "symbols"
+
+# rune-media-av with sound at speeds other than 1x on Windows (pitch-preserving time-stretch).
+# See vendor/rune-media-av/PATCHES.md.
+[patch."https://github.com/anomalyco/rune"]
+rune-media-av = { path = "vendor/rune-media-av" }
+

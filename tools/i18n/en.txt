@@ -1,0 +1,273 @@
+1 video
+A fast, simple video player.
+A small, fast video player for Windows, built with Rust and Rune.
+A-B loop
+About
+Add a folder to the library
+Add a folder to your library
+Add folder
+Add folder…
+Add subtitle file…
+Add subtitles
+Add voidreel to Open with for MP4, MKV, WebM and other videos.
+Adding voidreel to the Start menu…
+All files
+All videos
+Also delete my settings
+Always on top
+Appearance
+Back to app
+Back to the video
+Build your library
+Can't open video
+Cancel
+Cancel download
+Cancelled
+Change…
+Check that the file still exists and you can read it.
+Checking…
+Choose the color theme and whether it is light or dark
+Choose where downloads go
+Close
+Close queue
+Closing voidreel…
+Color scheme
+Continue watching
+Continue {name}
+Copying voidreel…
+Couldn't download yt-dlp. {why}
+Couldn't find your Pictures folder
+Couldn't read subtitles from {name}
+Couldn't save the frame
+Couldn't save the frame: {why}
+Dark
+Delay {s} s
+Desktop shortcut
+Details
+Dismiss
+Download
+Downloading…
+Downloads
+Drop files or a folder anywhere in the window, or choose them from your computer.
+Drop to play
+Every keyboard shortcut
+Exit fullscreen
+File
+Fill
+Find it in the Start menu, or open it now.
+Finding the video on that page…
+Finding…
+Fit
+Folder
+Follow Windows, or always use the light or dark version of the theme.
+Frame rate
+Fullscreen
+General
+Get the download tools
+Get yt-dlp, which sites like YouTube need
+Getting the video ready…
+Getting things ready…
+H.264 / AAC MP4 plays best
+How far the arrow keys and skip buttons jump. Shift+arrow always skips 30 s.
+Install
+Install in
+Install voidreel
+Install voidreel in
+Installing voidreel…
+Installs just for you. No admin rights needed.
+Interface by Rune, MIT License
+Jump to 0–90%
+Keep it
+Keep the screen on
+Keep the window on top
+Keyboard
+Language
+Largest
+Length
+Library
+Light
+Link
+Load matching subtitles
+Load subtitles automatically, size and timing
+Longest
+Looking for videos…
+Loop from {from}. Press B again to set the end
+Loop off
+Looping {from} – {to}
+Made for watching, not for waiting.
+Made with Rust
+Make voidreel your default video player
+Mini player
+Mode
+Mute
+Name
+Newest
+Next / previous video
+Next video
+No audio track
+No folder
+No folder for yt-dlp.
+No folders yet. Add the folders where you keep videos.
+No longer on top
+No matches
+No settings match
+No subtitles. Drop an .srt, .vtt or .ass file on the window
+No videos found
+Normal speed
+Nothing in the library matches “{query}”.
+Off
+Open a link
+Open a video before adding subtitles
+Open a video to start
+Open an .srt, .vtt or .ass file with the same name as the video automatically.
+Open several videos or a folder to fill the queue.
+Open the last crash log
+Open video
+Open videos
+Open videos with voidreel
+Open voidreel
+Open {name}
+Opening video
+Opens Windows' Default apps, where you choose it.
+Paste a link from YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo and most other sites, or to a video file or stream. Play it now, or download it to watch later.
+Pause
+Picture
+Picture fit
+Picture size
+Picture: {fit}
+Play
+Play or pause
+Play queue
+Play the next video
+Play {name}
+Playback
+Playback position
+Playback speed
+Press Z or X while a video plays to show subtitles 0.1 s earlier or later.
+Previous video
+Put voidreel on your desktop as well as in the Start menu.
+Queue
+Reading videos… {done} of {n}
+Recent
+Remove
+Remove from queue
+Remove voidreel?
+Removing voidreel…
+Reopening a video longer than a minute continues from the last position.
+Repeat
+Repeat all
+Repeat off
+Repeat this video
+Repeat: all
+Repeat: off
+Repeat: this video
+Replay
+Resume where you left off
+Resume, autoplay, screen sleep and skip length
+Resumed at {time}. Press Home to start over
+Same as Windows
+Save downloads in
+Save frame
+Saved
+Saved {name}
+Saved “{title}”
+Saving frame…
+Scan again
+Scan the folders again
+Scanning… {n} videos found so far
+Search
+Search settings
+Search the library
+Settings
+Settings sections
+Setup
+Setup couldn't finish
+Shortcuts
+Show in folder
+Show subtitles earlier
+Show subtitles later
+Shuffle
+Shuffle off
+Shuffle on
+Sites like YouTube need yt-dlp. Use Get the download tools in the link window (Ctrl+U).
+Size
+Skip 10 s
+Skip 30 s
+Skip back
+Skip back / forward
+Skip forward
+Skip length
+Slower / faster
+Sort by
+Sound
+Speed
+Speed {rate}
+Start / end
+Start page
+Starting…
+Stay above other windows. Ctrl+T switches it; the mini player (Ctrl+M) is always on top.
+Step one frame
+Stop Windows from sleeping or dimming while a video plays.
+Stop watching
+Stop watching this folder
+Stopped at {time}
+Stretch
+Subtitle delay {s} s
+Subtitle size {size}
+Subtitle timing
+Subtitles
+Subtitles off
+Subtitles scale with the window, starting from this size.
+Subtitles: {name}
+System
+Text size
+Thanks for watching with it.
+That folder has no videos voidreel can play.
+That folder isn't available
+That isn't a link. Links start with http:// or https://.
+That link has no video voidreel can play.
+The download stopped.
+The downloaded yt-dlp doesn't run.
+The file picker couldn't open. Drop a video here instead.
+The folders voidreel watches for videos
+Theme
+Themes from OpenCode, MIT License, © 2025 opencode
+There's no folder to save downloads in. Pick one in Settings › Library.
+These folders have no videos voidreel can play. Add another folder or scan again.
+This removes voidreel, its shortcuts and its place in Open with. Your videos stay where they are.
+This takes a few seconds.
+Timing
+Toggle playback
+Try again
+Try another file or an MP4 with H.264 video.
+Typeset in Inter and OpenMono
+Unknown
+Unmute
+Up next
+Update
+Update voidreel
+Updating voidreel…
+Version and credits
+Version {v}
+Video by Windows Media Foundation
+Video details
+Videos
+Videos and folders join the queue. Subtitle files attach to the open video.
+Videos and subtitles
+Volume
+Watched folders
+Watching {name}
+When a video ends, the queue moves on to the next one.
+Windows didn't let voidreel be removed. Close voidreel and try again.
+Windows didn't say where programs go.
+Yes
+Your theme, library, watch history and the download tools.
+voidreel closed unexpectedly last time. Settings › About has the crash log.
+voidreel couldn't be removed
+voidreel is ready
+voidreel is still open. Close it and try again.
+voidreel was removed
+{name} · {n} themes from OpenCode, each with a light and dark version
+{n} videos
+{n} videos in the library
+{time} left

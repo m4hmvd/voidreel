@@ -1,0 +1,273 @@
+1|1 vídeo
+2|Um reprodutor de vídeo rápido e simples.
+3|Um reprodutor de vídeo pequeno e rápido para Windows, feito com Rust e Rune.
+4|Repetição A-B
+5|Sobre
+6|Adicionar uma pasta à biblioteca
+7|Adicione uma pasta à sua biblioteca
+8|Adicionar pasta
+9|Adicionar pasta…
+10|Adicionar arquivo de legenda…
+11|Adicionar legendas
+12|Adiciona o voidreel a Abrir com para MP4, MKV, WebM e outros vídeos.
+13|Adicionando o voidreel ao menu Iniciar…
+14|Todos os arquivos
+15|Todos os vídeos
+16|Excluir também minhas configurações
+17|Sempre no topo
+18|Aparência
+19|Voltar ao app
+20|Voltar ao vídeo
+21|Monte sua biblioteca
+22|Não foi possível abrir o vídeo
+23|Cancelar
+24|Cancelar download
+25|Cancelado
+26|Alterar…
+27|Verifique se o arquivo ainda existe e se você pode lê-lo.
+28|Verificando…
+29|Escolha o tema de cores e se ele é claro ou escuro
+30|Escolha onde salvar os downloads
+31|Fechar
+32|Fechar fila
+33|Fechando o voidreel…
+34|Esquema de cores
+35|Continuar assistindo
+36|Continuar {name}
+37|Copiando o voidreel…
+38|Não foi possível baixar o yt-dlp. {why}
+39|Não foi possível encontrar a pasta Imagens
+40|Não foi possível ler as legendas de {name}
+41|Não foi possível salvar o quadro
+42|Não foi possível salvar o quadro: {why}
+43|Escuro
+44|Atraso {s} s
+45|Atalho na área de trabalho
+46|Detalhes
+47|Dispensar
+48|Baixar
+49|Baixando…
+50|Downloads
+51|Solte arquivos ou uma pasta em qualquer lugar da janela, ou escolha-os no seu computador.
+52|Solte para reproduzir
+53|Todos os atalhos de teclado
+54|Sair da tela cheia
+55|Arquivo
+56|Preencher
+57|Ele está no menu Iniciar, ou abra agora.
+58|Procurando o vídeo nessa página…
+59|Procurando…
+60|Ajustar
+61|Pasta
+62|Seguir o Windows, ou usar sempre a versão clara ou escura do tema.
+63|Taxa de quadros
+64|Tela cheia
+65|Geral
+66|Obter as ferramentas de download
+67|Obter o yt-dlp, necessário para sites como o YouTube
+68|Preparando o vídeo…
+69|Preparando…
+70|MP4 com H.264 / AAC funciona melhor
+71|Quanto as setas e os botões de salto avançam. Shift+seta sempre salta 30 s.
+72|Instalar
+73|Instalar em
+74|Instalar o voidreel
+75|Instalar o voidreel em
+76|Instalando o voidreel…
+77|Instala só para você. Não precisa de permissão de administrador.
+78|Interface com Rune, licença MIT
+79|Ir para 0–90%
+80|Manter
+81|Manter a tela ligada
+82|Manter a janela no topo
+83|Teclado
+84|Idioma
+85|Maior
+86|Duração
+87|Biblioteca
+88|Claro
+89|Link
+90|Carregar legendas correspondentes
+91|Carregar legendas automaticamente, tamanho e sincronia
+92|Mais longo
+93|Procurando vídeos…
+94|Repetição a partir de {from}. Pressione B de novo para marcar o fim
+95|Repetição desligada
+96|Repetindo {from} – {to}
+97|Feito para assistir, não para esperar.
+98|Feito com Rust
+99|Tornar o voidreel seu reprodutor padrão
+100|Miniplayer
+101|Modo
+102|Silenciar
+103|Nome
+104|Mais recente
+105|Próximo vídeo / anterior
+106|Próximo vídeo
+107|Sem faixa de áudio
+108|Nenhuma pasta
+109|Nenhuma pasta para o yt-dlp.
+110|Nenhuma pasta ainda. Adicione as pastas onde você guarda vídeos.
+111|Não está mais no topo
+112|Nenhum resultado
+113|Nenhuma configuração corresponde
+114|Sem legendas. Solte um arquivo .srt, .vtt ou .ass na janela
+115|Nenhum vídeo encontrado
+116|Velocidade normal
+117|Nada na biblioteca corresponde a “{query}”.
+118|Desligado
+119|Abrir um link
+120|Abra um vídeo antes de adicionar legendas
+121|Abra um vídeo para começar
+122|Abrir automaticamente um arquivo .srt, .vtt ou .ass com o mesmo nome do vídeo.
+123|Abra vários vídeos ou uma pasta para encher a fila.
+124|Abrir o último registro de falha
+125|Abrir vídeo
+126|Abrir vídeos
+127|Abrir vídeos com o voidreel
+128|Abrir o voidreel
+129|Abrir {name}
+130|Abrindo vídeo
+131|Abre os Aplicativos padrão do Windows, onde você o escolhe.
+132|Cole um link do YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo e da maioria dos sites, ou de um arquivo de vídeo ou transmissão. Assista agora ou baixe para ver depois.
+133|Pausar
+134|Imagem
+135|Ajuste da imagem
+136|Tamanho da imagem
+137|Imagem: {fit}
+138|Reproduzir
+139|Reproduzir ou pausar
+140|Fila de reprodução
+141|Reproduzir o próximo vídeo
+142|Reproduzir {name}
+143|Reprodução
+144|Posição da reprodução
+145|Velocidade de reprodução
+146|Pressione Z ou X durante o vídeo para mostrar as legendas 0,1 s antes ou depois.
+147|Vídeo anterior
+148|Coloca o voidreel na área de trabalho, além do menu Iniciar.
+149|Fila
+150|Lendo vídeos… {done} de {n}
+151|Recentes
+152|Remover
+153|Remover da fila
+154|Remover o voidreel?
+155|Removendo o voidreel…
+156|Reabrir um vídeo com mais de um minuto continua da última posição.
+157|Repetir
+158|Repetir tudo
+159|Sem repetição
+160|Repetir este vídeo
+161|Repetir: tudo
+162|Repetir: não
+163|Repetir: este vídeo
+164|Ver de novo
+165|Continuar de onde parou
+166|Retomar, reprodução automática, descanso de tela e salto
+167|Retomado em {time}. Pressione Home para recomeçar
+168|Igual ao Windows
+169|Salvar downloads em
+170|Salvar quadro
+171|Salvo
+172|{name} salvo
+173|“{title}” salvo
+174|Salvando quadro…
+175|Verificar de novo
+176|Verificar as pastas de novo
+177|Verificando… {n} vídeos encontrados até agora
+178|Pesquisar
+179|Pesquisar configurações
+180|Pesquisar na biblioteca
+181|Configurações
+182|Seções das configurações
+183|Instalação
+184|A instalação não pôde terminar
+185|Atalhos
+186|Mostrar na pasta
+187|Mostrar legendas antes
+188|Mostrar legendas depois
+189|Aleatório
+190|Aleatório desligado
+191|Aleatório ligado
+192|Sites como o YouTube precisam do yt-dlp. Use Obter as ferramentas de download na janela de link (Ctrl+U).
+193|Tamanho
+194|Pular 10 s
+195|Pular 30 s
+196|Voltar
+197|Voltar / avançar
+198|Avançar
+199|Duração do salto
+200|Mais lento / mais rápido
+201|Ordenar por
+202|Som
+203|Velocidade
+204|Velocidade {rate}
+205|Início / fim
+206|Início
+207|Iniciando…
+208|Ficar acima das outras janelas. Ctrl+T alterna; o miniplayer (Ctrl+M) fica sempre no topo.
+209|Avançar um quadro
+210|Impede que o Windows suspenda ou escureça a tela durante um vídeo.
+211|Parar de observar
+212|Parar de observar esta pasta
+213|Parado em {time}
+214|Esticar
+215|Atraso das legendas {s} s
+216|Tamanho das legendas {size}
+217|Sincronia das legendas
+218|Legendas
+219|Legendas desligadas
+220|As legendas acompanham a janela, a partir deste tamanho.
+221|Legendas: {name}
+222|Sistema
+223|Tamanho do texto
+224|Obrigado por assistir com ele.
+225|Essa pasta não tem vídeos que o voidreel possa reproduzir.
+226|Essa pasta não está disponível
+227|Isso não é um link. Links começam com http:// ou https://.
+228|Esse link não tem um vídeo que o voidreel possa reproduzir.
+229|O download parou.
+230|O yt-dlp baixado não funciona.
+231|Não foi possível abrir o seletor de arquivos. Solte um vídeo aqui.
+232|As pastas que o voidreel observa em busca de vídeos
+233|Tema
+234|Temas do OpenCode, licença MIT, © 2025 opencode
+235|Não há pasta para salvar downloads. Escolha uma em Configurações › Biblioteca.
+236|Essas pastas não têm vídeos que o voidreel possa reproduzir. Adicione outra pasta ou verifique de novo.
+237|Isso remove o voidreel, seus atalhos e seu lugar em Abrir com. Seus vídeos continuam onde estão.
+238|Leva alguns segundos.
+239|Sincronia
+240|Reproduzir/pausar
+241|Tentar de novo
+242|Tente outro arquivo ou um MP4 com vídeo H.264.
+243|Composto em Inter e OpenMono
+244|Desconhecido
+245|Ativar som
+246|A seguir
+247|Atualizar
+248|Atualizar o voidreel
+249|Atualizando o voidreel…
+250|Versão e créditos
+251|Versão {v}
+252|Vídeo pelo Windows Media Foundation
+253|Detalhes do vídeo
+254|Vídeos
+255|Vídeos e pastas entram na fila. Legendas são ligadas ao vídeo aberto.
+256|Vídeos e legendas
+257|Volume
+258|Pastas observadas
+259|Observando {name}
+260|Quando um vídeo termina, a fila passa para o próximo.
+261|O Windows não deixou remover o voidreel. Feche o voidreel e tente de novo.
+262|O Windows não informou onde ficam os programas.
+263|Sim
+264|Seu tema, biblioteca, histórico e as ferramentas de download.
+265|O voidreel fechou inesperadamente da última vez. Configurações › Sobre tem o registro de falha.
+266|Não foi possível remover o voidreel
+267|O voidreel está pronto
+268|O voidreel ainda está aberto. Feche-o e tente de novo.
+269|O voidreel foi removido
+270|{name} · {n} temas do OpenCode, cada um com versão clara e escura
+271|{n} vídeos
+272|{n} vídeos na biblioteca
+273|Faltam {time}

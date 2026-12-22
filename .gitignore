@@ -1,0 +1,6 @@
+/target/
+/.superpowers/
+/dist/
+*.pdb
+Thumbs.db
+desktop.ini
