@@ -741,7 +741,10 @@ mod tests {
     #[test]
     #[ignore = "downloads yt-dlp from GitHub; set RUNE_DIRS_ROOT to a scratch folder"]
     fn fetches_verifies_and_refreshes_yt_dlp() {
-        assert!(std::env::var_os("RUNE_DIRS_ROOT").is_some(), "set RUNE_DIRS_ROOT");
+        assert!(
+            std::env::var_os("RUNE_DIRS_ROOT").is_some(),
+            "set RUNE_DIRS_ROOT"
+        );
         let own = own_ytdlp().unwrap();
         let _ = std::fs::remove_file(&own);
         fetch_ytdlp().unwrap();
