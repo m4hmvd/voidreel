@@ -25,7 +25,7 @@ Download `voidreel-<version>-setup.exe` from [Releases](https://github.com/m4hmv
 
 ## Using it
 
-A small, fast video player for Windows. Open videos with **Open video**, drop files or a folder anywhere in the window, or pass paths to `voidreel.exe`. Several files, or a folder, become a play queue that continues on its own. The video starts with sound. Click the picture to pause or resume. The controls float over the bottom of the video. In fullscreen they hide while the video plays, and moving the pointer brings them back.
+A small, fast video player for Windows. Open videos with **Open video**, drop files or a folder anywhere in the window, or pass paths to `voidreel.exe`. Several files, or a folder, become a play queue that continues on its own. The video starts with sound. Click the picture to pause or resume. The controls float over the bottom of the video. While the video plays they fade away after a moment, in a window or in fullscreen, and moving the pointer brings them back.
 
 voidreel plays local files on Windows x64 through Rune and Windows Media Foundation. It plays MP4 files with H.264 video and AAC audio best. Other formats depend on the codecs installed on your PC. Windows N editions may need Microsoft's Media Feature Pack.
 
@@ -56,6 +56,10 @@ voidreel plays local files on Windows x64 through Rune and Windows Media Foundat
 | Set loop start, loop end, clear loop | B |
 | Next / previous video | N / P, or the media keys |
 | Show or hide the library | Ctrl+L |
+| Go to the start page | Ctrl+H |
+| Open a link | Ctrl+U |
+| Mini player | Ctrl+M |
+| Keep the window on top | Ctrl+T |
 | Settings | Ctrl+, |
 | Show the queue | Q |
 | Repeat off / all / one | R |

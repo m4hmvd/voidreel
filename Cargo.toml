@@ -2,7 +2,7 @@
 name = "voidreel"
 version = "0.1.0"
 edition = "2024"
-description = "A simple local video player for Windows"
+description = "A small, fast video player for Windows, built with Rust and Rune."
 license = "MIT"
 repository = "https://github.com/m4hmvd/voidreel"
 publish = false
