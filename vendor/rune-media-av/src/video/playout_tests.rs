@@ -530,3 +530,30 @@ fn feed_playout_and_drift_guard_non_finite_timestamps_samples_and_bias() {
         assert!((drift.bias - (-nudge)).abs() < 1e-12, "bad_bias={bad_bias:?} bias={}", drift.bias);
     }
 }
+/// voidreel patch: a delay plays the sound from `delay` seconds before the clock (or after it,
+/// when negative), and changing it jumps there cleanly instead of reporting drift.
+#[test]
+fn audio_delay_plays_sound_from_earlier_or_later() {
+    let rate = 1_000.0;
+    let channels = 1;
+    let mut feed = Feed::new();
+    // 2 s of unique sample indices: sample i plays at i ms.
+    for i in 0..40 {
+        feed.push_pcm(i as f64 * 0.05, ramp_pcm(50, i * 50), channels, rate, 0.0);
+    }
+    let first = |feed: &mut Feed, delay: f64, want: f64| {
+        feed.delay = delay;
+        let mut playout = Playout::new(channels, rate);
+        let mut out = vec![0.0; 100];
+        let off = feed.fill_at(&mut playout, &mut out, channels, rate, 1.0, want, want);
+        // Past the start's de-click ramp, the output is the source sample indices.
+        (out[50], off)
+    };
+    let (none, _) = first(&mut feed, 0.0, 1.0);
+    let (late, off) = first(&mut feed, 0.25, 1.0);
+    assert!(off.is_none(), "a new delay is a jump, not drift to nudge the clock by");
+    let (early, _) = first(&mut feed, -0.25, 1.0);
+    assert_eq!(none, 1050.0);
+    assert_eq!(late, 800.0, "sound 250 ms late plays what was due 250 ms ago");
+    assert_eq!(early, 1300.0, "sound 250 ms early plays what is due in 250 ms");
+}

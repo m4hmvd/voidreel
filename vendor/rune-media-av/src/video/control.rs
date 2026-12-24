@@ -369,6 +369,10 @@ pub(crate) struct Control {
     pub volume: f32,
     pub output_device: Option<String>,
     pub(super) output_generation: u64,
+    /// voidreel patch: which audio track plays (0 is the first), applied when the clip opens.
+    pub audio_track: usize,
+    /// voidreel patch: seconds the sound plays after the picture (negative: before it).
+    pub audio_delay: f64,
     /// Preload was requested on a video clip before live playback was enabled.
     #[cfg_attr(not(any(all(target_arch = "wasm32", target_os = "unknown", feature = "web-video"), test)), allow(dead_code))]
     pub(crate) preloaded: bool,
@@ -417,6 +421,8 @@ impl Default for Control {
             volume: 1.0,
             output_device: None,
             output_generation: 0,
+            audio_track: 0,
+            audio_delay: 0.0,
             preloaded: false,
             autoplay_blocked: false,
             pending: None,

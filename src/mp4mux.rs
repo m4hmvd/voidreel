@@ -705,6 +705,44 @@ pub(crate) fn join(a: &Path, b: &Path, out: &Path) -> io::Result<()> {
 mod tests {
     use super::*;
 
+    /// ISO 639-2 code packed the way `mdhd` stores it.
+    fn packed(code: &str) -> u16 {
+        code.bytes().fold(0, |v, c| (v << 5) | u16::from(c - 0x60))
+    }
+
+    /// Makes a test file with two audio tracks: `VOIDREEL_MUX_A`'s picture and sound (English)
+    /// plus `VOIDREEL_MUX_B`'s sound (Japanese), into `VOIDREEL_MUX_OUT`.
+    #[test]
+    #[ignore = "makes a test video from VOIDREEL_MUX_A and VOIDREEL_MUX_B"]
+    fn make_two_audio_track_file() {
+        let var = |k| std::path::PathBuf::from(std::env::var(k).expect(k));
+        let (a, b, out) = (
+            var("VOIDREEL_MUX_A"),
+            var("VOIDREEL_MUX_B"),
+            var("VOIDREEL_MUX_OUT"),
+        );
+        let mut tracks = read_tracks(&a, 0).unwrap();
+        let mut second = read_tracks(&b, 1).unwrap();
+        tracks.retain(|t| t.is_video() || t.is_audio());
+        for t in tracks.iter_mut().filter(|t| t.is_audio()) {
+            t.language = packed("eng");
+        }
+        let mut extra = second.remove(second.iter().position(Track::is_audio).unwrap());
+        extra.language = packed("jpn");
+        // Cut it to the picture's length, as a real dub would be.
+        let video = tracks.iter().find(|t| t.is_video()).unwrap();
+        let seconds = video.duration() as f64 / f64::from(video.timescale);
+        let mut total = 0u64;
+        let limit = (seconds * f64::from(extra.timescale)) as u64;
+        extra.samples.retain(|s| {
+            total += u64::from(s.duration);
+            total <= limit
+        });
+        tracks.push(extra);
+        tracks.sort_by_key(|t| !t.is_video());
+        write(&tracks, &[&a, &b], &out).unwrap();
+    }
+
     fn temp(name: &str) -> std::path::PathBuf {
         let dir = std::env::temp_dir().join(format!("voidreel-mux-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();

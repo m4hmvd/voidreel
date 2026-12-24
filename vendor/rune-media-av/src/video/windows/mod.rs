@@ -32,7 +32,7 @@ pub(crate) use headless::{layer, layer_showing, unlayer};
 pub(super) use headless::{
     created, decode, due, enable, is_seeking, live_time, preload, presented_time, probe,
 };
-pub(super) use self::probe::probe_info;
+pub(super) use self::probe::{audio_tracks, probe_info};
 
 use super::*;
 use crate::lock::lock;
@@ -252,6 +252,8 @@ impl Native {
             looping: c.looping,
             sound: (!c.muted).then_some(c.volume),
             output_device: c.output_device.clone(),
+            audio_track: c.audio_track,
+            audio_delay: c.audio_delay,
             notify: Box::new(move || {
                 let Some(shared) = weak.upgrade() else { return };
                 match shared.kind {
@@ -372,10 +374,12 @@ impl Native {
             if inbox.looping != c.looping
                 || inbox.sound != sound
                 || inbox.output_device != c.output_device
+                || inbox.audio_delay != c.audio_delay
             {
                 inbox.looping = c.looping;
                 inbox.sound = sound;
                 inbox.output_device = c.output_device.clone();
+                inbox.audio_delay = c.audio_delay;
                 drop(inbox);
                 pipe.poke();
             }

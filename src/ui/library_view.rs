@@ -2,7 +2,10 @@
 //! sortable grid of posters.
 
 use super::*;
-use crate::{choose_folder, library::Sort};
+use crate::{
+    choose_folder,
+    library::{Sort, View},
+};
 use rune::text_input;
 
 const GAP: f32 = 16.0;
@@ -194,6 +197,150 @@ fn sort_chips(s: &State) -> El {
         }))
 }
 
+/// Folders or one grid of every video.
+fn view_chips(s: &State) -> El {
+    row()
+        .key("library-view")
+        .role("radiogroup")
+        .label(t("Show"))
+        .h(32.0)
+        .px(2.0)
+        .gap(2.0)
+        .center_y()
+        .radius(8.0)
+        .continuous_corners()
+        .fill(ink(0.04))
+        .children(
+            [
+                (View::Folders, "view-folders", t("Folders")),
+                (View::All, "view-all", t("All videos")),
+            ]
+            .into_iter()
+            .map(|(view, key, label)| {
+                let on = s.library.view == view;
+                pressable(
+                    row()
+                        .key(key)
+                        .role("radio")
+                        .label(label)
+                        .checked(on)
+                        .h(28.0)
+                        .px(10.0)
+                        .center()
+                        .radius(6.0)
+                        .continuous_corners()
+                        .fill(if on { ink(0.10) } else { Color::TRANSPARENT })
+                        .hover_fill(ink(0.07))
+                        .on_press(move |s: &mut State| s.set_library_view(view)),
+                )
+                .child(
+                    text(label)
+                        .font(LABEL)
+                        .color(if on { rgb(TEXT) } else { rgb(TEXT_MUTED) })
+                        .a11y_hidden(),
+                )
+            }),
+        )
+}
+
+/// Where you are in the folders, with a way back up, and Play folder.
+fn path_bar(s: &State) -> El {
+    let lib = &s.library;
+    let crumbs = lib.crumbs();
+    let last = crumbs.len() - 1;
+    let mut bar = row()
+        .key("library-path")
+        .role("navigation")
+        .label(t("Folder"))
+        .w_full()
+        .h(36.0)
+        .px(SIDE)
+        .mb(8.0)
+        .gap(2.0)
+        .center_y();
+    if !lib.at_top() {
+        bar = bar.child(
+            icon_button("library-up", t("Up one folder"), &ARROW_LEFT)
+                .help_keys([t("Esc")])
+                .mirror_in_rtl()
+                .on_press(|s: &mut State| {
+                    s.library.up();
+                })
+                .mr(4.0),
+        );
+    }
+    for (at, (name, place)) in crumbs.into_iter().enumerate() {
+        if at > 0 {
+            bar = bar.child(
+                text("›")
+                    .font(BODY)
+                    .color(rgb(TEXT_FAINT))
+                    .px(2.0)
+                    .a11y_hidden(),
+            );
+        }
+        if at == last {
+            bar = bar.child(
+                text(name)
+                    .key("crumb-here")
+                    .font(STRONG)
+                    .color(rgb(TEXT))
+                    .truncate()
+                    .min_w(0.0)
+                    .px(6.0),
+            );
+        } else {
+            bar = bar.child(
+                pressable(
+                    row()
+                        .key(format!("crumb-{at}"))
+                        .role("link")
+                        .label(name.clone())
+                        .h(28.0)
+                        .px(6.0)
+                        .center()
+                        .radius(6.0)
+                        .hover_fill(ink(0.07))
+                        .on_press(move |s: &mut State| s.library.go_to(place.clone())),
+                )
+                .child(
+                    text(name)
+                        .font(BODY)
+                        .color(rgb(TEXT_MUTED))
+                        .truncate()
+                        .a11y_hidden(),
+                ),
+            );
+        }
+    }
+    bar = bar.child(el().grow(1.0));
+    if lib.here().is_some() && (!lib.dirs.is_empty() || !lib.shown.is_empty()) {
+        let fg = rgb(PRIMARY_INK);
+        bar = bar.child(
+            pressable(
+                row()
+                    .key("play-folder")
+                    .role("button")
+                    .label(t("Play folder"))
+                    .help(t("Play everything in this folder, in the order shown"))
+                    .h(30.0)
+                    .px(12.0)
+                    .gap(6.0)
+                    .center()
+                    .radius(6.0)
+                    .continuous_corners()
+                    .fill(rgb(PRIMARY))
+                    .hover_fill(rgb(PRIMARY_HOVER))
+                    .press_fill(rgb(PRIMARY_PRESS))
+                    .on_press(State::play_folder),
+            )
+            .child(icon(&PLAY, 13.0).color(fg).a11y_hidden())
+            .child(text(t("Play folder")).font(STRONG).color(fg).a11y_hidden()),
+        );
+    }
+    bar
+}
+
 fn header(s: &State, w: f32) -> El {
     let narrow = w < 820.0;
     let count = match s.library.entries.len() {
@@ -220,6 +367,9 @@ fn header(s: &State, w: f32) -> El {
         .child(el().grow(1.0));
     if !s.library.folders.is_empty() {
         bar = bar.child(search_field(s));
+        if w >= 640.0 {
+            bar = bar.child(view_chips(s));
+        }
         if !narrow {
             bar = bar.child(sort_chips(s));
         }
@@ -308,6 +458,106 @@ fn folders_popover(s: &State, w: f32) -> El {
     )
 }
 
+/// One folder: a little stack of posters from the videos inside, its name and how many.
+fn folder_tile(s: &State, at: usize, tw: f32) -> El {
+    let lib = &s.library;
+    let Some(dir) = lib.dirs.get(at) else {
+        return el().size(tw, 10.0);
+    };
+    let ph = (tw * 9.0 / 16.0).round();
+    let lift = 8.0;
+    let poster_of = |nth: usize| {
+        dir.samples
+            .iter()
+            .filter_map(|&i| lib.entries[i].poster.as_ref())
+            .nth(nth)
+    };
+    let sheet = |inset: f32, y: f32, alpha: f32, nth: usize| {
+        let (w, h) = (tw - 2.0 * inset, ph - lift);
+        let mut card = el()
+            .absolute(inset, y)
+            .size(w, h)
+            .radius(8.0)
+            .continuous_corners()
+            .clip_rounded(8.0)
+            .fill(rgb(GLASS))
+            .border_gradient(RIM, ink(0.12), ink(0.04))
+            .a11y_hidden();
+        if let Some(px) = poster_of(nth) {
+            card = card
+                .child(el().size(w, h).pixels_fit(px, SurfaceFit::Fill))
+                .child(el().absolute(0.0, 0.0).size(w, h).fill(black(alpha)));
+        }
+        card
+    };
+    let mut front = sheet(0.0, lift, 0.0, 0).box_shadow(drop(2.0, 8.0, 0.3));
+    if poster_of(0).is_none() {
+        front = front.center().child(icon(&FOLDER, 30.0).color(ink(0.3)));
+    }
+    front = front
+        .child(
+            row()
+                .absolute(8.0, ph - lift - 28.0)
+                .h(20.0)
+                .px(7.0)
+                .gap(5.0)
+                .center()
+                .radius(5.0)
+                .continuous_corners()
+                .fill(black(0.72))
+                .child(icon(&FOLDER, 12.0).color(Color::WHITE))
+                .child(
+                    text(format!("{}", dir.count))
+                        .font(FINE_MONO)
+                        .color(Color::WHITE),
+                ),
+        )
+        .child(
+            el().absolute(0.0, 0.0)
+                .size(tw, ph - lift)
+                .fill(black(0.18))
+                .group_opacity(0.0, 1.0),
+        );
+    let stack = el()
+        .key("folder-stack")
+        .size(tw, ph)
+        .a11y_hidden()
+        .child(sheet(14.0, 0.0, 0.5, 2))
+        .child(sheet(7.0, lift / 2.0, 0.3, 1))
+        .child(front);
+    let count = match dir.count {
+        1 => t("1 video").to_owned(),
+        n => tf("{n} videos", &[("n", &n)]),
+    };
+    pressable(
+        col()
+            .key(format!("dir-{at}"))
+            .role("button")
+            .label(tf("Open {name}", &[("name", &dir.name)]))
+            .w(tw)
+            .gap(4.0)
+            .hover_group()
+            .on_press(move |s: &mut State| s.library.open_dir(at)),
+    )
+    .child(stack.mb(6.0))
+    .child(
+        text(dir.name.clone())
+            .font(BODY)
+            .color(rgb(TEXT))
+            .truncate()
+            .w(tw)
+            .a11y_hidden(),
+    )
+    .child(
+        text(count)
+            .font(FINE_MONO)
+            .color(rgb(TEXT_FAINT))
+            .truncate()
+            .w(tw)
+            .a11y_hidden(),
+    )
+}
+
 /// One poster tile.
 fn tile(s: &State, at: usize, tw: f32) -> El {
     let Some(entry) = s.library.shown.get(at).map(|&i| &s.library.entries[i]) else {
@@ -369,7 +619,10 @@ fn tile(s: &State, at: usize, tw: f32) -> El {
                     .child(icon(&PLAY, 18.0).color(Color::srgb(0x111111))),
             ),
     );
-    let folder = if entry.folder.is_empty() {
+    let folder = if s.library.browsing() {
+        // The path bar already says where these are.
+        entry.duration.map(clock).unwrap_or_default()
+    } else if entry.folder.is_empty() {
         entry
             .path
             .parent()
@@ -510,6 +763,12 @@ pub(super) fn page(s: &State, w: f32, h: f32) -> El {
                 .into(),
             Some(add_folder_button()),
         ))
+    } else if lib.browsing() && lib.dirs.is_empty() && lib.shown.is_empty() && !lib.scanning {
+        page.child(path_bar(s)).child(empty(
+            t("No videos here"),
+            t("This folder has no videos voidreel can play.").into(),
+            None,
+        ))
     } else if lib.shown.is_empty() && !lib.query.is_empty() {
         page.child(empty(
             t("No matches"),
@@ -522,22 +781,31 @@ pub(super) fn page(s: &State, w: f32, h: f32) -> El {
     } else {
         let (tw, cols) = columns(w);
         let th = (tw * 9.0 / 16.0).round() + 6.0 + 4.0 + 18.0 + 4.0 + 12.0;
-        // What you were watching sits above the grid while there is room and no search.
+        let browsing = lib.browsing();
+        // What you were watching sits above the grid at the top, while there is room and no
+        // search.
+        let mut continuing = false;
         if lib.query.is_empty()
+            && lib.at_top()
             && h >= 560.0
             && let Some(row) = continue_row(s, w)
         {
-            {
-                page = page.child(row).child(
-                    text(t("All videos"))
-                        .font(STRONG)
-                        .color(rgb(TEXT))
-                        .px(SIDE)
-                        .pt(8.0)
-                        .pb(10.0),
-                );
-            }
+            page = page.child(row);
+            continuing = true;
         }
+        if browsing {
+            page = page.child(path_bar(s).mt(if continuing { 8.0 } else { 0.0 }));
+        } else if continuing {
+            page = page.child(
+                text(t("All videos"))
+                    .font(STRONG)
+                    .color(rgb(TEXT))
+                    .px(SIDE)
+                    .pt(8.0)
+                    .pb(10.0),
+            );
+        }
+        let dirs = lib.dirs.len();
         page.child(
             col()
                 .key("library-scroll")
@@ -557,12 +825,25 @@ pub(super) fn page(s: &State, w: f32, h: f32) -> El {
                         .pb(SIDE)
                         .gap(GAP)
                         .virtual_grid(
-                            lib.shown.len(),
+                            dirs + lib.shown.len(),
                             (tw, th),
-                            // Tiles are keyed by position; `version` re-keys them whenever the
-                            // search or order changes.
-                            |_: &State, at| format!("lib-{at}").into(),
-                            move |s: &State, at| tile(s, at, tw),
+                            // Folders come first, then videos. Tiles are keyed by position;
+                            // `version` re-keys them whenever the search, order or folder
+                            // changes.
+                            move |_: &State, at| {
+                                if at < dirs {
+                                    format!("dir-{at}").into()
+                                } else {
+                                    format!("lib-{}", at - dirs).into()
+                                }
+                            },
+                            move |s: &State, at| {
+                                if at < dirs {
+                                    folder_tile(s, at, tw)
+                                } else {
+                                    tile(s, at - dirs, tw)
+                                }
+                            },
                         )
                         .virtual_grid_cols(cols)
                         .virtual_rows_version((lib.version, cols)),

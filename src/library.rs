@@ -51,8 +51,46 @@ impl Sort {
     }
 }
 
+/// How the library lays out its videos.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) enum View {
+    /// Folder by folder, as they are on disk.
+    #[default]
+    Folders,
+    /// Every video in one grid.
+    All,
+}
+
+impl View {
+    pub(crate) fn code(self) -> u64 {
+        self as u64
+    }
+
+    pub(crate) fn from_code(code: u64) -> Self {
+        if code == 1 { View::All } else { View::Folders }
+    }
+}
+
+/// A folder inside the library: which watched folder, then the names down to it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Place {
+    pub root: usize,
+    pub path: Vec<String>,
+}
+
+/// A folder shown as a tile: its name, where it leads, and the videos anywhere under it.
+pub(crate) struct Folder {
+    pub name: String,
+    pub place: Place,
+    pub count: usize,
+    /// The first few videos under it in the chosen order, for its poster.
+    pub samples: Vec<usize>,
+}
+
 pub(crate) struct Entry {
     pub path: PathBuf,
+    /// Which watched folder it was found in.
+    pub root: usize,
     pub name: String,
     /// The folder it is in, relative to its watched folder ("" at the top).
     pub folder: String,
@@ -77,8 +115,14 @@ enum Message {
 pub(crate) struct Library {
     pub folders: Vec<PathBuf>,
     pub entries: Vec<Entry>,
-    /// Indices into `entries` that match the search, in the chosen order.
+    /// Indices into `entries` that match the search (in folder view: the videos in the open
+    /// folder), in the chosen order.
     pub shown: Vec<usize>,
+    /// In folder view: the folders inside the open one, shown before its videos.
+    pub dirs: Vec<Folder>,
+    pub view: View,
+    /// The open folder in folder view; `None` is the top.
+    pub place: Option<Place>,
     pub sort: Sort,
     pub query: String,
     pub scanning: bool,
@@ -172,7 +216,7 @@ impl Library {
         self.refresh();
     }
 
-    /// Recomputes `shown` from the search and sort.
+    /// Recomputes `shown` (and `dirs`) from the search, sort, view and open folder.
     pub(crate) fn refresh(&mut self) {
         let words: Vec<String> = self
             .query
@@ -186,18 +230,266 @@ impl Library {
                 words.iter().all(|w| hay.contains(w.as_str()))
             })
             .collect();
-        let name = |i: &usize| entries[*i].name.to_lowercase();
+        self.sort_videos(&mut shown);
+        if self.browsing() {
+            let (dirs, here) = self.listing(self.here().as_ref(), &shown);
+            self.dirs = dirs;
+            self.shown = here;
+        } else {
+            self.dirs.clear();
+            self.shown = shown;
+        }
+        self.version = self.version.wrapping_add(1);
+    }
+
+    fn sort_videos(&self, list: &mut [usize]) {
+        let entries = &self.entries;
         match self.sort {
-            Sort::Newest => shown.sort_by(|a, b| entries[*b].modified.cmp(&entries[*a].modified)),
-            Sort::Name => shown.sort_by_key(name),
-            Sort::Longest => shown.sort_by(|a, b| {
+            Sort::Newest => list.sort_by(|a, b| entries[*b].modified.cmp(&entries[*a].modified)),
+            Sort::Name => list.sort_by(|a, b| natural_cmp(&entries[*a].name, &entries[*b].name)),
+            Sort::Longest => list.sort_by(|a, b| {
                 let (x, y) = (entries[*a].duration, entries[*b].duration);
                 y.unwrap_or(-1.0).total_cmp(&x.unwrap_or(-1.0))
             }),
-            Sort::Largest => shown.sort_by(|a, b| entries[*b].size.cmp(&entries[*a].size)),
+            Sort::Largest => list.sort_by(|a, b| entries[*b].size.cmp(&entries[*a].size)),
         }
-        self.shown = shown;
-        self.version = self.version.wrapping_add(1);
+    }
+
+    /// Whether the grid shows folders: in folder view, with no search, and something watched.
+    pub(crate) fn browsing(&self) -> bool {
+        self.view == View::Folders && self.query.trim().is_empty() && !self.folders.is_empty()
+    }
+
+    /// The open folder. With one watched folder, the top is that folder's own contents.
+    pub(crate) fn here(&self) -> Option<Place> {
+        self.place.clone().or_else(|| {
+            (self.folders.len() == 1).then(|| Place {
+                root: 0,
+                path: Vec::new(),
+            })
+        })
+    }
+
+    /// Whether the open folder is the top of the library.
+    pub(crate) fn at_top(&self) -> bool {
+        match &self.place {
+            None => true,
+            Some(p) => self.folders.len() == 1 && p.path.is_empty(),
+        }
+    }
+
+    /// The folders and the videos directly in `place` (`None`: one folder per watched
+    /// folder), from `sorted` videos already in the chosen order.
+    fn listing(&self, place: Option<&Place>, sorted: &[usize]) -> (Vec<Folder>, Vec<usize>) {
+        let entries = &self.entries;
+        let mut groups: Vec<(String, Place, Vec<usize>)> = Vec::new();
+        let mut here = Vec::new();
+        let mut add = |name: &str, place: Place, i: usize| match groups
+            .iter_mut()
+            .find(|(n, ..)| n == name)
+        {
+            Some((.., members)) => members.push(i),
+            None => groups.push((name.to_owned(), place, vec![i])),
+        };
+        match place {
+            None => {
+                for &i in sorted {
+                    let root = entries[i].root;
+                    let name = self
+                        .folders
+                        .get(root)
+                        .and_then(|f| f.file_name())
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_else(|| format!("{}", root + 1));
+                    // Two watched folders with one name stay apart.
+                    let key = format!("{name}\u{0}{root}");
+                    add(
+                        &key,
+                        Place {
+                            root,
+                            path: Vec::new(),
+                        },
+                        i,
+                    );
+                }
+                for (key, ..) in &mut groups {
+                    key.truncate(key.find('\u{0}').unwrap_or(key.len()));
+                }
+            }
+            Some(at) => {
+                for &i in sorted.iter().filter(|&&i| entries[i].root == at.root) {
+                    let parts = parts(&entries[i].folder);
+                    if parts.len() < at.path.len() || parts[..at.path.len()] != at.path[..] {
+                        continue;
+                    }
+                    match parts.get(at.path.len()) {
+                        None => here.push(i),
+                        Some(name) => {
+                            let mut path = at.path.clone();
+                            path.push((*name).to_owned());
+                            add(
+                                name,
+                                Place {
+                                    root: at.root,
+                                    path,
+                                },
+                                i,
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        let total = |members: &[usize], f: &dyn Fn(&Entry) -> f64| -> f64 {
+            members.iter().map(|&i| f(&entries[i])).sum()
+        };
+        match self.sort {
+            Sort::Name => groups.sort_by(|a, b| natural_cmp(&a.0, &b.0)),
+            Sort::Newest => groups
+                .sort_by_key(|g| std::cmp::Reverse(g.2.iter().map(|&i| entries[i].modified).max())),
+            Sort::Longest => groups.sort_by(|a, b| {
+                let f = |e: &Entry| e.duration.unwrap_or(0.0);
+                total(&b.2, &f).total_cmp(&total(&a.2, &f))
+            }),
+            Sort::Largest => groups.sort_by(|a, b| {
+                let f = |e: &Entry| e.size as f64;
+                total(&b.2, &f).total_cmp(&total(&a.2, &f))
+            }),
+        }
+        let dirs = groups
+            .into_iter()
+            .map(|(name, place, members)| Folder {
+                name,
+                place,
+                count: members.len(),
+                samples: members.into_iter().take(8).collect(),
+            })
+            .collect();
+        (dirs, here)
+    }
+
+    /// Opens the `at`-th folder tile.
+    pub(crate) fn open_dir(&mut self, at: usize) {
+        if let Some(dir) = self.dirs.get(at) {
+            self.place = Some(dir.place.clone());
+            self.refresh();
+        }
+    }
+
+    /// Opens a folder from the path bar (`None`: the top).
+    pub(crate) fn go_to(&mut self, place: Option<Place>) {
+        self.place = place;
+        self.refresh();
+    }
+
+    /// Goes up one folder. Returns false at the top.
+    pub(crate) fn up(&mut self) -> bool {
+        if !self.browsing() || self.at_top() {
+            return false;
+        }
+        let Some(mut place) = self.place.take() else {
+            return false;
+        };
+        if place.path.pop().is_some() && (self.folders.len() > 1 || !place.path.is_empty()) {
+            self.place = Some(place);
+        }
+        self.refresh();
+        true
+    }
+
+    /// The path bar: each step's name and where it leads, from the top.
+    pub(crate) fn crumbs(&self) -> Vec<(String, Option<Place>)> {
+        let mut out = vec![(t("Library").to_owned(), None)];
+        let Some(here) = self.here() else { return out };
+        if self.folders.len() > 1 {
+            let name = self
+                .folders
+                .get(here.root)
+                .and_then(|f| f.file_name())
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            out.push((
+                name,
+                Some(Place {
+                    root: here.root,
+                    path: Vec::new(),
+                }),
+            ));
+        }
+        for depth in 1..=here.path.len() {
+            out.push((
+                here.path[depth - 1].clone(),
+                Some(Place {
+                    root: here.root,
+                    path: here.path[..depth].to_vec(),
+                }),
+            ));
+        }
+        out
+    }
+
+    /// Every video under the open folder, in the order the grid shows them: each folder in
+    /// turn (and the folders inside it, the same way), then the videos in the folder itself.
+    pub(crate) fn play_all(&self) -> Vec<usize> {
+        let mut sorted: Vec<usize> = (0..self.entries.len()).collect();
+        self.sort_videos(&mut sorted);
+        let mut out = Vec::new();
+        self.walk(self.here().as_ref(), &sorted, &mut out);
+        out
+    }
+
+    fn walk(&self, place: Option<&Place>, sorted: &[usize], out: &mut Vec<usize>) {
+        let (dirs, here) = self.listing(place, sorted);
+        for dir in dirs {
+            self.walk(Some(&dir.place), sorted, out);
+        }
+        out.extend(here);
+    }
+}
+
+/// The folder names in an entry's relative folder.
+fn parts(folder: &str) -> Vec<&str> {
+    folder
+        .split(['\\', '/'])
+        .filter(|p| !p.is_empty())
+        .collect()
+}
+
+/// Compares names the way people read them: case aside, and runs of digits by their value, so
+/// "Episode 2" comes before "Episode 10".
+pub(crate) fn natural_cmp(a: &str, b: &str) -> std::cmp::Ordering {
+    use std::cmp::Ordering;
+    let (mut x, mut y) = (a.chars().peekable(), b.chars().peekable());
+    loop {
+        match (x.peek().copied(), y.peek().copied()) {
+            (None, None) => return a.cmp(b),
+            (None, _) => return Ordering::Less,
+            (_, None) => return Ordering::Greater,
+            (Some(c), Some(d)) if c.is_ascii_digit() && d.is_ascii_digit() => {
+                let take = |it: &mut std::iter::Peekable<std::str::Chars<'_>>| {
+                    let mut digits = String::new();
+                    while let Some(c) = it.peek().copied().filter(char::is_ascii_digit) {
+                        digits.push(c);
+                        it.next();
+                    }
+                    digits
+                };
+                let (m, n) = (take(&mut x), take(&mut y));
+                let (m, n) = (m.trim_start_matches('0'), n.trim_start_matches('0'));
+                let order = m.len().cmp(&n.len()).then_with(|| m.cmp(n));
+                if order != Ordering::Equal {
+                    return order;
+                }
+            }
+            (Some(c), Some(d)) => {
+                let order = c.to_lowercase().cmp(d.to_lowercase());
+                if order != Ordering::Equal {
+                    return order;
+                }
+                x.next();
+                y.next();
+            }
+        }
     }
 }
 
@@ -227,6 +519,7 @@ pub(crate) fn find(root: &Path, stop: &AtomicBool) -> Vec<Entry> {
                     .map(|p| p.to_string_lossy().into_owned())
                     .unwrap_or_default();
                 out.push(Entry {
+                    root: 0,
                     name: path
                         .file_stem()
                         .map(|n| n.to_string_lossy().into_owned())
@@ -262,8 +555,11 @@ fn scan(
     };
     let mut todo: Vec<(PathBuf, u64, u64)> = Vec::new();
     let mut seen = std::collections::HashSet::new();
-    for folder in folders {
+    for (root, folder) in folders.iter().enumerate() {
         let mut found = find(folder, stop);
+        for e in &mut found {
+            e.root = root;
+        }
         found.retain(|e| seen.insert(e.path.clone()));
         todo.extend(found.iter().map(|e| (e.path.clone(), e.modified, e.size)));
         if tx.send(Message::Found(found)).is_err() {
@@ -469,6 +765,7 @@ mod tests {
     fn entry(name: &str, folder: &str, size: u64, modified: u64, duration: f64) -> Entry {
         Entry {
             path: PathBuf::from(format!("{folder}/{name}.mp4")),
+            root: 0,
             name: name.into(),
             folder: folder.into(),
             size,
@@ -502,6 +799,110 @@ mod tests {
         lib.set_sort(Sort::Largest);
         assert_eq!(lib.shown, vec![0, 2, 1]);
         assert_eq!(Sort::from_code(Sort::Largest.code()), Sort::Largest);
+    }
+
+    fn tree() -> Library {
+        let mut lib = Library {
+            folders: vec![PathBuf::from("Videos")],
+            entries: vec![
+                entry("Episode 10", "Anime/Season 1", 1, 1, 1.0),
+                entry("Episode 2", "Anime/Season 1", 1, 1, 1.0),
+                entry("Iron Man", "Marvel", 1, 5, 1.0),
+                entry("random", "", 1, 2, 1.0),
+                entry("Thor", "Marvel", 1, 4, 1.0),
+                entry("Episode 1", "Anime\\Season 2", 1, 1, 1.0),
+            ],
+            sort: Sort::Name,
+            ..Library::default()
+        };
+        lib.refresh();
+        lib
+    }
+
+    fn names(lib: &Library, list: &[usize]) -> Vec<String> {
+        list.iter().map(|&i| lib.entries[i].name.clone()).collect()
+    }
+
+    #[test]
+    fn folder_view_walks_the_folders_on_disk() {
+        let mut lib = tree();
+        assert!(lib.at_top());
+        let dirs: Vec<&str> = lib.dirs.iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(dirs, ["Anime", "Marvel"]);
+        assert_eq!(lib.dirs[0].count, 3);
+        assert_eq!(names(&lib, &lib.shown), ["random"]);
+        lib.open_dir(0);
+        let dirs: Vec<&str> = lib.dirs.iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(dirs, ["Season 1", "Season 2"], "both slashes split folders");
+        assert!(lib.shown.is_empty());
+        lib.open_dir(0);
+        assert_eq!(names(&lib, &lib.shown), ["Episode 2", "Episode 10"]);
+        let crumbs: Vec<String> = lib.crumbs().into_iter().map(|c| c.0).collect();
+        assert_eq!(crumbs, ["Library", "Anime", "Season 1"]);
+        assert!(lib.up());
+        assert!(lib.up());
+        assert!(lib.at_top());
+        assert!(!lib.up());
+        // A search, or the All videos view, shows every video.
+        lib.set_query("episode");
+        assert!(lib.dirs.is_empty());
+        assert_eq!(lib.shown.len(), 3);
+        lib.set_query("");
+        lib.view = View::All;
+        lib.refresh();
+        assert_eq!(lib.shown.len(), 6);
+    }
+
+    #[test]
+    fn play_all_follows_the_order_on_screen() {
+        let mut lib = tree();
+        assert_eq!(
+            names(&lib, &lib.play_all()),
+            [
+                "Episode 2",
+                "Episode 10",
+                "Episode 1",
+                "Iron Man",
+                "Thor",
+                "random"
+            ]
+        );
+        lib.set_sort(Sort::Newest);
+        let dirs: Vec<&str> = lib.dirs.iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(
+            dirs,
+            ["Marvel", "Anime"],
+            "the folder with the newest video first"
+        );
+        lib.open_dir(0);
+        assert_eq!(names(&lib, &lib.play_all()), ["Iron Man", "Thor"]);
+    }
+
+    #[test]
+    fn several_watched_folders_start_as_folders() {
+        let mut lib = tree();
+        lib.folders.push(PathBuf::from("Other"));
+        lib.entries.push(Entry {
+            root: 1,
+            ..entry("Clip", "", 1, 9, 1.0)
+        });
+        lib.refresh();
+        let dirs: Vec<&str> = lib.dirs.iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(dirs, ["Other", "Videos"]);
+        assert!(lib.shown.is_empty());
+        lib.open_dir(1);
+        assert_eq!(lib.crumbs().len(), 2);
+        assert_eq!(names(&lib, &lib.shown), ["random"]);
+        assert!(lib.up());
+        assert!(lib.at_top());
+        assert_eq!(lib.dirs.len(), 2);
+    }
+
+    #[test]
+    fn names_sort_with_numbers_in_order() {
+        let mut names = vec!["ep10", "Ep2", "ep1", "ep02b", "ep"];
+        names.sort_by(|a, b| natural_cmp(a, b));
+        assert_eq!(names, ["ep", "ep1", "Ep2", "ep02b", "ep10"]);
     }
 
     #[test]

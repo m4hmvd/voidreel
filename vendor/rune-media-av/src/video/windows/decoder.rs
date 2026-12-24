@@ -77,6 +77,9 @@ pub(super) struct Job {
     pub sound: Option<f32>,
     /// Requested WASAPI render endpoint ID, or `None` to follow the system default output.
     pub output_device: Option<String>,
+    /// Which audio track plays, and how late (voidreel patch).
+    pub audio_track: usize,
+    pub audio_delay: f64,
     /// Wakes the windows drawing the clip (news, or a picture after a wait).
     pub notify: Box<dyn Fn() + Send>,
     /// The clock audio follows.
@@ -87,7 +90,7 @@ pub(super) struct Job {
 
 /// Starts a decoder thread; it runs until `stop` or parking.
 pub(super) fn start(job: Job) -> Arc<Pipe> {
-    let pipe = Pipe::new(Inbox { looping: job.looping, sound: job.sound, output_device: job.output_device.clone(), touched: Some(rune_core::time::now()), ..Inbox::default() });
+    let pipe = Pipe::new(Inbox { looping: job.looping, sound: job.sound, output_device: job.output_device.clone(), audio_delay: job.audio_delay, touched: Some(rune_core::time::now()), ..Inbox::default() });
     let thread_pipe = pipe.clone();
     let spawned = std::thread::Builder::new().name("rune-video-decode".into()).spawn(move || {
         let _com = ComGuard::enter();
@@ -261,7 +264,7 @@ impl Decoder {
         let manager = device.as_ref().filter(|_| !software).map(|d| d.manager(lib)).transpose()?;
         let decode = manager.as_ref().map_or(Decode::Cpu, Decode::Gpu);
         let source = source.0.take().expect("source guard remains armed until mf::open");
-        let mut opened = mf::open(lib, source, job.kind, decode, true)?;
+        let mut opened = mf::open(lib, source, job.kind, decode, true, job.audio_track)?;
         let t_reader = us(t0);
         let duration = opened.duration;
         let picture = opened.picture;
@@ -279,6 +282,9 @@ impl Decoder {
         let opened_us = us(t0);
         let steps = format!("Media Foundation at {t_mf}, D3D11 at {t_device}, source at {t_source}, reader at {t_reader}, ring at {opened_us}");
         let audio_queue = opened.sound.map(Queue::new);
+        if let Some(q) = &audio_queue {
+            q.set_delay(job.audio_delay);
+        }
         let video = StreamTrack::from_index(opened.video);
         let audio = StreamTrack::from_index(opened.audio);
         let mut d = Self { reader: opened.reader, facts, ring, audio_queue, output: None, output_on: false, output_device: None, video, audio, opened_us, steps, layer: None, presented_at: None, awaiting_gpu };
@@ -386,6 +392,9 @@ impl Decoder {
                     }
                     if let (Some(q), Some(gain)) = (&self.audio_queue, s.sound) {
                         q.set_gain(gain);
+                    }
+                    if let Some(q) = &self.audio_queue {
+                        q.set_delay(s.audio_delay);
                     }
                     self.follow_layer(&mut s);
                     self.reclaim(&mut s);

@@ -291,6 +291,8 @@ pub(super) struct Feed {
     pub(super) cursor: Option<f64>,
     /// Time-stretch state while playing at a speed other than 1x (voidreel patch).
     stretch: Option<super::stretch::Stretch>,
+    /// Seconds the sound plays after the picture (voidreel patch, `Player::set_audio_delay`).
+    pub(super) delay: f64,
 }
 
 /// The decoded chunks as a [`super::stretch::Source`].
@@ -443,6 +445,9 @@ impl Feed {
         want: f64,
         heard_pos: f64,
     ) -> Option<f64> {
+        // A delayed sound plays what the picture showed `delay` seconds ago. A change of delay
+        // is a jump past `SLOP`, so it re-syncs with a de-click ramp and never nudges the clock.
+        let (want, heard_pos) = (want - self.delay, heard_pos - self.delay);
         if (speed - 1.0).abs() < 1e-6 || channels == 0 || !rate.is_finite() || rate <= 0.0 || !want.is_finite() {
             if self.stretch.take().is_some() {
                 self.cursor = None;

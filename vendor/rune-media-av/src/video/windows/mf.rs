@@ -347,7 +347,7 @@ fn build_reader(
 /// Reads `source` and sets up the streams `kind` plays: for video the first video stream as
 /// NV12 and, when `audio`, the first audio stream as float; for audio only the audio stream.
 /// Takes ownership of `source` and shuts it down when the returned `Reader` drops (or on error).
-pub(super) fn open(lib: &'static Library, source: IMFMediaSource, kind: Kind, decode: Decode<'_>, audio: bool) -> Result<Opened, String> {
+pub(super) fn open(lib: &'static Library, source: IMFMediaSource, kind: Kind, decode: Decode<'_>, audio: bool, audio_track: usize) -> Result<Opened, String> {
     let manager = match decode {
         Decode::Gpu(m) => Some(m.clone()),
         Decode::Cpu => None,
@@ -366,7 +366,9 @@ pub(super) fn open(lib: &'static Library, source: IMFMediaSource, kind: Kind, de
         // SAFETY: stream selection and type negotiation on the reader this thread made.
         unsafe {
             reader.SetStreamSelection(MF_SOURCE_READER_ALL_STREAMS.0 as u32, false).ok();
-            let (video, audio_index) = streams(&reader);
+            let (video, first_audio) = streams(&reader);
+            // voidreel patch: the chosen audio track, or the first when there is no such track.
+            let audio_index = audio_streams(&reader).get(audio_track).copied().or(first_audio);
             let (video, picture) = match video.filter(|_| kind == Kind::Video) {
                 Some(index) => {
                     reader.SetStreamSelection(index, true).map_err(mf_message)?;
@@ -449,15 +451,47 @@ pub(super) unsafe fn streams(reader: &IMFSourceReader) -> (Option<u32>, Option<u
     (video, audio)
 }
 
+/// The indexes of every audio stream, in order (voidreel patch).
+pub(super) unsafe fn audio_streams(reader: &IMFSourceReader) -> Vec<u32> {
+    let mut out = Vec::new();
+    // SAFETY: native type reads on a live reader; an index past the last stream fails.
+    unsafe {
+        for index in 0..64 {
+            let Ok(t) = reader.GetNativeMediaType(index, 0) else { break };
+            if t.GetMajorType().is_ok_and(|major| major == MFMediaType_Audio) {
+                out.push(index);
+            }
+        }
+    }
+    out
+}
+
 /// Stream `index` set up as float audio. It stays selected; the decoder deselects it while muted.
 unsafe fn sound(lib: &Library, reader: &IMFSourceReader, index: u32) -> Result<Sound, String> {
     // SAFETY: as in `open`.
     unsafe {
         reader.SetStreamSelection(index, true).map_err(mf_message)?;
-        let wanted = lib.media_type()?;
-        wanted.SetGUID(&MF_MT_MAJOR_TYPE, &MFMediaType_Audio).map_err(mf_message)?;
-        wanted.SetGUID(&MF_MT_SUBTYPE, &MFAudioFormat_Float).map_err(mf_message)?;
-        if let Err(e) = reader.SetCurrentMediaType(index, None, &wanted) {
+        // Float samples; `channels` asks the decoder to mix to that many.
+        let float = |channels: Option<u32>| -> Result<_, String> {
+            let wanted = lib.media_type()?;
+            wanted.SetGUID(&MF_MT_MAJOR_TYPE, &MFMediaType_Audio).map_err(mf_message)?;
+            wanted.SetGUID(&MF_MT_SUBTYPE, &MFAudioFormat_Float).map_err(mf_message)?;
+            if let Some(n) = channels {
+                wanted.SetUINT32(&MF_MT_AUDIO_NUM_CHANNELS, n).map_err(mf_message)?;
+            }
+            Ok(wanted)
+        };
+        // voidreel patch: surround (5.1, 7.1) is mixed down to stereo by the decoder. The
+        // WASAPI stream is opened with a plain WAVEFORMATEX, which Windows only accepts for one
+        // or two channels, so a surround stream never opened and those videos played silent.
+        let native = reader
+            .GetNativeMediaType(index, 0)
+            .ok()
+            .and_then(|t| t.GetUINT32(&MF_MT_AUDIO_NUM_CHANNELS).ok())
+            .unwrap_or(2);
+        let stereo = native > 2
+            && reader.SetCurrentMediaType(index, None, &float(Some(2))?).is_ok();
+        if !stereo && let Err(e) = reader.SetCurrentMediaType(index, None, &float(None)?) {
             reader.SetStreamSelection(index, false).ok();
             return Err(no_decoder(e, "audio"));
         }

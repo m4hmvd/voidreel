@@ -6,19 +6,32 @@ A-B loop
 About
 Add a folder to the library
 Add a folder to your library
+Add bookmark
 Add folder
 Add folder…
 Add subtitle file…
 Add subtitles
 Add voidreel to Open with for MP4, MKV, WebM and other videos.
 Adding voidreel to the Start menu…
+Adjust colour
+Adjust colour…
 All files
 All videos
 Also delete my settings
 Always on top
 Appearance
+Audio
+Audio and subtitles
+Audio: {name}
 Back to app
 Back to the video
+Bookmark {time}
+Bookmarked {time}
+Bookmarks
+Bookmarks and go to time
+Bookmarks show on the timeline. Ctrl+← and Ctrl+→ jump between them.
+Brighter
+Brightness
 Build your library
 Can't open video
 Cancel
@@ -36,13 +49,16 @@ Closing voidreel…
 Color scheme
 Continue watching
 Continue {name}
+Contrast
 Copying voidreel…
 Couldn't download yt-dlp. {why}
 Couldn't find your Pictures folder
 Couldn't read subtitles from {name}
 Couldn't save the frame
 Couldn't save the frame: {why}
+Couldn't save the playlist: {why}
 Dark
+Darker
 Delay {s} s
 Desktop shortcut
 Details
@@ -50,6 +66,7 @@ Dismiss
 Download
 Downloading…
 Downloads
+Drag to reorder
 Drop files or a folder anywhere in the window, or choose them from your computer.
 Drop to play
 Every keyboard shortcut
@@ -61,6 +78,7 @@ Finding the video on that page…
 Finding…
 Fit
 Folder
+Folders
 Follow Windows, or always use the light or dark version of the theme.
 Frame rate
 Fullscreen
@@ -69,8 +87,11 @@ Get the download tools
 Get yt-dlp, which sites like YouTube need
 Getting the video ready…
 Getting things ready…
+Go to time
+Go to {time}
 H.264 / AAC MP4 plays best
 How far the arrow keys and skip buttons jump. Shift+arrow always skips 30 s.
+Hue
 Install
 Install in
 Install voidreel
@@ -86,6 +107,8 @@ Keyboard
 Language
 Largest
 Length
+Less colour
+Less contrast
 Library
 Light
 Link
@@ -100,13 +123,17 @@ Made for watching, not for waiting.
 Made with Rust
 Make voidreel your default video player
 Mini player
+Mirror
 Mode
+More colour
+More contrast
 Mute
 Name
 Newest
 Next / previous video
 Next video
 No audio track
+No bookmarks yet. Press Ctrl+B to add one.
 No folder
 No folder for yt-dlp.
 No folders yet. Add the folders where you keep videos.
@@ -115,6 +142,7 @@ No matches
 No settings match
 No subtitles. Drop an .srt, .vtt or .ass file on the window
 No videos found
+No videos here
 Normal speed
 Nothing in the library matches “{query}”.
 Off
@@ -123,6 +151,7 @@ Open a link
 Open a video before adding subtitles
 Open a video to start
 Open an .srt, .vtt or .ass file with the same name as the video automatically.
+Open playlist
 Open several videos or a folder to fill the queue.
 Open the last crash log
 Open video
@@ -134,19 +163,36 @@ Opening video
 Opens Windows' Default apps, where you choose it.
 Paste a link from YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo and most other sites, or to a video file or stream. Play it now, or download it to watch later.
 Pause
+Pause at the end of this video
+Pause in {n} minutes
+Pausing at the end of this video
+Pausing in {n} min
 Picture
 Picture fit
-Picture size
+Picture mirrored
+Picture not mirrored
+Picture turned left
+Picture turned right
+Picture upright
+Picture upside down
 Picture: {fit}
 Play
+Play everything in this folder, in the order shown
+Play folder
 Play or pause
 Play queue
 Play the next video
+Play the sound earlier
+Play the sound later
 Play {name}
 Playback
 Playback position
 Playback speed
+Playlist
+Playlist for older players
+Playlists
 Press Z or X while a video plays to show subtitles 0.1 s earlier or later.
+Previous / next bookmark
 Previous video
 Put voidreel on your desktop as well as in the Start menu.
 Queue
@@ -154,6 +200,7 @@ Reading videos… {done} of {n}
 Recent
 Remove
 Remove from queue
+Remove the bookmark at {time}
 Remove voidreel?
 Removing voidreel…
 Reopening a video longer than a minute continues from the last position.
@@ -165,13 +212,19 @@ Repeat: all
 Repeat: off
 Repeat: this video
 Replay
+Reset colour
+Reset zoom
 Resume where you left off
-Resume, autoplay, screen sleep and skip length
+Resume, autoplay, skip length and sound output
 Resumed at {time}. Press Home to start over
 Same as Windows
+Saturation
+Save as playlist
 Save downloads in
 Save frame
+Save playlist
 Saved
+Saved the playlist “{name}”
 Saved {name}
 Saved “{title}”
 Saving frame…
@@ -185,7 +238,10 @@ Settings
 Settings sections
 Setup
 Setup couldn't finish
+Shift hue left
+Shift hue right
 Shortcuts
+Show
 Show in folder
 Show subtitles earlier
 Show subtitles later
@@ -200,9 +256,17 @@ Skip back
 Skip back / forward
 Skip forward
 Skip length
+Sleep timer
+Sleep timer off
+Sleep timer · end of video
+Sleep timer · {n} min left
+Sleep timer: paused
 Slower / faster
 Sort by
 Sound
+Sound delay {d}
+Sound earlier / later
+Sound output
 Speed
 Speed {rate}
 Start / end
@@ -229,6 +293,7 @@ That folder has no videos voidreel can play.
 That folder isn't available
 That isn't a link. Links start with http:// or https://.
 That link has no video voidreel can play.
+That playlist has no videos voidreel can find.
 The download stopped.
 The downloaded yt-dlp didn't match its published checksum, so voidreel deleted it.
 The downloaded yt-dlp doesn't run.
@@ -236,18 +301,28 @@ The file picker couldn't open. Drop a video here instead.
 The folders voidreel watches for videos
 Theme
 Themes from OpenCode, MIT License, © 2025 opencode
+There's a bookmark here already
 There's no folder to save downloads in. Pick one in Settings › Library.
 These folders have no videos voidreel can play. Add another folder or scan again.
+This folder has no videos voidreel can play.
 This removes voidreel, its shortcuts and its place in Open with. Your videos stay where they are.
 This takes a few seconds.
 Timing
 Toggle playback
+Track {n}
 Try again
 Try another file or an MP4 with H.264 video.
+Turn
+Turn left
+Turn right
+Turn the picture
+Type a time like 1:23, 1:02:03 or 50%.
 Typeset in Inter and OpenMono
 Unknown
 Unmute
+Up a library folder
 Up next
+Up one folder
 Update
 Update voidreel
 Updating voidreel…
@@ -256,9 +331,9 @@ Version and credits
 Version {v}
 Video by Windows Media Foundation
 Video details
-Videos
 Videos and folders join the queue. Subtitle files attach to the open video.
-Videos and subtitles
+Videos and playlists
+Videos, playlists and subtitles
 Volume
 Watched folders
 Watching {name}
@@ -267,6 +342,10 @@ Windows didn't let voidreel be removed. Close voidreel and try again.
 Windows didn't say where programs go.
 Yes
 Your theme, library, watch history and the download tools.
+Zoom in
+Zoom in / out
+Zoom out
+Zoom {z}
 voidreel closed unexpectedly last time. Settings › About has the crash log.
 voidreel couldn't be removed
 voidreel is ready

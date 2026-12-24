@@ -150,3 +150,27 @@ glyph!(
     COLLAPSE,
     r#"<path d="M9 4.75V7.5A1.5 1.5 0 0 1 7.5 9H4.75"/><path d="M19.25 9H16.5A1.5 1.5 0 0 1 15 7.5V4.75"/><path d="M15 19.25V16.5a1.5 1.5 0 0 1 1.5-1.5h2.75"/><path d="M4.75 15H7.5A1.5 1.5 0 0 1 9 16.5v2.75"/>"#
 );
+glyph!(
+    BOOKMARK,
+    r#"<path d="M18.25 20.25 12 16.75l-6.25 3.5V5.5A1.75 1.75 0 0 1 7.5 3.75h9a1.75 1.75 0 0 1 1.75 1.75Z"/>"#
+);
+glyph!(
+    ROTATE_RIGHT,
+    r#"<path d="M20.25 12a8.25 8.25 0 1 1-8.25-8.25c2.3 0 4.5.92 6.18 2.51l2.07 2.07"/><path d="M20.25 3.75v4.6h-4.6"/>"#
+);
+glyph!(
+    ROTATE_LEFT,
+    r#"<path d="M3.75 12A8.25 8.25 0 1 0 12 3.75c-2.3 0-4.5.92-6.18 2.51L3.75 8.33"/><path d="M3.75 3.75v4.6h4.6"/>"#
+);
+glyph!(
+    MIRROR,
+    r#"<path d="M12 3.5v2"/><path d="M12 9v2"/><path d="M12 13v2"/><path d="M12 18.5v2"/><path d="m8.25 7.5-4.5 4.5 4.5 4.5Z"/><path d="m15.75 7.5 4.5 4.5-4.5 4.5Z"/>"#
+);
+glyph!(
+    GRIP,
+    r#"<circle cx="9" cy="6" r="1" fill="currentColor"/><circle cx="15" cy="6" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="18" r="1" fill="currentColor"/><circle cx="15" cy="18" r="1" fill="currentColor"/>"#
+);
+glyph!(
+    SAVE,
+    r#"<path d="M15.1 3.75c.47 0 .91.18 1.24.51l3.4 3.4c.33.33.51.77.51 1.24v9.35a1.75 1.75 0 0 1-1.75 1.75H5.5a1.75 1.75 0 0 1-1.75-1.75V5.5A1.75 1.75 0 0 1 5.5 3.75Z"/><path d="M16.75 20.25v-6.5a1 1 0 0 0-1-1h-7.5a1 1 0 0 0-1 1v6.5"/><path d="M7.25 3.75V7.5a1 1 0 0 0 1 1h6"/>"#
+);

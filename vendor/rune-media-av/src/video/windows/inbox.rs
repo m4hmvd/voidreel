@@ -33,6 +33,8 @@ pub(super) struct Inbox {
     pub sound: Option<f32>,
     /// Requested WASAPI render endpoint ID, or `None` to follow the system default output.
     pub output_device: Option<String>,
+    /// Seconds the sound plays after the picture (voidreel patch).
+    pub audio_delay: f64,
     pub stop: bool,
     /// When a frame last drew the clip.
     pub touched: Option<Instant>,

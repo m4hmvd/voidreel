@@ -36,7 +36,9 @@ inherits = "release"
 lto = "fat"
 codegen-units = 1
 
-# rune-media-av with sound at speeds other than 1x on Windows (pitch-preserving time-stretch).
+# rune-media-av with sound at speeds other than 1x on Windows (pitch-preserving time-stretch),
+# surround (5.1, 7.1) sound mixed down to stereo instead of playing silent, and audio track
+# choice and sound delay.
 # See vendor/rune-media-av/PATCHES.md.
 [patch."https://github.com/anomalyco/rune"]
 rune-media-av = { path = "vendor/rune-media-av" }

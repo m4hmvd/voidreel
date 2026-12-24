@@ -691,3 +691,364 @@ fn home_button_and_ctrl_h_go_back_to_the_start_page() {
     tap(&mut rt, "titlebar-brand");
     assert!(rt.state.player.is_none());
 }
+
+fn ctrl(rt: &mut Runtime<State>, c: char) {
+    key(
+        rt,
+        Key::Command(c),
+        Mods {
+            cmd: true,
+            ..Default::default()
+        },
+    );
+}
+
+fn temp_dir(name: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("voidreel-{name}-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+#[test]
+fn turning_zooming_and_colour_change_the_picture() {
+    let mut rt = opened((800.0, 450.0));
+    let before = rt.find("video").unwrap();
+    ctrl(&mut rt, 'r');
+    assert_eq!(rt.state.view.turns, 1);
+    // A turned picture stays centred.
+    let after = rt.find("video").unwrap();
+    assert!((before.0 - after.0).abs() < 1.0 && (before.1 - after.1).abs() < 1.0);
+    ctrl(&mut rt, '=');
+    ctrl(&mut rt, '=');
+    assert!(rt.state.view.zoom > 1.5);
+    ctrl(&mut rt, '0');
+    assert_eq!(rt.state.view.zoom, 1.0);
+    tap(&mut rt, "picture");
+    tap(&mut rt, "mirror");
+    assert!(rt.state.view.mirror);
+    assert!(rt.find("grade").is_none());
+    tap(&mut rt, "adjust-open");
+    tap(&mut rt, "brightness-more");
+    tap(&mut rt, "saturation-less");
+    assert_eq!(rt.state.adjust.brightness, 1.05);
+    assert_eq!(rt.state.adjust.saturation, 0.95);
+    assert!(rt.find("grade").is_some());
+    tap(&mut rt, "adjust-reset");
+    assert!(rt.state.adjust.is_identity());
+    tap(&mut rt, "adjust-back");
+    assert_eq!(rt.state.menu, Some(Menu::Picture));
+    // The next video starts upright; colour stays until reset.
+    rt.state.adjust.contrast = 1.2;
+    rt.state.open(CLIP.into());
+    assert!(rt.state.view.is_identity());
+    assert_eq!(rt.state.adjust.contrast, 1.2);
+}
+
+#[test]
+fn bookmarks_persist_show_and_jump() {
+    let dir = temp_dir("marks");
+    let file = dir.join("prefs.json");
+    let mut s = State::default();
+    s.load_prefs(Prefs::at(&file));
+    s.open(CLIP.into());
+    let mut rt = runtime(s, (800.0, 450.0));
+    rt.frame(0.0);
+    rt.frame(0.1);
+    let p = rt.state.player.clone().unwrap();
+    p.pause();
+    p.seek(2.0);
+    ctrl(&mut rt, 'b');
+    p.seek(6.0);
+    ctrl(&mut rt, 'b');
+    ctrl(&mut rt, 'b');
+    assert_eq!(rt.state.marks(), [2.0, 6.0]);
+    p.seek(0.0);
+    key(
+        &mut rt,
+        Key::Right,
+        Mods {
+            cmd: true,
+            ..Default::default()
+        },
+    );
+    assert!((p.time() - 2.0).abs() < 0.1, "time {}", p.time());
+    tap(&mut rt, "marks");
+    tap(&mut rt, "mark-1");
+    assert!((p.time() - 6.0).abs() < 0.1);
+    tap(&mut rt, "mark-remove-0");
+    assert_eq!(rt.state.marks(), [6.0]);
+    let mut again = State::default();
+    again.load_prefs(Prefs::at(&file));
+    again.open(CLIP.into());
+    assert_eq!(again.marks(), [6.0]);
+    std::fs::remove_dir_all(dir).ok();
+}
+
+#[test]
+fn go_to_time_opens_with_ctrl_g_and_seeks() {
+    let mut rt = opened((800.0, 450.0));
+    ctrl(&mut rt, 'g');
+    assert_eq!(rt.state.menu, Some(Menu::Marks));
+    assert!(rt.find("goto-input").is_some());
+    rt.state.go_to("0:05");
+    let p = rt.state.player.clone().unwrap();
+    assert!((p.time() - 5.0).abs() < 0.1);
+    assert_eq!(rt.state.menu, None);
+    rt.state.go_to("soon");
+    assert!(rt.state.toast.is_some());
+}
+
+#[test]
+fn sleep_timer_fades_and_pauses_or_stops_at_the_end() {
+    let mut s = State::default();
+    s.open_all(vec![CLIP.into(), CLIP.into()]);
+    let mut rt = runtime(s, (800.0, 450.0));
+    rt.frame(0.0);
+    rt.state.set_sleep(Some(None));
+    let p = rt.state.player.clone().unwrap();
+    p.seek(p.duration().unwrap() - 0.2);
+    for _ in 0..10 {
+        rt.frame(0.1);
+    }
+    assert_eq!(rt.state.index, 0, "the queue stops at the end");
+    assert_eq!(rt.state.sleep, None);
+
+    rt.state.play_index(1);
+    rt.state.set_sleep(Some(Some(15)));
+    assert_eq!(rt.state.sleep_left(), Some(15));
+    let p = rt.state.player.clone().unwrap();
+    let at = rt.state.now + 15.0 * 60.0;
+    rt.frame(at - 5.0 - rt.state.now);
+    assert!(p.volume() < rt.state.volume, "fading");
+    rt.frame(10.0);
+    assert!(!p.is_playing());
+    assert_eq!(rt.state.sleep, None);
+    assert!((p.volume() - rt.state.volume).abs() < 0.001);
+}
+
+#[test]
+fn queue_rows_reorder_by_dragging_and_the_playing_one_stays() {
+    let mut s = State {
+        queue: vec!["a.mp4".into(), "b.mp4".into(), "c.mp4".into()],
+        ..Default::default()
+    };
+    s.move_in_queue(0, 2);
+    assert_eq!(
+        s.queue,
+        [PathBuf::from("b.mp4"), "c.mp4".into(), "a.mp4".into()]
+    );
+    assert_eq!(s.index, 2);
+    s.move_in_queue(0, 1);
+    assert_eq!(s.index, 2);
+    s.move_in_queue(2, 0);
+    assert_eq!(s.index, 0);
+    s.move_in_queue(1, 2);
+    assert_eq!(s.index, 0);
+
+    let mut s = State::default();
+    s.open_all(vec![CLIP.into(), CLIP.into(), CLIP.into()]);
+    let mut rt = runtime(s, (800.0, 450.0));
+    rt.frame(0.0);
+    press(&mut rt, "q");
+    let (x, y) = rt.find("queue-grip-0").unwrap();
+    rt.pointer_down(x, y);
+    rt.pointer_move(x, y + 40.0);
+    rt.pointer_move(x, y + 75.0);
+    rt.frame(0.016);
+    assert_eq!(rt.state.queue_drag, Some((0, 2)));
+    rt.pointer_up(x, y + 75.0);
+    rt.frame(0.016);
+    assert_eq!(rt.state.queue_drag, None);
+    assert_eq!(rt.state.index, 2);
+}
+
+#[test]
+fn playlists_open_into_the_queue_and_save_back() {
+    let dir = temp_dir("playlist");
+    let clip = std::fs::canonicalize(CLIP).unwrap();
+    let clip = PathBuf::from(clip.to_string_lossy().trim_start_matches(r"\\?\"));
+    let list = dir.join("mix.m3u");
+    std::fs::write(
+        &list,
+        format!("#EXTM3U\n{}\n{}\n", clip.display(), clip.display()),
+    )
+    .unwrap();
+    let mut s = State::default();
+    s.open_all(vec![list.clone()]);
+    assert_eq!(s.queue, [clip.clone(), clip.clone()]);
+    assert!(s.player.is_some());
+    let saved = dir.join("again");
+    s.save_playlist(&saved);
+    let saved = saved.with_extension("m3u8");
+    assert_eq!(playlist::read(&saved).unwrap(), [clip.clone(), clip]);
+    let empty = dir.join("empty.m3u8");
+    std::fs::write(&empty, "#EXTM3U\nmissing.mp4\n").unwrap();
+    s.open_all(vec![empty]);
+    assert_eq!(s.queue.len(), 2, "an empty playlist leaves the queue alone");
+    std::fs::remove_dir_all(dir).ok();
+}
+
+#[test]
+fn library_folders_open_play_in_order_and_escape_goes_up() {
+    let dir = temp_dir("library-tree");
+    for (folder, name) in [
+        ("Show/Season 1", "Episode 10.mp4"),
+        ("Show/Season 1", "Episode 2.mp4"),
+        ("Show", "Trailer.mp4"),
+        ("", "Loose.mp4"),
+    ] {
+        let at = dir.join(folder);
+        std::fs::create_dir_all(&at).unwrap();
+        std::fs::copy(CLIP, at.join(name)).unwrap();
+    }
+    let mut s = State::default();
+    s.library.folders = vec![dir.clone()];
+    s.library.sort = library::Sort::Name;
+    s.library.rescan(None);
+    let mut rt = runtime(s, (960.0, 620.0));
+    for _ in 0..400 {
+        rt.frame(0.016);
+        if !rt.state.library.scanning {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    rt.frame(0.016);
+    assert!(rt.find("dir-0").is_some(), "the Show folder");
+    assert!(rt.find("lib-0").is_some(), "the loose video");
+    assert!(rt.find("library-up").is_none(), "nothing above the top");
+    tap(&mut rt, "dir-0");
+    assert!(rt.find("crumb-0").is_some());
+    tap(&mut rt, "dir-0");
+    let names = |rt: &Runtime<State>| -> Vec<String> {
+        rt.state
+            .queue
+            .iter()
+            .map(|p| p.file_stem().unwrap().to_string_lossy().into_owned())
+            .collect()
+    };
+    tap(&mut rt, "lib-0");
+    assert_eq!(names(&rt), ["Episode 2", "Episode 10"]);
+    key(&mut rt, Key::Command('l'), Mods::default());
+    key(&mut rt, Key::Escape, Mods::default());
+    assert_eq!(
+        rt.state.library.crumbs().len(),
+        2,
+        "Escape goes up one folder"
+    );
+    tap(&mut rt, "play-folder");
+    assert_eq!(names(&rt), ["Episode 2", "Episode 10", "Trailer"]);
+    key(&mut rt, Key::Command('l'), Mods::default());
+    tap(&mut rt, "crumb-0");
+    assert!(rt.state.library.at_top());
+    tap(&mut rt, "view-all");
+    assert_eq!(rt.state.library.shown.len(), 4);
+    assert!(rt.state.library.dirs.is_empty());
+    std::fs::remove_dir_all(dir).ok();
+}
+
+/// Every video in `VOIDREEL_SOUND_DIR` plays with its sound on, at normal and faster speeds,
+/// and moving through the queue keeps it on.
+#[test]
+#[ignore = "needs VOIDREEL_SOUND_DIR with real films"]
+fn every_video_plays_with_sound() {
+    let dir = PathBuf::from(std::env::var("VOIDREEL_SOUND_DIR").expect("VOIDREEL_SOUND_DIR"));
+    let mut files: Vec<PathBuf> = std::fs::read_dir(&dir)
+        .unwrap()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| queue::is_video(p))
+        .collect();
+    files.sort();
+    let mut s = State::default();
+    s.open_all(files.clone());
+    let mut rt = runtime(s, (640.0, 360.0));
+    for (at, file) in files.iter().enumerate() {
+        if at > 0 {
+            press(&mut rt, "n");
+        }
+        let mut sound = None;
+        for _ in 0..300 {
+            rt.frame(0.016);
+            sound = rt.state.player.as_ref().unwrap().has_sound();
+            if sound.is_some() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        let p = rt.state.player.as_ref().unwrap();
+        let start = p.time();
+        std::thread::sleep(std::time::Duration::from_millis(600));
+        rt.frame(0.016);
+        let p = rt.state.player.as_ref().unwrap();
+        println!(
+            "SOUND {} => track {:?}, volume {}, muted {}, rate {}, device {:?}, moved {:.2}s",
+            file.file_name().unwrap().to_string_lossy(),
+            sound,
+            p.volume(),
+            p.muted(),
+            p.rate(),
+            p.output_device(),
+            p.time() - start,
+        );
+        assert_eq!(rt.state.path.as_deref(), Some(file.as_path()));
+        assert_eq!(sound, Some(true), "{file:?} has a sound track");
+        assert!(!p.muted() && p.volume() > 0.5, "{file:?} plays out loud");
+        assert!(p.is_playing() && p.time() > start, "{file:?} plays");
+    }
+    // Faster speeds keep the sound on.
+    for rate in [1.5, 2.0] {
+        rt.state.set_rate(rate);
+        rt.frame(0.016);
+        let p = rt.state.player.as_ref().unwrap();
+        assert!((p.rate() - rate).abs() < 0.01 && !p.muted() && p.volume() > 0.5);
+    }
+}
+
+#[test]
+fn an_unplugged_sound_output_falls_back_to_the_default() {
+    let mut rt = opened((640.0, 360.0));
+    rt.state.set_output(Some("{no-such-device}".into()));
+    assert_eq!(rt.state.output_device.as_deref(), Some("{no-such-device}"));
+    assert_eq!(
+        rt.state.player.as_ref().unwrap().output_device(),
+        None,
+        "a device Windows doesn't list plays on the default"
+    );
+}
+
+#[test]
+fn audio_tracks_switch_from_the_menu_and_the_sound_delay_steps() {
+    let mut rt = opened((960.0, 620.0));
+    let track = |language: &str| rune::media::video::AudioTrack {
+        language: Some(language.into()),
+        name: None,
+        channels: Some(2),
+    };
+    rt.state.audio_tracks = vec![track("en"), track("ja")];
+    rt.state.player.as_ref().unwrap().seek(3.0);
+    rt.frame(0.016);
+    tap(&mut rt, "subtitles");
+    assert!(rt.find("audio-0").is_some());
+    tap(&mut rt, "audio-1");
+    let p = rt.state.player.as_ref().unwrap();
+    assert_eq!(p.audio_track(), 1, "the new player plays the second track");
+    assert!((p.time() - 3.0).abs() < 0.5, "at the same moment");
+    assert_eq!(rt.state.audio_language.as_deref(), Some("ja"));
+    assert_eq!(
+        rt.state.prefs.get::<String>("audio_language").as_deref(),
+        Some("ja")
+    );
+    // The sound delay: Ctrl+K later, Ctrl+J earlier, in 50 ms steps, on the player at once.
+    ctrl(&mut rt, 'k');
+    ctrl(&mut rt, 'k');
+    ctrl(&mut rt, 'j');
+    assert_eq!(rt.state.audio_delay, 0.05);
+    assert_eq!(rt.state.player.as_ref().unwrap().audio_delay(), 0.05);
+    tap(&mut rt, "audio-later");
+    assert_eq!(rt.state.player.as_ref().unwrap().audio_delay(), 0.1);
+    // The next video starts with no delay, on the remembered language's track.
+    rt.state.open(CLIP.into());
+    rt.frame(0.016);
+    assert_eq!(rt.state.audio_delay, 0.0);
+}

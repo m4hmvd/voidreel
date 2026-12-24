@@ -7,12 +7,15 @@ mod i18n;
 mod library;
 mod links;
 mod mp4mux;
+mod picture;
 mod playback;
+mod playlist;
 mod queue;
 mod setup;
 mod subs;
 mod theme;
 mod themes;
+mod tracks;
 mod ui;
 mod update;
 mod window;
@@ -98,7 +101,27 @@ pub(crate) enum Menu {
     Speed,
     Subtitles,
     Picture,
+    /// Colour adjustments, reached from the Picture menu.
+    Adjust,
+    /// Go to a time, and the bookmarks of the open video.
+    Marks,
 }
+
+/// When the sleep timer pauses playback.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum Sleep {
+    /// At this moment (on the app's clock), after a fade; set for this many minutes.
+    At(f64, u32),
+    /// When the open video ends, instead of going on to the next.
+    EndOfVideo,
+}
+
+/// The sleep timer's choices in minutes; `None` is "end of this video".
+pub(crate) const SLEEP_CHOICES: &[Option<u32>] = &[Some(15), Some(30), Some(60), None];
+/// How long the sound fades out before the sleep timer pauses.
+const SLEEP_FADE: f64 = 10.0;
+/// Bookmarks kept for at most this many videos.
+const BOOKMARKS_MAX: usize = 500;
 
 /// The sections of the settings window.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -224,6 +247,14 @@ struct State {
     last_saved: f64,
     subs: Vec<SubTrack>,
     sub_delay: f64,
+    /// The open video's audio tracks (read in the background), the one playing, and how late
+    /// its sound plays.
+    audio_tracks: Vec<rune::media::video::AudioTrack>,
+    audio_track: usize,
+    audio_delay: f64,
+    /// The language of the audio track last picked: videos with a track in it play that one.
+    audio_language: Option<String>,
+    tracks_job: Option<mpsc::Receiver<(PathBuf, Vec<rune::media::video::AudioTrack>)>>,
     sub_size: f32,
     /// A-B loop points.
     loop_a: Option<f64>,
@@ -240,6 +271,20 @@ struct State {
     logo: Option<Image>,
     logo_active: Option<Image>,
     mark: Option<Image>,
+    /// Colour adjustments, kept from video to video until reset.
+    adjust: picture::Adjust,
+    /// Turn, mirror, zoom and pan of the open video.
+    view: picture::View,
+    sleep: Option<Sleep>,
+    /// Bookmarked times per video (by `resume_key`), in order.
+    bookmarks: BTreeMap<String, Vec<f64>>,
+    goto_input: TextEdit,
+    /// Sound outputs to choose from (id, name), read when the Playback settings open.
+    outputs: Vec<(String, String)>,
+    /// The chosen sound output; `None` follows the system default.
+    output_device: Option<String>,
+    /// A queue row being dragged: where it was and where it would go.
+    queue_drag: Option<(usize, usize)>,
 }
 
 impl Default for State {
@@ -307,6 +352,11 @@ impl Default for State {
             last_saved: 0.0,
             subs: Vec::new(),
             sub_delay: 0.0,
+            audio_tracks: Vec::new(),
+            audio_track: 0,
+            audio_delay: 0.0,
+            audio_language: None,
+            tracks_job: None,
             sub_size: 1.0,
             loop_a: None,
             loop_b: None,
@@ -320,6 +370,14 @@ impl Default for State {
             logo: None,
             logo_active: None,
             mark: None,
+            adjust: picture::Adjust::default(),
+            view: picture::View::default(),
+            sleep: None,
+            bookmarks: BTreeMap::new(),
+            goto_input: TextEdit::default(),
+            outputs: Vec::new(),
+            output_device: None,
+            queue_drag: None,
         }
     }
 }
@@ -368,6 +426,14 @@ impl State {
         let folders: Vec<String> = prefs.get("library_folders").unwrap_or_default();
         self.library.folders = folders.into_iter().map(PathBuf::from).collect();
         self.library.sort = library::Sort::from_code(prefs.get("library_sort").unwrap_or(0));
+        self.library.view = library::View::from_code(prefs.get("library_view").unwrap_or(0));
+        self.bookmarks = prefs.get("bookmarks").unwrap_or_default();
+        self.audio_language = prefs
+            .get::<String>("audio_language")
+            .filter(|l| !l.is_empty());
+        self.output_device = prefs
+            .get::<String>("output_device")
+            .filter(|d| !d.is_empty());
         self.prefs = prefs;
     }
 
@@ -388,6 +454,21 @@ impl State {
     fn open_all(&mut self, paths: Vec<PathBuf>) {
         let (subtitles, rest): (Vec<PathBuf>, Vec<PathBuf>) =
             paths.into_iter().partition(|p| queue::is_subtitle(p));
+        let mut lists = 0;
+        let rest: Vec<PathBuf> = rest
+            .into_iter()
+            .flat_map(|p| {
+                if !playlist::is_playlist(&p) {
+                    return vec![p];
+                }
+                lists += 1;
+                playlist::read(&p).unwrap_or_default()
+            })
+            .collect();
+        if lists > 0 && rest.is_empty() {
+            self.toast(t("That playlist has no videos voidreel can find."));
+            return;
+        }
         if rest.is_empty() {
             for sub in subtitles {
                 self.add_subtitles(&sub, true);
@@ -422,6 +503,14 @@ impl State {
             self.message = Some(t("Check that the file still exists and you can read it."));
             return;
         }
+        if let Some(link) = &link
+            && !links::is_direct(link)
+            && !self.links.contains_key(link)
+        {
+            self.name = Some(links::title_of(link));
+            self.resolve_link(link.clone());
+            return;
+        }
         let (name, player) = match &link {
             Some(link) => {
                 let (direct, title) = self
@@ -435,12 +524,7 @@ impl State {
         };
         self.new_title = Some(format!("{name} — voidreel"));
         self.name = Some(name);
-        player.set_volume(self.volume);
-        player.set_muted(self.muted);
-        player.set_rate(self.rate);
-        if let Some(waker) = &self.waker {
-            player.set_waker(waker.clone());
-        }
+        self.configure(&player);
         player.play();
         self.player = Some(player);
         self.resume_at = self
@@ -453,7 +537,136 @@ impl State {
         self.remember(&path);
         if link.is_none() {
             self.find_subtitles(&path);
+            self.read_tracks(path);
         }
+    }
+
+    /// Gives a new player the chosen sound settings.
+    fn configure(&self, player: &Player) {
+        player.set_volume(self.volume);
+        player.set_muted(self.muted);
+        player.set_rate(self.rate);
+        player.set_audio_track(self.audio_track);
+        player.set_audio_delay(self.audio_delay);
+        if Player::supports_output_device() {
+            player.set_output_device(self.live_output().as_deref());
+        }
+        if let Some(waker) = &self.waker {
+            player.set_waker(waker.clone());
+        }
+    }
+
+    /// Reads the video's audio tracks in the background (`receive_tracks`).
+    fn read_tracks(&mut self, path: PathBuf) {
+        let (tx, rx) = mpsc::channel();
+        let waker = self.waker.clone();
+        std::thread::Builder::new()
+            .name("voidreel-tracks".into())
+            .spawn(move || {
+                let tracks = rune::media::video::audio_tracks(path.as_path()).unwrap_or_default();
+                let _ = tx.send((path, tracks));
+                if let Some(w) = waker {
+                    w();
+                }
+            })
+            .ok();
+        self.tracks_job = Some(rx);
+    }
+
+    /// Takes in the open video's audio tracks, and switches to the remembered language's.
+    fn receive_tracks(&mut self) -> bool {
+        let Some(rx) = &self.tracks_job else {
+            return false;
+        };
+        let Ok((path, tracks)) = rx.try_recv() else {
+            return false;
+        };
+        self.tracks_job = None;
+        if self.path.as_ref() != Some(&path) {
+            return false;
+        }
+        let want = tracks::preferred(&tracks, self.audio_language.as_deref());
+        self.audio_tracks = tracks;
+        if want != self.audio_track {
+            self.reopen_with_track(want);
+        }
+        true
+    }
+
+    /// Plays the `at`-th audio track, and remembers its language for other videos.
+    pub(crate) fn choose_audio_track(&mut self, at: usize) {
+        let Some(track) = self.audio_tracks.get(at) else {
+            return;
+        };
+        let label = tracks::label(at, track);
+        if let Some(language) = tracks::language(track) {
+            self.save("audio_language", &language);
+            self.audio_language = Some(language);
+        }
+        if at != self.audio_track {
+            self.reopen_with_track(at);
+        }
+        self.toast(tf("Audio: {name}", &[("name", &label)]));
+    }
+
+    /// Opens the video again on another audio track, at the same moment, playing or paused as
+    /// it was, with its subtitles.
+    fn reopen_with_track(&mut self, at: usize) {
+        self.audio_track = at;
+        let (Some(path), Some(old)) = (self.path.clone(), self.player.take()) else {
+            return;
+        };
+        let time = old.time();
+        let playing = old.is_playing();
+        let active = old.active_text_track();
+        old.pause();
+        let player = match links::link_of(&path) {
+            Some(link) => Player::url(
+                self.links
+                    .get(&link)
+                    .map_or_else(|| link.clone(), |(direct, _)| direct.clone()),
+            ),
+            None => Player::file(&path),
+        };
+        self.configure(&player);
+        if time > 0.0 {
+            player.seek(time);
+        }
+        let mut chosen = None;
+        for track in &mut self.subs {
+            let id = player.add_text_track_webvtt(
+                &subs::to_vtt(&track.cues, self.sub_delay),
+                "und",
+                Some(&track.label),
+            );
+            if let Some(id) = id {
+                if active == Some(track.id) {
+                    chosen = Some(id);
+                }
+                track.id = id;
+            }
+        }
+        player.select_text_track(chosen);
+        if playing {
+            player.play();
+        } else {
+            player.pause();
+        }
+        self.player = Some(player);
+        self.last_frame = None;
+    }
+
+    /// Moves the sound `steps` of 50 ms later (negative: earlier).
+    pub(crate) fn nudge_audio_delay(&mut self, steps: i32) {
+        self.set_audio_delay(tracks::step_delay(self.audio_delay, steps));
+    }
+
+    pub(crate) fn set_audio_delay(&mut self, delay: f64) {
+        self.audio_delay = delay;
+        if let Some(p) = &self.player {
+            p.set_audio_delay(delay);
+        }
+        self.toast(tf("Sound delay {d}", &[("d", &tracks::delay_label(delay))]));
     }
 
     /// Plays a link: at once when it points at a video, else after yt-dlp has found the video
@@ -472,6 +685,11 @@ impl State {
             self.play_link(link);
             return;
         }
+        self.resolve_link(link);
+    }
+
+    /// Asks yt-dlp, in the background, for the video on a page.
+    fn resolve_link(&mut self, link: String) {
         let (tx, rx) = mpsc::channel();
         let waker = self.waker.clone();
         std::thread::Builder::new()
@@ -489,6 +707,17 @@ impl State {
     }
 
     fn play_link(&mut self, link: String) {
+        // A page link from a playlist keeps its place in the queue.
+        if self
+            .queue
+            .get(self.index)
+            .and_then(|p| links::link_of(p))
+            .is_some_and(|l| l == link)
+        {
+            self.show_settings_off();
+            self.play_index(self.index);
+            return;
+        }
         self.queue = vec![PathBuf::from(link)];
         self.show_settings_off();
         self.play_index(0);
@@ -731,8 +960,13 @@ impl State {
         self.resume_at = None;
         self.subs.clear();
         self.sub_delay = 0.0;
+        self.audio_tracks.clear();
+        self.audio_track = 0;
+        self.audio_delay = 0.0;
+        self.tracks_job = None;
         self.loop_a = None;
         self.loop_b = None;
+        self.view = picture::View::default();
         if let Some(preview) = self.preview.take() {
             preview.cancel();
         }
@@ -871,6 +1105,282 @@ impl State {
         }
     }
 
+    /// Moves a queue entry, keeping the playing one playing.
+    fn move_in_queue(&mut self, from: usize, to: usize) {
+        if from >= self.queue.len() || to >= self.queue.len() || from == to {
+            return;
+        }
+        let entry = self.queue.remove(from);
+        self.queue.insert(to, entry);
+        self.index = if self.index == from {
+            to
+        } else if from < self.index && to >= self.index {
+            self.index - 1
+        } else if from > self.index && to <= self.index {
+            self.index + 1
+        } else {
+            self.index
+        };
+    }
+
+    /// A readable name for a queue entry.
+    fn entry_title(&self, path: &Path) -> String {
+        match links::link_of(path) {
+            Some(link) => self
+                .links
+                .get(&link)
+                .map(|(_, title)| title.clone())
+                .unwrap_or_else(|| links::title_of(&link)),
+            None => path
+                .file_stem()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+        }
+    }
+
+    fn save_playlist(&mut self, to: &Path) {
+        let mut to = to.to_path_buf();
+        if !playlist::is_playlist(&to) {
+            to.set_extension("m3u8");
+        }
+        let text = playlist::write(&self.queue, |p| self.entry_title(p));
+        match std::fs::write(&to, text) {
+            Ok(()) => self.toast(tf(
+                "Saved the playlist “{name}”",
+                &[("name", &file_name(&to))],
+            )),
+            Err(e) => self.toast(tf(
+                "Couldn't save the playlist: {why}",
+                &[("why", &e.to_string())],
+            )),
+        }
+    }
+
+    fn nudge_adjust(&mut self, knob: picture::Knob, steps: i32) {
+        self.adjust.nudge(knob, steps);
+    }
+
+    fn reset_adjust(&mut self) {
+        self.adjust = picture::Adjust::default();
+    }
+
+    fn turn(&mut self, by: i32) {
+        self.view.turn(by);
+        self.toast(match self.view.turns {
+            0 => t("Picture upright"),
+            1 => t("Picture turned right"),
+            2 => t("Picture upside down"),
+            _ => t("Picture turned left"),
+        });
+    }
+
+    fn toggle_mirror(&mut self) {
+        self.view.mirror = !self.view.mirror;
+        self.toast(if self.view.mirror {
+            t("Picture mirrored")
+        } else {
+            t("Picture not mirrored")
+        });
+    }
+
+    fn zoom(&mut self, steps: i32) {
+        self.view.zoom_by(steps);
+        self.toast(tf("Zoom {z}", &[("z", &self.view.zoom_label())]));
+    }
+
+    fn reset_zoom(&mut self) {
+        self.view.zoom = 1.0;
+        self.view.pan = (0.0, 0.0);
+        self.toast(tf("Zoom {z}", &[("z", &self.view.zoom_label())]));
+    }
+
+    /// Sets the sleep timer: `None` turns it off, `Some(None)` pauses at the end of this video,
+    /// `Some(Some(m))` pauses in `m` minutes.
+    fn set_sleep(&mut self, choice: Option<Option<u32>>) {
+        self.restore_volume();
+        self.sleep = choice.map(|c| match c {
+            Some(minutes) => Sleep::At(self.now + f64::from(minutes) * 60.0, minutes),
+            None => Sleep::EndOfVideo,
+        });
+        self.toast(match choice {
+            None => t("Sleep timer off").to_owned(),
+            Some(None) => t("Pausing at the end of this video").to_owned(),
+            Some(Some(m)) => tf("Pausing in {n} min", &[("n", &m)]),
+        });
+    }
+
+    /// Minutes left on the sleep timer, rounded up.
+    pub(crate) fn sleep_left(&self) -> Option<u32> {
+        match self.sleep? {
+            Sleep::At(at, _) => Some(((at - self.now).max(0.0) / 60.0).ceil() as u32),
+            Sleep::EndOfVideo => None,
+        }
+    }
+
+    /// Which sleep timer choice is on, as `SLEEP_CHOICES` holds it.
+    pub(crate) fn sleep_choice(&self) -> Option<Option<u32>> {
+        Some(match self.sleep? {
+            Sleep::At(_, minutes) => Some(minutes),
+            Sleep::EndOfVideo => None,
+        })
+    }
+
+    /// Puts the sound back to the chosen volume after a sleep fade.
+    fn restore_volume(&self) {
+        if let Some(p) = &self.player {
+            p.set_volume(self.volume);
+        }
+    }
+
+    /// Fades the sound and pauses when the sleep timer runs out. Returns whether to keep
+    /// redrawing for the fade.
+    fn tick_sleep(&mut self) -> bool {
+        let Some(Sleep::At(at, _)) = self.sleep else {
+            return false;
+        };
+        let left = at - self.now;
+        if left <= 0.0 {
+            if let Some(p) = &self.player {
+                p.pause();
+            }
+            self.restore_volume();
+            self.sleep = None;
+            self.toast(t("Sleep timer: paused"));
+            return true;
+        }
+        if left < SLEEP_FADE
+            && let Some(p) = &self.player
+        {
+            p.set_volume(self.volume * (left / SLEEP_FADE) as f32);
+            return true;
+        }
+        false
+    }
+
+    /// The open video's bookmarks.
+    pub(crate) fn marks(&self) -> &[f64] {
+        self.path
+            .as_deref()
+            .and_then(|p| self.bookmarks.get(&resume_key(p)))
+            .map_or(&[], Vec::as_slice)
+    }
+
+    fn save_marks(&mut self, marks: Vec<f64>) {
+        let Some(path) = &self.path else { return };
+        let key = resume_key(path);
+        let mut map = std::mem::take(&mut self.bookmarks);
+        map.remove(&key);
+        if !marks.is_empty() {
+            map.insert(key, marks);
+        }
+        while map.len() > BOOKMARKS_MAX {
+            let Some(first) = map.keys().next().cloned() else {
+                break;
+            };
+            map.remove(&first);
+        }
+        self.save("bookmarks", &map);
+        self.bookmarks = map;
+    }
+
+    fn add_bookmark(&mut self) {
+        let Some(p) = &self.player else { return };
+        let at = (p.time() * 10.0).round() / 10.0;
+        let mut marks = self.marks().to_vec();
+        if marks.iter().any(|m| (m - at).abs() < 1.0) {
+            self.toast(t("There's a bookmark here already"));
+            return;
+        }
+        marks.push(at);
+        marks.sort_by(f64::total_cmp);
+        self.save_marks(marks);
+        self.toast(tf("Bookmarked {time}", &[("time", &playback::clock(at))]));
+    }
+
+    fn remove_bookmark(&mut self, at: usize) {
+        let mut marks = self.marks().to_vec();
+        if at < marks.len() {
+            marks.remove(at);
+            self.save_marks(marks);
+        }
+    }
+
+    /// Jumps to the next bookmark after now (`forward`) or the one before.
+    fn jump_bookmark(&mut self, forward: bool) {
+        let Some(now) = self.player.as_ref().map(Player::time) else {
+            return;
+        };
+        let marks = self.marks();
+        let target = if forward {
+            marks.iter().copied().find(|&m| m > now + 0.5)
+        } else {
+            marks.iter().rev().copied().find(|&m| m < now - 1.5)
+        };
+        match target {
+            Some(m) => self.seek_to(m),
+            None if marks.is_empty() => self.toast(t("No bookmarks yet. Press Ctrl+B to add one.")),
+            None => {}
+        }
+    }
+
+    /// Goes to a time typed as "1:23", "1:02:03", "90" (seconds) or "50%".
+    fn go_to(&mut self, text: &str) {
+        let duration = self
+            .player
+            .as_ref()
+            .and_then(Player::duration)
+            .filter(|d| d.is_finite())
+            .unwrap_or(0.0);
+        match playback::parse_time(text, duration) {
+            Some(at) => {
+                self.seek_to(at);
+                self.menu = None;
+                self.goto_input = TextEdit::default();
+            }
+            None => self.toast(t("Type a time like 1:23, 1:02:03 or 50%.")),
+        }
+    }
+
+    /// Opens the menu with the time box, ready to type in.
+    pub(crate) fn open_go_to(&mut self, tx: &mut Tx) {
+        self.menu = Some(Menu::Marks);
+        self.goto_input = TextEdit::default();
+        self.show_controls();
+        tx.focus_when_shown("goto-input", false);
+    }
+
+    /// Reads the sound outputs to offer in the Playback settings.
+    pub(crate) fn refresh_outputs(&mut self) {
+        self.outputs = if Player::supports_output_device() {
+            rune::list_audio_output_devices()
+                .into_iter()
+                .map(|d| (d.id().to_owned(), d.name().to_owned()))
+                .collect()
+        } else {
+            Vec::new()
+        };
+    }
+
+    pub(crate) fn set_output(&mut self, id: Option<String>) {
+        let saved = id.clone().unwrap_or_default();
+        self.save("output_device", &saved);
+        self.output_device = id;
+        if let Some(p) = &self.player {
+            p.set_output_device(self.live_output().as_deref());
+        }
+    }
+
+    /// The chosen sound output while Windows still has it; otherwise `None`, the default
+    /// output. A chosen device that is unplugged would leave videos silent, so they play on the
+    /// default instead, and the choice comes back when the device does.
+    fn live_output(&self) -> Option<String> {
+        let id = self.output_device.as_deref()?;
+        rune::list_audio_output_devices()
+            .iter()
+            .any(|d| d.id() == id)
+            .then(|| id.to_owned())
+    }
+
     fn cycle_repeat(&mut self) {
         self.repeat = self.repeat.next();
         let code = self.repeat.code();
@@ -895,6 +1405,11 @@ impl State {
 
     /// Plays whatever comes after the video that just ended.
     fn finished(&mut self) {
+        if self.sleep == Some(Sleep::EndOfVideo) {
+            self.sleep = None;
+            self.toast(t("Sleep timer: paused"));
+            return;
+        }
         if !self.autoplay && self.repeat != Repeat::One {
             return;
         }
@@ -1261,6 +1776,7 @@ impl State {
         self.settings_tab = tab;
         self.menu = None;
         self.show_folders = false;
+        self.refresh_outputs();
     }
 
     /// Whether the library page covers the window: asked for, or the start screen once the
@@ -1298,6 +1814,7 @@ impl State {
         }
         if !self.library.folders.contains(&folder) {
             self.library.folders.push(folder);
+            self.library.place = None;
             self.save_folders();
         }
         self.show_library = true;
@@ -1313,6 +1830,7 @@ impl State {
     fn remove_folder(&mut self, at: usize) {
         if at < self.library.folders.len() {
             self.library.folders.remove(at);
+            self.library.place = None;
             self.save_folders();
         }
     }
@@ -1323,7 +1841,27 @@ impl State {
         self.save("library_sort", &code);
     }
 
-    /// Plays the t-th tile, with the rest of the grid, in its order, as the queue.
+    pub(crate) fn set_library_view(&mut self, view: library::View) {
+        self.library.view = view;
+        self.library.refresh();
+        let code = view.code();
+        self.save("library_view", &code);
+    }
+
+    /// Plays every video under the open folder, in the order the grid shows them.
+    pub(crate) fn play_folder(&mut self) {
+        let all = self.library.play_all();
+        if all.is_empty() {
+            return;
+        }
+        self.queue = all
+            .iter()
+            .map(|&i| self.library.entries[i].path.clone())
+            .collect();
+        self.play_index(0);
+    }
+
+    /// Plays the `at`-th video in the grid, with the grid's videos, in its order, as the queue.
     fn play_from_library(&mut self, at: usize) {
         self.queue = self
             .library
@@ -1386,11 +1924,13 @@ pub(crate) fn rate_label(rate: f32) -> String {
 }
 
 pub(crate) fn video_options() -> FileDialogOptions {
-    let mut all: Vec<&str> = queue::VIDEO_EXTENSIONS.to_vec();
+    let mut videos: Vec<&str> = queue::VIDEO_EXTENSIONS.to_vec();
+    videos.extend(playlist::EXTENSIONS);
+    let mut all = videos.clone();
     all.extend(queue::SUBTITLE_EXTENSIONS);
     let mut options = FileDialogOptions::new()
-        .filter(t("Videos"), queue::VIDEO_EXTENSIONS)
-        .filter(t("Videos and subtitles"), &all)
+        .filter(t("Videos and playlists"), &videos)
+        .filter(t("Videos, playlists and subtitles"), &all)
         .filter(t("All files"), &["*"]);
     options.title = t("Open video").into();
     options
@@ -1405,6 +1945,36 @@ fn choose(_: &mut State, tx: &mut Tx) {
             s.message = Some(t(
                 "The file picker couldn't open. Drop a video here instead.",
             ));
+        }
+    });
+}
+
+pub(crate) fn choose_playlist(_: &mut State, tx: &mut Tx) {
+    let mut options = FileDialogOptions::new()
+        .filter(t("Playlists"), playlist::EXTENSIONS)
+        .filter(t("All files"), &["*"]);
+    options.title = t("Open playlist").into();
+    tx.open_files(options, |s: &mut State, answer, _| {
+        if let Ok(Some(paths)) = answer
+            && !paths.is_empty()
+        {
+            s.open_all(paths);
+        }
+    });
+}
+
+pub(crate) fn save_playlist_dialog(s: &mut State, tx: &mut Tx) {
+    if s.queue.is_empty() {
+        return;
+    }
+    let mut options = FileDialogOptions::new()
+        .filter(t("Playlist"), &["m3u8"])
+        .filter(t("Playlist for older players"), &["m3u"]);
+    options.title = t("Save playlist").into();
+    options.file_name = Some(format!("{}.m3u8", t("Playlist")));
+    tx.save_file(options, |s: &mut State, answer, _| {
+        if let Ok(Some(path)) = answer {
+            s.save_playlist(&path);
         }
     });
 }
@@ -1490,9 +2060,18 @@ fn on_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
             if std::mem::take(&mut s.show_folders) {
             } else if !s.search.text.is_empty() {
                 s.search = TextEdit::default();
+            } else if s.library.up() {
             } else if s.player.is_some() {
                 s.show_library = false;
             }
+            return true;
+        }
+        return false;
+    }
+    // Typing a time: keys belong to the box, not to the shortcuts.
+    if tx.focused() == Some("goto-input") {
+        if event.key == Key::Escape {
+            s.menu = None;
             return true;
         }
         return false;
@@ -1541,6 +2120,51 @@ fn on_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
     if event.is_command('s') {
         s.save_frame();
         return true;
+    }
+    if event.is_command('g') {
+        s.open_go_to(tx);
+        return true;
+    }
+    if event.is_command('b') {
+        s.add_bookmark();
+        return true;
+    }
+    if event.is_command('j') {
+        s.nudge_audio_delay(-1);
+        return true;
+    }
+    if event.is_command('k') {
+        s.nudge_audio_delay(1);
+        return true;
+    }
+    if event.is_command('r') {
+        s.turn(if shift { -1 } else { 1 });
+        return true;
+    }
+    if event.is_command('=') || event.is_command('+') {
+        s.zoom(1);
+        return true;
+    }
+    if event.is_command('-') {
+        s.zoom(-1);
+        return true;
+    }
+    if event.is_command('0') {
+        s.reset_zoom();
+        return true;
+    }
+    if event.mods.cmd && !event.mods.alt {
+        match event.key {
+            Key::Left => {
+                s.jump_bookmark(false);
+                return true;
+            }
+            Key::Right => {
+                s.jump_bookmark(true);
+                return true;
+            }
+            _ => {}
+        }
     }
     if event.mods.cmd || event.mods.alt {
         return false;
@@ -1659,8 +2283,11 @@ fn poll(s: &mut State, now: f64, tx: &mut Tx) -> bool {
         s.toast = None;
     }
     s.now = now;
-    let link_changed =
-        s.receive_link() | s.poll_downloads() | s.receive_ytdlp() | s.receive_update();
+    let link_changed = s.receive_link()
+        | s.poll_downloads()
+        | s.receive_ytdlp()
+        | s.receive_update()
+        | s.receive_tracks();
     if !s.top_applied {
         s.top_applied = !s.on_top || window::set_on_top(true);
         if !s.top_applied {
@@ -1701,6 +2328,16 @@ fn poll(s: &mut State, now: f64, tx: &mut Tx) -> bool {
     if playing != s.keep_awake {
         s.keep_awake = playing;
         tx.set_keep_awake(playing);
+    }
+    if s.tick_sleep() {
+        changed = true;
+    }
+    if let Some(Sleep::At(at, _)) = s.sleep {
+        if at - now > SLEEP_FADE {
+            tx.wake_at(at - SLEEP_FADE);
+        } else {
+            tx.wake_after(Duration::from_millis(100));
+        }
     }
     let Some(p) = s.player.clone() else {
         return changed;
@@ -1795,8 +2432,45 @@ fn main() {
             ("speed", |s| s.menu = Some(Menu::Speed)),
             ("subtitles", |s| s.menu = Some(Menu::Subtitles)),
             ("picture", |s| s.menu = Some(Menu::Picture)),
+            ("adjust", |s| {
+                s.menu = Some(Menu::Adjust);
+                s.adjust.saturation = 0.0;
+                s.adjust.contrast = 1.3;
+                s.adjust.brightness = 1.1;
+            }),
+            ("turned", |s| {
+                s.view.turns = 1;
+                s.show_until = f64::MAX;
+            }),
+            ("zoomed", |s| {
+                s.view.zoom = 2.0;
+                s.view.pan = (0.3, 0.1);
+                s.show_until = f64::MAX;
+            }),
+            ("marks", |s| {
+                s.menu = Some(Menu::Marks);
+                if let Some(path) = &s.path {
+                    s.bookmarks.insert(resume_key(path), vec![6.0, 19.5, 41.0]);
+                }
+            }),
+            ("sleep", |s| {
+                s.menu = Some(Menu::Speed);
+                s.sleep = Some(Sleep::At(s.now + 23.0 * 60.0, 30));
+            }),
+            ("queue-drag", |s| {
+                s.show_queue = true;
+                s.show_until = f64::MAX;
+                s.queue_drag = Some((0, 2));
+            }),
             ("info", |s| s.show_info = true),
             ("library", |s| s.show_library = true),
+            ("library-folder", |s| {
+                s.show_library = true;
+                s.library.place = Some(library::Place {
+                    root: 0,
+                    path: vec!["Blender".into()],
+                });
+            }),
             ("link", |s| s.link_open = true),
             ("arabic", |s| {
                 s.lang = Some(i18n::Lang::Ar);

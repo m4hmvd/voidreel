@@ -4,3 +4,5 @@
 *.pdb
 Thumbs.db
 desktop.ini
+/vendor/*/target/
+/vendor/*/Cargo.lock

@@ -18,6 +18,30 @@ Upstream, the Windows video player fades sound out whenever the speed isn't exac
 - lets `src/video/windows/audio.rs` keep its stream running at speeds in `0.2..=4.0` and call
   `fill_at`.
 
+## Surround sound on Windows
+
+Upstream, a video with 5.1 or 7.1 sound plays silent on Windows: `video/windows/mf.rs` asks
+Media Foundation for float audio with the track's own channel count, and
+`video/windows/audio/stream.rs` then opens the WASAPI stream with a plain `WAVEFORMATEX`, which
+Windows only accepts for one or two channels, so the stream never opens. This patch makes `sound`
+in `video/windows/mf.rs` ask the decoder for stereo when the track has more than two channels,
+and fall back to the track's own layout when the decoder can't mix it down.
+
+## Audio tracks and sound delay
+
+Upstream plays a clip's first audio track, always in step with the picture. This patch adds:
+
+- `audio_tracks(source)` and `AudioTrack` in `src/video/probe.rs` (Windows: each audio stream's
+  `MF_SD_LANGUAGE`, `MF_SD_STREAM_NAME` and channel count, read in `video/windows/probe.rs`);
+- `Player::set_audio_track` / `audio_track`, carried in `Control` and the Windows `Job` to
+  `mf::open`, which opens that audio stream (`mf::audio_streams`) instead of the first. It
+  applies when the clip opens: voidreel switches by opening the clip again at the same time;
+- `Player::set_audio_delay` / `audio_delay` and `MAX_AUDIO_DELAY` (2 s), carried through the
+  Windows `Inbox` to `Feed::delay` in `src/video/playout.rs`. `Feed::fill_at` takes the sound
+  from `delay` seconds before the clock, so changing it is a jump that re-syncs with a de-click
+  ramp and never nudges the clock. Tested by `audio_delay_plays_sound_from_earlier_or_later` in
+  `playout_tests.rs`.
+
 Manifest changes: workspace inheritance replaced with explicit values, sibling crates pointed at
 git, and integration tests (which need the whole Rune repository's fixtures) removed.
 Some unit tests also read fixtures from the Rune repository and fail here for that reason alone.

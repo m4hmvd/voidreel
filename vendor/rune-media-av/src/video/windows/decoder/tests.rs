@@ -257,7 +257,7 @@ fn land_at_the_duration() -> (Vec<f64>, u32, f64, f64) {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../rune/tests/fixtures/rgbw.mp4");
     let lib = mf::library().unwrap();
     let source = lib.resolve(&mf::Target::from_source(&MediaSource::File(path)).unwrap()).unwrap();
-    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, false).unwrap();
+    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, false, 0).unwrap();
     let (video, frame) = (opened.video.unwrap(), opened.picture.unwrap().frame());
     let mut landing = Landing::at(opened.duration);
     mf::seek(&mut opened.reader, opened.duration).unwrap();
@@ -297,7 +297,7 @@ fn a_real_clips_sound_reads_a_second_ahead_of_its_pictures_stream_by_stream() {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../demo/rune.mp4");
     let lib = mf::library().unwrap();
     let source = lib.resolve(&mf::Target::from_source(&MediaSource::File(path)).unwrap()).unwrap();
-    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, true).unwrap();
+    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, true, 0).unwrap();
     let (video, audio) = (opened.video.unwrap(), opened.audio.unwrap());
     // The sound alone, a second of it: no picture is read for it.
     let mut heard = Vec::new();
@@ -331,6 +331,8 @@ fn a_muted_clip_keeps_its_audio_stream_selected_and_with_no_sound_output() {
         looping: false,
         sound: None,
         output_device: None,
+        audio_track: 0,
+        audio_delay: 0.0,
         notify: Box::new(|| {}),
         clock: Arc::new(audio::Clock::default()),
         started: rune_core::time::now(),
@@ -439,7 +441,7 @@ fn a_real_clip_unmuted_mid_clip_reads_audio_at_playback_position_without_seeking
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../demo/rune.mp4");
     let lib = mf::library().unwrap();
     let source = lib.resolve(&mf::Target::from_source(&MediaSource::File(path)).unwrap()).unwrap();
-    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, true).unwrap();
+    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, true, 0).unwrap();
     let (video, audio, frame) = (opened.video.unwrap(), opened.audio.unwrap(), opened.picture.unwrap().frame());
 
     // Play muted up to 3.0 s: audio stream stays selected and advances via muted_audio_target,
@@ -488,7 +490,7 @@ fn a_real_clip_keyframe_seek_lands_on_the_first_decoded_frame_without_skipping_f
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../demo/rune.mp4");
     let lib = mf::library().unwrap();
     let source = lib.resolve(&mf::Target::from_source(&MediaSource::File(path)).unwrap()).unwrap();
-    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, false).unwrap();
+    let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, false, 0).unwrap();
     let (video, frame) = (opened.video.unwrap(), opened.picture.unwrap().frame());
 
     // Pick a target mid-clip where MF seeks back to an earlier keyframe.
@@ -610,7 +612,7 @@ fn parallel_cpu_readers_seeking_repeatedly_complete_within_timeout() {
                 let lib = mf::library()?;
                 let source = lib.resolve(&mf::Target::from_source(&MediaSource::File(path))?)?;
                 mark(2, 0);
-                let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, false)?;
+                let mut opened = mf::open(lib, source, Kind::Video, Decode::Cpu, false, 0)?;
                 let video = opened.video.ok_or("no video track")?;
                 let targets: &[f64] = if id % 2 == 0 {
                     &[0.125, 0.375, 0.125, 0.625, 0.375, 0.125, 0.875, 0.375]

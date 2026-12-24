@@ -32,7 +32,7 @@ fn tab_icon(tab: SettingsTab) -> &'static Icon {
 fn tab_about(tab: SettingsTab) -> &'static str {
     match tab {
         SettingsTab::Appearance => t("Choose the color theme and whether it is light or dark"),
-        SettingsTab::Playback => t("Resume, autoplay, screen sleep and skip length"),
+        SettingsTab::Playback => t("Resume, autoplay, skip length and sound output"),
         SettingsTab::Subtitles => t("Load subtitles automatically, size and timing"),
         SettingsTab::Library => t("The folders voidreel watches for videos"),
         SettingsTab::Shortcuts => t("Every keyboard shortcut"),
@@ -47,7 +47,7 @@ fn tab_words(tab: SettingsTab) -> &'static str {
             "theme color colour mode dark light system palette dracula nord catppuccin"
         }
         SettingsTab::Playback => {
-            "resume continue autoplay next queue screen sleep awake skip seconds speed top pin mini"
+            "resume continue autoplay next queue screen sleep awake skip seconds speed top pin mini sound audio output speakers headphones device"
         }
         SettingsTab::Subtitles => "captions srt vtt ass size delay timing text",
         SettingsTab::Library => "folders watch scan rescan videos add remove",
@@ -90,7 +90,12 @@ fn nav_item(s: &State, tab: SettingsTab) -> El {
             .fill(if on { ink(0.09) } else { Color::TRANSPARENT })
             .hover_fill(if on { ink(0.09) } else { ink(0.05) })
             .hover_group()
-            .on_press(move |s: &mut State| s.settings_tab = tab),
+            .on_press(move |s: &mut State| {
+                s.settings_tab = tab;
+                if tab == SettingsTab::Playback {
+                    s.refresh_outputs();
+                }
+            }),
     )
     .child(
         icon(tab_icon(tab), 14.0)
@@ -580,6 +585,61 @@ fn playback(s: &State) -> El {
                 segmented("skip", skips, s.skip_secs, State::set_skip),
             ),
         ]))
+        .children(sound_output(s))
+}
+
+/// The speakers or headphones videos play through, where Windows lets an app choose.
+fn sound_output(s: &State) -> Option<El> {
+    if s.outputs.is_empty() {
+        return None;
+    }
+    let choices = std::iter::once((None, t("Same as Windows").to_owned())).chain(
+        s.outputs
+            .iter()
+            .map(|(id, name)| (Some(id.clone()), name.clone())),
+    );
+    let rows = choices
+        .enumerate()
+        .map(|(at, (id, name))| {
+            let on = s.output_device == id;
+            pressable(
+                row()
+                    .key(format!("output-{at}"))
+                    .role("radio")
+                    .label(name.clone())
+                    .checked(on)
+                    .w_full()
+                    .h(40.0)
+                    .gap(10.0)
+                    .center_y()
+                    .on_press(move |s: &mut State| s.set_output(id.clone())),
+            )
+            .child(
+                el().size(16.0, 16.0)
+                    .center()
+                    .a11y_hidden()
+                    .children(on.then(|| icon(&CHECK, 14.0).color(rgb(AMBER)))),
+            )
+            .child(
+                text(name)
+                    .font(BODY)
+                    .color(rgb(if on { TEXT } else { TEXT_SOFT }))
+                    .truncate()
+                    .grow(1.0)
+                    .min_w(0.0)
+                    .a11y_hidden(),
+            )
+        })
+        .collect();
+    Some(
+        col()
+            .key("sound-output")
+            .w_full()
+            .role("radiogroup")
+            .label(t("Sound output"))
+            .child(heading(t("Sound output"), None))
+            .child(group(rows)),
+    )
 }
 
 fn subtitles(s: &State) -> El {
@@ -728,10 +788,18 @@ const SHORTCUTS: &[(&str, &[&str])] = &[
     ("Open videos", &["Ctrl", "O"]),
     ("Start page", &["Ctrl", "H"]),
     ("Library", &["Ctrl", "L"]),
+    ("Up a library folder", &["Esc"]),
     ("Open a link", &["Ctrl", "U"]),
     ("Mini player", &["Ctrl", "M"]),
     ("Always on top", &["Ctrl", "T"]),
     ("Save frame", &["Ctrl", "S"]),
+    ("Go to time", &["Ctrl", "G"]),
+    ("Add bookmark", &["Ctrl", "B"]),
+    ("Previous / next bookmark", &["Ctrl", "←", "→"]),
+    ("Sound earlier / later", &["Ctrl", "J", "K"]),
+    ("Turn the picture", &["Ctrl", "R"]),
+    ("Zoom in / out", &["Ctrl", "+", "−"]),
+    ("Reset zoom", &["Ctrl", "0"]),
     ("Settings", &["Ctrl", ","]),
 ];
 

@@ -22,6 +22,9 @@ pub(crate) const MF_MT_VIDEO_ROTATION: Guid =
     Guid::from_u128(0xc380465d_2271_428c_9b83_ecea3b4a85c1);
 pub(crate) const MF_MT_DEFAULT_STRIDE: Guid =
     Guid::from_u128(0x644b4e48_1e02_4516_b0eb_c01ca9d49ac6);
+/// voidreel patch: a stream's language (RFC 1766, such as "en" or "ja") and its name.
+pub(crate) const MF_SD_LANGUAGE: Guid = Guid::from_u128(0x00af2180_bdc2_423c_abca_f503593bc121);
+pub(crate) const MF_SD_STREAM_NAME: Guid = Guid::from_u128(0x4f1b099d_d314_41e5_a781_7fefaa4c501f);
 pub(crate) const MF_MT_AUDIO_NUM_CHANNELS: Guid =
     Guid::from_u128(0x37e48bf5_645e_4c5b_89de_ada9e29b696a);
 pub(crate) const MF_MT_AUDIO_SAMPLES_PER_SECOND: Guid =

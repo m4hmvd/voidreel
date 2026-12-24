@@ -4,15 +4,17 @@ mod library_view;
 mod settings_view;
 pub(crate) mod setup_view;
 
+use crate::picture::Knob;
 use crate::theme;
 use crate::{
-    Fit, Menu, RATES, SUB_SIZES, State, choose, choose_folder, choose_subtitles, playback::clock,
-    queue::Repeat, rate_label,
+    Fit, Menu, RATES, SLEEP_CHOICES, SUB_SIZES, State, choose, choose_folder, choose_playlist,
+    choose_subtitles, playback::clock, queue::Repeat, rate_label, save_playlist_dialog,
 };
 use icons::*;
 use rune::{
-    Align, Color, Cursor, Cx, Drag, El, Icon, Image, Phase, Player, PlayerState, ScrollSpec,
-    Shadow, Spring, SpringPair, SurfaceFit, TextStyle, Tx, col, el, icon, row, text, text_input,
+    Align, BackdropBlur, Color, Cursor, Cx, Drag, El, Icon, Image, Phase, Player, PlayerState,
+    ScrollSpec, Shadow, Spring, SpringPair, SurfaceFit, TextStyle, Tx, col, el, icon, row, text,
+    text_input,
 };
 use std::path::PathBuf;
 
@@ -91,7 +93,7 @@ fn rgb(tok: Tok) -> Color {
     Color::srgb(hex)
 }
 
-/// The theme's ink at lpha: washes, hairlines and tracks that read on light and dark pages.
+/// The theme's ink at `alpha`: washes, hairlines and tracks that read on light and dark pages.
 fn ink(alpha: f32) -> Color {
     Color::srgb(theme::get().text).alpha(alpha)
 }
@@ -431,7 +433,7 @@ fn fraction(x: f32, width: f32, knob: f32) -> f32 {
 }
 
 /// A quiet 4 pt track with a small round knob in the same ink as its fill. `band` marks a span
-/// of the track (the A-B loop) in a fainter accent.
+/// of the track (the A-B loop) in a fainter accent; `ticks` mark points on it (bookmarks).
 fn slider(
     key: &'static str,
     width: f32,
@@ -439,7 +441,7 @@ fn slider(
     (track, knob): (f32, f32),
     progress: f32,
     color: Color,
-    band: Option<(f32, f32)>,
+    (band, ticks): (Option<(f32, f32)>, &[f32]),
 ) -> El {
     let p = progress.clamp(0.0, 1.0);
     let x = (width - knob) * p;
@@ -470,23 +472,36 @@ fn slider(
                 .a11y_hidden(),
         );
     }
-    slider
-        .child(
-            el().size(x + knob / 2.0, track)
-                .absolute(0.0, track_y)
-                .radius(track / 2.0)
-                .fill(color)
+    slider = slider.child(
+        el().size(x + knob / 2.0, track)
+            .absolute(0.0, track_y)
+            .radius(track / 2.0)
+            .fill(color)
+            .a11y_hidden(),
+    );
+    // Bookmarks sit over the track but under the knob.
+    for &at in ticks {
+        slider = slider.child(
+            el().size(3.0, track + 6.0)
+                .absolute(
+                    at.clamp(0.0, 1.0) * (width - knob) + knob / 2.0 - 1.5,
+                    track_y - 3.0,
+                )
+                .radius(1.5)
+                .fill(rgb(TEXT).alpha(0.85))
+                .box_shadow(drop(0.5, 1.0, 0.4))
                 .a11y_hidden(),
-        )
-        .child(
-            el().size(knob, knob)
-                .absolute(x, knob_y)
-                .radius(knob / 2.0)
-                .continuous_corners()
-                .fill(color)
-                .box_shadow(drop(0.5, 1.5, 0.35))
-                .a11y_hidden(),
-        )
+        );
+    }
+    slider.child(
+        el().size(knob, knob)
+            .absolute(x, knob_y)
+            .radius(knob / 2.0)
+            .continuous_corners()
+            .fill(color)
+            .box_shadow(drop(0.5, 1.5, 0.35))
+            .a11y_hidden(),
+    )
 }
 
 fn timeline(s: &State, width: f32, height: f32, time: f64, duration: f64) -> El {
@@ -518,7 +533,13 @@ fn timeline(s: &State, width: f32, height: f32, time: f64, duration: f64) -> El 
         (track, knob),
         (time / duration) as f32,
         rgb(AMBER),
-        band,
+        (
+            band,
+            &s.marks()
+                .iter()
+                .map(|m| (m / duration) as f32)
+                .collect::<Vec<_>>(),
+        ),
     )
     .label(t("Playback position"))
     .range_value(time, 0.0, duration)
@@ -614,14 +635,22 @@ fn hover_preview(s: &State, duration: f64, x: f32, bottom: f32, w: f32) -> Optio
 fn volume(s: &State, width: f32) -> El {
     const KNOB: f32 = 8.0;
     let value = if s.muted { 0.0 } else { s.volume };
-    slider("volume", width, 24.0, (4.0, KNOB), value, rgb(TEXT), None)
-        .label(t("Volume"))
-        .range_value(value as f64, 0.0, 1.0)
-        .range_step(0.05)
-        .a11y_value(format!("{:.0}%", value * 100.0))
-        .on_step(|s: &mut State, n, _| s.set_volume(s.volume + n as f32 * 0.05))
-        .on_set_value(|s: &mut State, value, _| s.set_volume(value as f32))
-        .on_drag(move |s: &mut State, d: &mut Drag, _| s.set_volume(fraction(d.x, width, KNOB)))
+    slider(
+        "volume",
+        width,
+        24.0,
+        (4.0, KNOB),
+        value,
+        rgb(TEXT),
+        (None, &[]),
+    )
+    .label(t("Volume"))
+    .range_value(value as f64, 0.0, 1.0)
+    .range_step(0.05)
+    .a11y_value(format!("{:.0}%", value * 100.0))
+    .on_step(|s: &mut State, n, _| s.set_volume(s.volume + n as f32 * 0.05))
+    .on_set_value(|s: &mut State, value, _| s.set_volume(value as f32))
+    .on_drag(move |s: &mut State, d: &mut Drag, _| s.set_volume(fraction(d.x, width, KNOB)))
 }
 
 /// Height of the title line above the timeline.
@@ -752,7 +781,7 @@ fn controls(s: &State, p: &Player, w: f32, h: f32, full: bool) -> El {
         let subs_on = p.active_text_track().is_some();
         right = right
             .child(
-                toggle_button("subtitles", t("Subtitles"), &SUBTITLES, subs_on)
+                toggle_button("subtitles", t("Audio and subtitles"), &SUBTITLES, subs_on)
                     .help_keys(["S"])
                     .on_press(|s: &mut State| s.menu = flip(s.menu, Menu::Subtitles)),
             )
@@ -768,13 +797,28 @@ fn controls(s: &State, p: &Player, w: f32, h: f32, full: bool) -> El {
             )
             .child(
                 toggle_button(
+                    "marks",
+                    t("Bookmarks and go to time"),
+                    &BOOKMARK,
+                    !s.marks().is_empty(),
+                )
+                .help_keys([t("Ctrl"), "G"])
+                .on_press(|s: &mut State| s.menu = flip(s.menu, Menu::Marks)),
+            )
+            .child(
+                toggle_button(
                     "picture",
-                    t("Picture size"),
+                    t("Picture"),
                     &PICTURE,
-                    s.fit != Fit::Contain,
+                    s.fit != Fit::Contain || !s.view.is_identity() || !s.adjust.is_identity(),
                 )
                 .help_keys(["A"])
-                .on_press(|s: &mut State| s.menu = flip(s.menu, Menu::Picture)),
+                .on_press(|s: &mut State| {
+                    s.menu = match s.menu {
+                        Some(Menu::Picture | Menu::Adjust) => None,
+                        _ => Some(Menu::Picture),
+                    }
+                }),
             )
             .child(el().w(1.0).h(18.0).mx(4.0).fill(ink(0.14)).a11y_hidden())
             .child(
@@ -951,6 +995,146 @@ fn small_button(key: &'static str, name: &'static str, legend: &'static str) -> 
     .child(text(legend).font(MONO).color(rgb(TEXT_SOFT)).a11y_hidden())
 }
 
+/// Bookmarks listed in their menu before it scrolls.
+const MARKS_SHOWN: usize = 6;
+
+fn knob_key(knob: Knob) -> &'static str {
+    match knob {
+        Knob::Brightness => "brightness",
+        Knob::Contrast => "contrast",
+        Knob::Saturation => "saturation",
+        Knob::Hue => "hue",
+    }
+}
+
+fn knob_key_less(knob: Knob) -> &'static str {
+    match knob {
+        Knob::Brightness => "brightness-less",
+        Knob::Contrast => "contrast-less",
+        Knob::Saturation => "saturation-less",
+        Knob::Hue => "hue-less",
+    }
+}
+
+fn knob_key_more(knob: Knob) -> &'static str {
+    match knob {
+        Knob::Brightness => "brightness-more",
+        Knob::Contrast => "contrast-more",
+        Knob::Saturation => "saturation-more",
+        Knob::Hue => "hue-more",
+    }
+}
+
+fn menu_divider() -> El {
+    el().h(1.0).w_full().my(4.0).fill(ink(0.08)).a11y_hidden()
+}
+
+/// A menu row that opens another page of the menu; `on` marks a page whose settings are
+/// changed.
+fn menu_link(key: &'static str, label: &'static str, on: bool) -> El {
+    menu_page_row(
+        key,
+        label,
+        on.then(|| el().size(6.0, 6.0).radius(3.0).fill(rgb(AMBER))),
+    )
+}
+
+/// A menu row that goes back to the page before.
+fn menu_back(key: &'static str, label: &'static str) -> El {
+    menu_page_row(
+        key,
+        label,
+        Some(
+            icon(&ARROW_LEFT, 14.0)
+                .color(rgb(TEXT_MUTED))
+                .mirror_in_rtl(),
+        ),
+    )
+}
+
+fn menu_page_row(key: &'static str, label: &'static str, mark: Option<El>) -> El {
+    pressable(
+        row()
+            .key(key)
+            .role("menuitem")
+            .label(label)
+            .w_full()
+            .h(30.0)
+            .px(8.0)
+            .gap(8.0)
+            .center_y()
+            .radius(6.0)
+            .continuous_corners()
+            .hover_fill(ink(0.06))
+            .press_fill(ink(0.1)),
+    )
+    .child(el().size(16.0, 16.0).center().a11y_hidden().children(mark))
+    .child(
+        text(label)
+            .font(BODY)
+            .color(rgb(TEXT_SOFT))
+            .grow(1.0)
+            .a11y_hidden(),
+    )
+}
+
+/// A small icon button in a menu row; `on` shows it pressed.
+fn small_icon(key: &'static str, name: &'static str, image: &'static Icon, on: bool) -> El {
+    pressable(
+        row()
+            .key(key)
+            .role("button")
+            .label(name)
+            .help(name)
+            .h(24.0)
+            .w(30.0)
+            .center()
+            .radius(5.0)
+            .continuous_corners()
+            .fill(if on {
+                rgb(AMBER).alpha(0.18)
+            } else {
+                ink(0.06)
+            })
+            .hover_fill(ink(0.1))
+            .press_fill(ink(0.14)),
+    )
+    .child(
+        icon(image, 15.0)
+            .color(if on { rgb(AMBER) } else { rgb(TEXT_SOFT) })
+            .a11y_hidden(),
+    )
+}
+
+/// One choice in a row of small choices (subtitle sizes, the sleep timer).
+fn chip(key: impl Into<String>, legend: String, name: String, on: bool) -> El {
+    pressable(
+        row()
+            .key(key.into())
+            .role("radio")
+            .label(name)
+            .checked(on)
+            .h(24.0)
+            .min_w(30.0)
+            .px(6.0)
+            .center()
+            .radius(5.0)
+            .continuous_corners()
+            .fill(if on {
+                rgb(AMBER).alpha(0.18)
+            } else {
+                ink(0.06)
+            })
+            .hover_fill(ink(0.1)),
+    )
+    .child(
+        text(legend)
+            .font(MONO)
+            .color(if on { rgb(AMBER) } else { rgb(TEXT_SOFT) })
+            .a11y_hidden(),
+    )
+}
+
 /// The popover for the open menu, above the right end of the transport.
 fn menu_panel(s: &State, p: &Player, w: f32, h: f32, full: bool) -> Option<El> {
     let menu = s.menu?;
@@ -979,11 +1163,62 @@ fn menu_panel(s: &State, p: &Player, w: f32, h: f32, full: bool) -> Option<El> {
                     ),
                 );
             }
+            let heading = match (s.sleep, s.sleep_left()) {
+                (Some(_), Some(left)) => tf("Sleep timer · {n} min left", &[("n", &left)]),
+                (Some(_), None) => t("Sleep timer · end of video").to_owned(),
+                (None, _) => t("Sleep timer").to_owned(),
+            };
+            let chosen = s.sleep_choice();
+            let mut chips = row()
+                .key("sleep")
+                .role("radiogroup")
+                .label(t("Sleep timer"))
+                .w_full()
+                .h(32.0)
+                .px(8.0)
+                .gap(4.0)
+                .center_y()
+                .child(
+                    chip(
+                        "sleep-off",
+                        t("Off").into(),
+                        t("Sleep timer off").into(),
+                        chosen.is_none(),
+                    )
+                    .on_press(|s: &mut State| s.set_sleep(None)),
+                );
+            for &choice in SLEEP_CHOICES {
+                let (key, legend, name) = match choice {
+                    Some(m) => (
+                        format!("sleep-{m}"),
+                        m.to_string(),
+                        tf("Pause in {n} minutes", &[("n", &m)]),
+                    ),
+                    None => (
+                        "sleep-end".to_owned(),
+                        t("End").to_owned(),
+                        t("Pause at the end of this video").to_owned(),
+                    ),
+                };
+                chips = chips.child(
+                    chip(key, legend, name, chosen == Some(choice))
+                        .on_press(move |s: &mut State| s.set_sleep(Some(choice))),
+                );
+            }
+            panel = panel
+                .child(menu_divider())
+                .child(
+                    text(heading)
+                        .font(LABEL)
+                        .color(rgb(TEXT_FAINT))
+                        .px(8.0)
+                        .pt(6.0)
+                        .pb(4.0),
+                )
+                .child(chips);
         }
         Menu::Picture => {
-            panel = panel
-                .label(t("Picture size"))
-                .child(menu_heading(t("Picture")));
+            panel = panel.label(t("Picture")).child(menu_heading(t("Picture")));
             for fit in Fit::ALL {
                 panel = panel.child(
                     menu_item(
@@ -991,17 +1226,223 @@ fn menu_panel(s: &State, p: &Player, w: f32, h: f32, full: bool) -> Option<El> {
                         fit.label().into(),
                         s.fit == fit,
                     )
-                    .on_press(move |s: &mut State| {
-                        s.set_fit(fit);
-                        s.menu = None;
-                    }),
+                    .on_press(move |s: &mut State| s.set_fit(fit)),
+                );
+            }
+            panel = panel
+                .child(menu_divider())
+                .child(
+                    row()
+                        .key("turn")
+                        .w_full()
+                        .h(32.0)
+                        .px(8.0)
+                        .gap(4.0)
+                        .center_y()
+                        .child(text(t("Turn")).font(BODY).color(rgb(TEXT_SOFT)).grow(1.0))
+                        .child(
+                            small_icon("turn-left", t("Turn left"), &ROTATE_LEFT, false)
+                                .help_keys([t("Ctrl"), t("Shift"), "R"])
+                                .on_press(|s: &mut State| s.turn(-1)),
+                        )
+                        .child(
+                            small_icon("turn-right", t("Turn right"), &ROTATE_RIGHT, false)
+                                .help_keys([t("Ctrl"), "R"])
+                                .on_press(|s: &mut State| s.turn(1)),
+                        )
+                        .child(
+                            small_icon("mirror", t("Mirror"), &MIRROR, s.view.mirror)
+                                .on_press(State::toggle_mirror),
+                        ),
+                )
+                .child(stepper(
+                    "zoom",
+                    tf("Zoom {z}", &[("z", &s.view.zoom_label())]),
+                    small_button("zoom-out", t("Zoom out"), "−")
+                        .help_keys([t("Ctrl"), "−"])
+                        .on_press(|s: &mut State| s.zoom(-1)),
+                    small_button("zoom-in", t("Zoom in"), "+")
+                        .help_keys([t("Ctrl"), "+"])
+                        .on_press(|s: &mut State| s.zoom(1)),
+                ))
+                .child(
+                    menu_link("adjust-open", t("Adjust colour…"), !s.adjust.is_identity())
+                        .on_press(|s: &mut State| s.menu = Some(Menu::Adjust)),
+                );
+        }
+        Menu::Adjust => {
+            panel = panel
+                .label(t("Adjust colour"))
+                .child(
+                    menu_back("adjust-back", t("Picture"))
+                        .on_press(|s: &mut State| s.menu = Some(Menu::Picture)),
+                )
+                .child(menu_divider());
+            for knob in Knob::ALL {
+                let (name, less, more) = match knob {
+                    Knob::Brightness => (t("Brightness"), t("Darker"), t("Brighter")),
+                    Knob::Contrast => (t("Contrast"), t("Less contrast"), t("More contrast")),
+                    Knob::Saturation => (t("Saturation"), t("Less colour"), t("More colour")),
+                    Knob::Hue => (t("Hue"), t("Shift hue left"), t("Shift hue right")),
+                };
+                panel = panel.child(stepper(
+                    knob_key(knob),
+                    format!("{name}  {}", s.adjust.label(knob)),
+                    small_button(knob_key_less(knob), less, "−")
+                        .on_press(move |s: &mut State| s.nudge_adjust(knob, -1)),
+                    small_button(knob_key_more(knob), more, "+")
+                        .on_press(move |s: &mut State| s.nudge_adjust(knob, 1)),
+                ));
+            }
+            panel = panel.child(menu_divider()).child(
+                menu_item("adjust-reset".into(), t("Reset colour").into(), false)
+                    .on_press(State::reset_adjust),
+            );
+        }
+        Menu::Marks => {
+            let marks = s.marks();
+            let time = p.time();
+            panel = panel
+                .label(t("Bookmarks"))
+                .child(menu_heading(t("Go to time")))
+                .child(
+                    row().key("goto").w_full().h(34.0).px(8.0).child(
+                        row()
+                            .w_full()
+                            .h(30.0)
+                            .px(8.0)
+                            .center_y()
+                            .radius(6.0)
+                            .continuous_corners()
+                            .fill(ink(0.05))
+                            .border_gradient(RIM, ink(0.14), ink(0.08))
+                            .child(
+                                text_input(&s.goto_input, MONO)
+                                    .key("goto-input")
+                                    .label(t("Go to time"))
+                                    .placeholder("1:23", rgb(TEXT_FAINT))
+                                    .color(rgb(TEXT))
+                                    .grow(1.0)
+                                    .min_w(0.0)
+                                    .on_edit(|s: &mut State| &mut s.goto_input)
+                                    .on_submit(|s: &mut State, _: &mut Tx| {
+                                        let text = s.goto_input.text.clone();
+                                        s.go_to(&text);
+                                    }),
+                            ),
+                    ),
+                )
+                .child(menu_heading(t("Bookmarks")))
+                .child(
+                    menu_item(
+                        "mark-add".into(),
+                        tf("Bookmark {time}", &[("time", &clock(time))]),
+                        false,
+                    )
+                    .help_keys([t("Ctrl"), "B"])
+                    .on_press(State::add_bookmark),
+                );
+            if marks.is_empty() {
+                panel = panel.child(
+                    text(t(
+                        "Bookmarks show on the timeline. Ctrl+← and Ctrl+→ jump between them.",
+                    ))
+                    .font(DESCRIPTION)
+                    .color(rgb(TEXT_FAINT))
+                    .wrap()
+                    .px(8.0)
+                    .py(6.0),
+                );
+            } else {
+                let rows = marks.iter().enumerate().map(|(at, &mark)| {
+                    pressable(
+                        row()
+                            .key(format!("mark-{at}"))
+                            .role("button")
+                            .label(tf("Go to {time}", &[("time", &clock(mark))]))
+                            .w_full()
+                            .h(30.0)
+                            .pl(32.0)
+                            .pr(2.0)
+                            .center_y()
+                            .radius(6.0)
+                            .continuous_corners()
+                            .hover_fill(ink(0.06))
+                            .press_fill(ink(0.1))
+                            .hover_group()
+                            .on_press(move |s: &mut State| s.seek_to(mark)),
+                    )
+                    .child(
+                        text(clock(mark))
+                            .font(MONO)
+                            .color(rgb(TEXT_SOFT))
+                            .grow(1.0)
+                            .a11y_hidden(),
+                    )
+                    .child(
+                        pressable(
+                            el().key(format!("mark-remove-{at}"))
+                                .role("button")
+                                .label(tf(
+                                    "Remove the bookmark at {time}",
+                                    &[("time", &clock(mark))],
+                                ))
+                                .size(26.0, 26.0)
+                                .center()
+                                .radius(5.0)
+                                .hover_fill(ink(0.08))
+                                .group_opacity(0.0, 1.0)
+                                .on_press(move |s: &mut State| s.remove_bookmark(at)),
+                        )
+                        .child(icon(&CLOSE, 13.0).color(rgb(TEXT_MUTED)).a11y_hidden()),
+                    )
+                });
+                panel = panel.child(
+                    col()
+                        .key("mark-list")
+                        .w_full()
+                        .h(marks.len().min(MARKS_SHOWN) as f32 * 31.0)
+                        .gap(1.0)
+                        .scroll(ScrollSpec {
+                            stick_bottom: false,
+                        })
+                        .children(rows),
                 );
             }
         }
         Menu::Subtitles => {
             let active = p.active_text_track();
             panel = panel
-                .label(t("Subtitles"))
+                .label(t("Audio and subtitles"))
+                .child(menu_heading(t("Audio")));
+            // A choice only when there is one to make.
+            if s.audio_tracks.len() > 1 {
+                for (at, track) in s.audio_tracks.iter().enumerate() {
+                    panel = panel.child(
+                        menu_item(
+                            format!("audio-{at}"),
+                            crate::tracks::label(at, track),
+                            s.audio_track == at,
+                        )
+                        .on_press(move |s: &mut State| s.choose_audio_track(at)),
+                    );
+                }
+            }
+            panel = panel
+                .child(stepper(
+                    "audio-delay",
+                    tf(
+                        "Sound delay {d}",
+                        &[("d", &crate::tracks::delay_label(s.audio_delay))],
+                    ),
+                    small_button("audio-earlier", t("Play the sound earlier"), "−")
+                        .help_keys([t("Ctrl"), "J"])
+                        .on_press(|s: &mut State| s.nudge_audio_delay(-1)),
+                    small_button("audio-later", t("Play the sound later"), "+")
+                        .help_keys([t("Ctrl"), "K"])
+                        .on_press(|s: &mut State| s.nudge_audio_delay(1)),
+                ))
+                .child(el().h(1.0).w_full().my(4.0).fill(ink(0.08)))
                 .child(menu_heading(t("Subtitles")))
                 .child(
                     menu_item("sub-off".into(), t("Off").into(), active.is_none())
@@ -1073,14 +1514,40 @@ fn menu_panel(s: &State, p: &Player, w: f32, h: f32, full: bool) -> Option<El> {
     }
     let right = bar_x + bar_w - 8.0;
     let rows = match menu {
-        Menu::Speed => RATES.len() as f32,
-        Menu::Picture => Fit::ALL.len() as f32,
-        Menu::Subtitles => s.subs.len() as f32 + 4.2,
+        Menu::Speed => RATES.len() as f32 + 2.2,
+        Menu::Picture => Fit::ALL.len() as f32 + 3.3,
+        Menu::Adjust => 5.6,
+        Menu::Subtitles => {
+            let tracks = if s.audio_tracks.len() > 1 {
+                s.audio_tracks.len()
+            } else {
+                0
+            };
+            s.subs.len() as f32 + 4.2 + tracks as f32 + 2.3
+        }
+        Menu::Marks => {
+            let n = s.marks().len();
+            3.3 + if n == 0 {
+                1.5
+            } else {
+                n.min(MARKS_SHOWN) as f32
+            }
+        }
     };
     let height = 12.0 + 26.0 + rows * 31.0;
+    let room = bar_y - 16.0;
     let top = (bar_y - 8.0 - height).max(8.0);
+    if height > room {
+        // A short window: the menu scrolls instead of running over the controls.
+        panel = panel.h(room.max(80.0)).scroll(ScrollSpec {
+            stick_bottom: false,
+        });
+    }
     Some(card(panel.absolute((right - 240.0).max(8.0), top)))
 }
+
+/// Height of a row in the queue (with 1 pt between rows).
+const QUEUE_ROW: f32 = 36.0;
 
 /// The queue, as a panel down the right of the window.
 fn queue_panel(s: &State, w: f32, bottom: f32) -> El {
@@ -1107,8 +1574,15 @@ fn queue_panel(s: &State, w: f32, bottom: f32) -> El {
             .font(DESCRIPTION)
             .color(rgb(TEXT_FAINT))
             .ml(6.0)
+            .truncate()
+            .min_w(0.0)
             .grow(1.0),
         )
+        .child(icon_button("playlist-open", t("Open playlist"), &FOLDER).on_press(choose_playlist))
+        .children((!s.queue.is_empty()).then(|| {
+            icon_button("playlist-save", t("Save as playlist"), &SAVE)
+                .on_press(save_playlist_dialog)
+        }))
         .child(
             toggle_button("shuffle", t("Shuffle"), &SHUFFLE, s.shuffle)
                 .help_keys(["H"])
@@ -1124,8 +1598,14 @@ fn queue_panel(s: &State, w: f32, bottom: f32) -> El {
                 .help_keys(["Q"])
                 .on_press(|s: &mut State| s.show_queue = false),
         );
+    let len = s.queue.len();
     let items = s.queue.iter().enumerate().map(|(at, path)| {
         let current = at == s.index && s.player.is_some();
+        let dragged = s.queue_drag.is_some_and(|(from, _)| from == at);
+        // Where a dragged row would land: a line above or below this one.
+        let drop_line = s.queue_drag.and_then(|(from, to)| {
+            (to == at && from != at).then_some(if to < from { 0.0 } else { QUEUE_ROW - 2.0 })
+        });
         let name = path
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
@@ -1136,14 +1616,16 @@ fn queue_panel(s: &State, w: f32, bottom: f32) -> El {
                 .role("button")
                 .label(tf("Play {name}", &[("name", &name)]))
                 .w_full()
-                .h(36.0)
+                .h(QUEUE_ROW)
                 .pl(10.0)
                 .pr(2.0)
                 .gap(10.0)
                 .center_y()
                 .radius(6.0)
                 .continuous_corners()
-                .fill(if current {
+                .fill(if dragged {
+                    ink(0.12)
+                } else if current {
                     ink(0.06)
                 } else {
                     Color::TRANSPARENT
@@ -1152,6 +1634,40 @@ fn queue_panel(s: &State, w: f32, bottom: f32) -> El {
                 .press_fill(ink(0.1))
                 .hover_group()
                 .on_press(move |s: &mut State| s.play_index(at)),
+        )
+        .children(drop_line.map(|y| {
+            el().absolute(0.0, y)
+                .w_full()
+                .h(2.0)
+                .radius(1.0)
+                .fill(rgb(AMBER))
+                .a11y_hidden()
+        }))
+        .child(
+            el().key(format!("queue-grip-{at}"))
+                .size(14.0, 28.0)
+                .ml(-6.0)
+                .mr(-6.0)
+                .center()
+                .cursor(Cursor::Grab)
+                .help(t("Drag to reorder"))
+                .a11y_hidden()
+                .group_opacity(0.0, 1.0)
+                .child(icon(&GRIP, 14.0).color(rgb(TEXT_FAINT)))
+                .on_drag(move |s: &mut State, d: &mut Drag, _| {
+                    let to = (at as f32 + (d.dy / (QUEUE_ROW + 1.0)).round())
+                        .clamp(0.0, len.saturating_sub(1) as f32)
+                        as usize;
+                    match d.phase {
+                        Phase::Down | Phase::Move => s.queue_drag = Some((at, to)),
+                        Phase::Up => {
+                            s.queue_drag = None;
+                            if !d.cancelled() {
+                                s.move_in_queue(at, to);
+                            }
+                        }
+                    }
+                }),
         )
         .child(
             el().size(3.0, 16.0)
@@ -1498,6 +2014,40 @@ fn drop_overlay(s: &State, w: f32, h: f32) -> El {
 
 /// The rectangle the picture fills for the chosen fit: the whole window, or the largest box of a
 /// forced ratio, centred.
+/// The smallest blur that makes Rune run the backdrop pass the colour matrix rides on.
+const GRADE_SIGMA: f32 = 0.5;
+
+/// Where the picture itself shows in the window, after letterboxing, turning, zoom and pan,
+/// clipped to the window: (x, y, width, height). The video element is `vw` by `vh`.
+fn shown_picture(
+    s: &State,
+    p: &Player,
+    vw: f32,
+    vh: f32,
+    w: f32,
+    h: f32,
+    fit: SurfaceFit,
+) -> (f32, f32, f32, f32) {
+    let (cw, ch) = match (fit, p.natural_size()) {
+        (SurfaceFit::Fit, Some((nw, nh))) if nw > 0 && nh > 0 => {
+            let r = nw as f32 / nh as f32;
+            if vw / vh > r {
+                (vh * r, vh)
+            } else {
+                (vw, vw / r)
+            }
+        }
+        _ => (vw, vh),
+    };
+    let view = s.view;
+    let (cw, ch) = if view.sideways() { (ch, cw) } else { (cw, ch) };
+    let (cw, ch) = (cw * view.zoom, ch * view.zoom);
+    let (cx, cy) = (w / 2.0 + view.pan.0 * w, h / 2.0 + view.pan.1 * h);
+    let (x0, y0) = ((cx - cw / 2.0).max(0.0), (cy - ch / 2.0).max(0.0));
+    let (x1, y1) = ((cx + cw / 2.0).min(w), (cy + ch / 2.0).min(h));
+    (x0, y0, (x1 - x0).max(0.0), (y1 - y0).max(0.0))
+}
+
 fn picture_rect(fit: Fit, w: f32, h: f32) -> (f32, f32, f32, f32) {
     match fit.ratio() {
         Some(r) if w / h > r => ((w - h * r) / 2.0, 0.0, h * r, h),
@@ -1882,7 +2432,11 @@ fn content(s: &State, w: f32, h: f32, full: bool) -> El {
     } else if let Some(p) = &s.player
         && s.error().is_none()
     {
-        let (x, y, vw, vh) = picture_rect(s.fit, w, h);
+        let view = s.view;
+        // A picture on its side is laid out in the window turned a quarter, then turned back.
+        let (bw, bh) = if view.sideways() { (h, w) } else { (w, h) };
+        let (_, _, vw, vh) = picture_rect(s.fit, bw, bh);
+        let (x, y) = ((w - vw) / 2.0, (h - vh) / 2.0);
         let fit = match s.fit {
             Fit::Contain => SurfaceFit::Fit,
             Fit::Fill => SurfaceFit::Fill,
@@ -1906,8 +2460,58 @@ fn content(s: &State, w: f32, h: f32, full: bool) -> El {
             .absolute(x, y)
             .size(vw, vh)
             .video(p, fit)
-            .on_press(State::toggle);
-        frame = frame.on_pointer_move(|s: &mut State, _| s.show_controls());
+            .on_pointer_move(|s: &mut State, _| s.show_controls())
+            // Ctrl and the wheel zoom.
+            .on_wheel(|s: &mut State, e, _| {
+                if !e.mods.cmd || e.dy == 0.0 {
+                    return false;
+                }
+                s.view.zoom_times((-e.dy * 0.002).clamp(-0.5, 0.5).exp());
+                s.show_controls();
+                true
+            });
+        if view.turns != 0 {
+            frame = frame.rotate(view.radians());
+        }
+        if view.mirror || view.zoom != 1.0 {
+            let sx = if view.mirror { -view.zoom } else { view.zoom };
+            frame = frame.scale_xy(sx, view.zoom);
+        }
+        if view.pan != (0.0, 0.0) {
+            frame = frame.offset(view.pan.0 * w, view.pan.1 * h);
+        }
+        frame = if view.zoom > 1.0 {
+            // A zoomed picture drags around; a click without a drag still toggles playback.
+            frame
+                .cursor(if shown { Cursor::Grab } else { Cursor::Hidden })
+                .on_drag(move |s: &mut State, d: &mut Drag, _| match d.phase {
+                    Phase::Down => d.data_xy = [s.view.pan.0, s.view.pan.1],
+                    Phase::Move => {
+                        let [x0, y0] = d.data_xy;
+                        s.view.pan_to(x0 + d.dx / w, y0 + d.dy / h);
+                    }
+                    Phase::Up => {
+                        if d.cancelled() {
+                            let [x0, y0] = d.data_xy;
+                            s.view.pan_to(x0, y0);
+                        } else if d.dx.hypot(d.dy) < 4.0 {
+                            s.toggle();
+                        }
+                    }
+                })
+        } else {
+            frame.on_press(State::toggle)
+        };
+        // Colour adjustments recolour what's behind a layer over the picture (element filters
+        // don't reach a video surface).
+        let grade = (!s.adjust.is_identity()).then(|| {
+            let (gx, gy, gw, gh) = shown_picture(s, p, vw, vh, w, h, fit);
+            el().key("grade")
+                .absolute(gx, gy)
+                .size(gw, gh)
+                .a11y_hidden()
+                .backdrop_blur(BackdropBlur::new(GRADE_SIGMA).color_matrix(s.adjust.matrix()))
+        });
         // Clicks outside a forced-ratio picture still toggle playback.
         root = root
             .child(
@@ -1925,7 +2529,15 @@ fn content(s: &State, w: f32, h: f32, full: bool) -> El {
                     .on_press(State::toggle)
                     .on_pointer_move(|s: &mut State, _| s.show_controls()),
             )
-            .child(frame);
+            .child(
+                // Keeps a zoomed or turned picture inside the window.
+                el().key("picture-clip")
+                    .absolute(0.0, 0.0)
+                    .size(w, h)
+                    .clip_rounded(0.0)
+                    .child(frame)
+                    .children(grade),
+            );
         if p.state() == PlayerState::Loading {
             let turn = (s.now / 1.2).fract() as f32 * std::f32::consts::TAU;
             root = root.child(

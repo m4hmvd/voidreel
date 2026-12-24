@@ -29,15 +29,21 @@ A small, fast video player for Windows. Open videos with **Open video**, drop fi
 
 voidreel plays local files on Windows x64 through Rune and Windows Media Foundation. It plays MP4 files with H.264 video and AAC audio best. Other formats depend on the codecs installed on your PC. Windows N editions may need Microsoft's Media Feature Pack.
 
-- **Library:** add the folders where you keep videos (from the start screen, the folder button on the library page, or by dropping folders on it). voidreel finds every video inside them, up to eight folders deep, each time it starts. It shows them as a grid of posters with lengths and an amber line for how far you've watched. Search by name or folder, sort by newest, name, length or size, and click a poster to play it, with the rest of the grid as the queue. Ctrl+L shows or hides the library while a video is open.
+- **Library:** add the folders where you keep videos (from the start screen, the folder button on the library page, or by dropping folders on it). voidreel finds every video inside them, up to eight folders deep, each time it starts. It shows them as a grid of posters with lengths and an amber line for how far you've watched, folder by folder as they are on disk: each folder is a tile with a poster from a video inside and how many videos it holds, and clicking it opens it. The path bar above the grid (Library › Movies › Marvel) goes back to any folder above, and Esc goes up one. **Play folder** plays everything in the open folder and the folders inside it, in the order shown. Switch to **All videos** for one grid of every video; a search always looks through the whole library. Sort by newest, name (Episode 2 before Episode 10), length or size; folders sort the same way and come first. Click a poster to play it, with the videos around it, in the order shown, as the queue. Ctrl+L shows or hides the library while a video is open.
 - **Resume:** reopening a video longer than a minute continues where you stopped. Press Home to start over.
-- **Subtitles:** a `.srt`, `.vtt` or `.ass` file with the same name as the video loads automatically. You can also drop one on the window or add it from the subtitles menu, then shift its timing and change its size there.
+- **Subtitles:** a `.srt`, `.vtt` or `.ass` file with the same name as the video loads automatically. You can also drop one on the window or add it from the audio and subtitles menu, then shift its timing and change its size there.
+- **Audio tracks and sync:** a video with more than one audio track (a dubbed film, anime with Japanese and English) lists them in the audio and subtitles menu by language. Pick one and it plays from the same moment; voidreel remembers the language and picks that track in the next video that has it. When sound and picture are out of step, Ctrl+J and Ctrl+K (or the menu) move the sound 50 ms earlier or later, up to 2 seconds either way.
 - **Hover preview:** hovering over the timeline shows the frame at that point.
 - **Remembered settings:** volume, mute, subtitle size, repeat, shuffle and the last eight files (listed on the start screen) carry over between launches. They're saved in `%APPDATA%\voidreel\prefs.json`.
 - **Themes:** 47 color themes from OpenCode (Dracula, Catppuccin, Gruvbox, Nord, Tokyonight, Solarized and the rest), each in a light and a dark version. Pick one under Settings → Appearance, and choose whether it follows Windows' light/dark setting or stays light or dark.
-- **Settings:** Ctrl+, or the gear in the title bar opens them: appearance, playback (resume, play the next video, keep the screen on, skip length), subtitles (load matching files, size), the library's folders, every keyboard shortcut, and credits.
+- **Settings:** Ctrl+, or the gear in the title bar opens them: appearance, playback (resume, play the next video, keep the screen on, skip length, sound output), subtitles (load matching files, size), the library's folders, every keyboard shortcut, and credits.
 - **Title bar:** voidreel draws its own title bar in the theme's colors, like OpenCode's: library and queue buttons, where you are (Home, Library, Settings or the file name), open and settings buttons, then the Windows minimize, maximize and close buttons. Drag it to move the window; double-click it to maximize. It hides in fullscreen.
 - **Save frame:** Ctrl+S saves the current frame as a PNG in `Pictures\voidreel`.
+- **Playlists:** open `.m3u` and `.m3u8` playlist files like videos (Open video, drop, or the folder button in the queue). Relative paths, `file:///` addresses and links all work. The save button in the queue writes the queue as an `.m3u8` playlist. Drag a queue row by its grip to reorder it, and remove rows with ×. A link ending in `.m3u8` is a live stream, not a playlist, and plays as a link. Playlist entries on other computers (`\\server\share`) are skipped unless the playlist itself is on one.
+- **Picture:** the Picture menu sets the fit, turns the picture a quarter left or right, mirrors it, and zooms up to 400%. Ctrl+wheel also zooms; drag a zoomed picture to move it. **Adjust colour…** changes brightness, contrast, saturation and hue. Turn, mirror and zoom reset for each video; colour stays until you reset it.
+- **Bookmarks and go to time:** Ctrl+B bookmarks the current moment. Bookmarks show as ticks on the timeline and are kept per video. The bookmark button lists them, and its box takes a time like `1:23`, `1:02:03` or `50%` (Ctrl+G opens it).
+- **Sleep timer:** in the speed menu, pause in 15, 30 or 60 minutes (the sound fades out over the last ten seconds) or at the end of the current video.
+- **Sound output:** Settings → Playback lists your speakers and headphones; pick one, or follow Windows.
 
 | Action | Keys |
 | --- | --- |
@@ -66,8 +72,14 @@ voidreel plays local files on Windows x64 through Rune and Windows Media Foundat
 | Shuffle | H |
 | Video details | I |
 | Save frame | Ctrl+S |
+| Go to time | Ctrl+G |
+| Bookmark this moment | Ctrl+B |
+| Previous / next bookmark | Ctrl+Left / Ctrl+Right |
+| Sound earlier / later | Ctrl+J / Ctrl+K |
+| Turn the picture right / left | Ctrl+R / Ctrl+Shift+R |
+| Zoom in / out / reset | Ctrl+= / Ctrl+- / Ctrl+0, or Ctrl+wheel |
 | Toggle fullscreen | F |
-| Close a menu or panel, leave fullscreen | Esc |
+| Close a menu or panel, leave fullscreen, go up a library folder | Esc |
 
 Use Tab and Shift+Tab to move between controls. Drag the timeline to preview nearby keyframes, then release to seek.
 
@@ -148,6 +160,8 @@ src/              the app
   ui.rs, ui/      player view, library, settings, setup window, icons
   setup.rs        installer and uninstaller logic
   download.rs     yt-dlp downloads; mp4mux.rs joins video and audio
+  playlist.rs     .m3u / .m3u8 reading and writing
+  picture.rs      colour adjustments, turn, mirror, zoom and pan
   i18n/tables.rs  translations (generated)   themes.rs  themes (generated)
 assets/           logo, app icon (voidreel.ico), fonts
 tests/fixtures/   test clip and a fake yt-dlp used by the tests
@@ -177,7 +191,7 @@ cargo run --locked -- --snap target/player.png --tree target/player.json --at 1 
 cargo run --locked -- --snap target/queue.png --scene queue --at 1 tests/fixtures/test-pattern.mp4 tests/fixtures/test-pattern.mp4
 ```
 
-The scenes are `queue`, `speed`, `subtitles`, `picture`, `info`, `library` and `folders`. The library scenes show the folders saved in the settings file. Set `RUNE_PREFS_DIR` to keep a test library apart from your real one.
+The scenes are `queue`, `speed`, `subtitles`, `picture`, `info`, `library`, `library-folder` (inside the library's `Blender` folder) and `folders`. The library scenes show the folders saved in the settings file. Set `RUNE_PREFS_DIR` to keep a test library apart from your real one.
 
 ## Screenshots
 
@@ -202,7 +216,7 @@ Posters are made in the background, so run the library ones again until every ti
 
 ## Patched Rune media crate
 
-`vendor/rune-media-av` is Rune's media crate with one change: on Windows, sound keeps playing at speeds other than 1x, time-stretched so voices keep their pitch. Upstream mutes it. `vendor/rune-media-av/PATCHES.md` says what changed and how to drop the patch.
+`vendor/rune-media-av` is Rune's media crate with these changes on Windows: sound keeps playing at speeds other than 1x, time-stretched so voices keep their pitch (upstream mutes it); 5.1 and 7.1 sound is mixed down to stereo (upstream plays those videos silent); and a video's audio tracks can be listed and picked, and its sound delayed or advanced (upstream plays the first track, in step). `vendor/rune-media-av/PATCHES.md` says what changed and how to drop the patch.
 
 ## Logo
 

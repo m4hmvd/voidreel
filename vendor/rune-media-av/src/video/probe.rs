@@ -89,6 +89,33 @@ impl MediaInfo {
     }
 }
 
+/// voidreel patch: one of a clip's audio tracks, as the container describes it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct AudioTrack {
+    /// Its language as the container tags it (RFC 1766, such as "en", "ja" or "pt-BR").
+    pub language: Option<String>,
+    /// Its name, when the container gives one ("Commentary", "English 5.1").
+    pub name: Option<String>,
+    /// How many channels it has.
+    pub channels: Option<u16>,
+}
+
+/// voidreel patch: the audio tracks of `source`, in order, for [`Player::set_audio_track`]
+/// (super::Player::set_audio_track). Reads the container on the calling thread. Windows only:
+/// elsewhere the list is empty.
+pub fn audio_tracks(source: impl Into<MediaSource>) -> Result<Vec<AudioTrack>, String> {
+    let source = source.into();
+    #[cfg(all(target_os = "windows", feature = "windows-media"))]
+    {
+        super::windows::audio_tracks(&source)
+    }
+    #[cfg(not(all(target_os = "windows", feature = "windows-media")))]
+    {
+        let _ = source;
+        Ok(Vec::new())
+    }
+}
+
 /// Synchronously probes container metadata for `source` without creating a
 /// [`Player`](super::Player).
 ///

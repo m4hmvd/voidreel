@@ -63,6 +63,9 @@ impl std::fmt::Debug for Player {
     }
 }
 
+/// voidreel patch: the most [`Player::set_audio_delay`] moves the sound, either way, in seconds.
+pub const MAX_AUDIO_DELAY: f64 = 2.0;
+
 impl Player {
     /// A video, muted.
     pub fn new(source: MediaSource) -> Self {
@@ -341,6 +344,34 @@ impl Player {
             return;
         }
         self.edit(|c| c.set_output_device(uid));
+    }
+    /// voidreel patch: picks the clip's `track`-th audio track (0 is the first; one past the
+    /// last plays the first). Windows only, and only when the clip opens: set it before
+    /// [`play`](Self::play), or open the clip again to switch.
+    pub fn set_audio_track(&self, track: usize) {
+        if lock(&self.shared.ctl).audio_track != track {
+            self.edit(|c| c.audio_track = track);
+        }
+    }
+    /// The audio track [`set_audio_track`](Self::set_audio_track) picked.
+    pub fn audio_track(&self) -> usize {
+        lock(&self.shared.ctl).audio_track
+    }
+    /// voidreel patch: plays the sound `seconds` after the picture (negative: before it), to put
+    /// right a clip whose sound is out of step. Clamped to `-MAX_AUDIO_DELAY..=MAX_AUDIO_DELAY`;
+    /// Windows only, applied at once.
+    pub fn set_audio_delay(&self, seconds: f64) {
+        if !seconds.is_finite() {
+            return;
+        }
+        let seconds = seconds.clamp(-MAX_AUDIO_DELAY, MAX_AUDIO_DELAY);
+        if lock(&self.shared.ctl).audio_delay != seconds {
+            self.edit(|c| c.audio_delay = seconds);
+        }
+    }
+    /// The sound's delay [`set_audio_delay`](Self::set_audio_delay) set.
+    pub fn audio_delay(&self) -> f64 {
+        lock(&self.shared.ctl).audio_delay
     }
     /// Called, from any thread, when the state changes: loaded, ended, failed, or started
     /// again by a loop. Hand it the app's `setup` waker so `poll` sees an audio clip end

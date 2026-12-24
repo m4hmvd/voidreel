@@ -146,6 +146,11 @@ impl Queue {
         lock(&self.feed).set_gain(gain);
     }
 
+    /// Seconds the sound plays after the picture (voidreel patch).
+    pub(super) fn set_delay(&self, delay: f64) {
+        lock(&self.feed).delay = delay;
+    }
+
     /// Enough future sound is queued past the write cursor; the decoder may wait.
     pub(super) fn full(&self) -> bool {
         lock(&self.feed).is_full(usize::from(self.sound.channels), f64::from(self.sound.rate))

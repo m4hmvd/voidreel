@@ -2,15 +2,16 @@
 
 #![allow(unsafe_code)]
 
-use super::super::probe::MediaInfo;
+use super::super::probe::{AudioTrack, MediaInfo};
 use super::super::{MediaSource, Meta};
 use super::mf::{self, Decode};
 use super::still::ComGuard;
 use rune_image::ColorGamut;
 use crate::win_com::hr_message;
 use crate::win_com::mf::{
-    IMFMediaSource, IMFSourceReader, MF_MT_MAJOR_TYPE, MF_MT_SUBTYPE, MF_SOURCE_READER_ALL_STREAMS,
-    MFMediaType_Video, MFVideoFormat_NV12,
+    IMFMediaSource, IMFSourceReader, MF_MT_AUDIO_NUM_CHANNELS, MF_MT_MAJOR_TYPE, MF_MT_SUBTYPE,
+    MF_SD_LANGUAGE, MF_SD_STREAM_NAME, MF_SOURCE_READER_ALL_STREAMS, MFMediaType_Video,
+    MFVideoFormat_NV12,
 };
 
 /// Shuts down an `IMFMediaSource` after its `IMFSourceReader` drops.
@@ -61,6 +62,40 @@ pub(in crate::video) fn probe_info(source: &MediaSource, headers: &[(String, Str
         (None, None) => return Err("no playable video or audio track".into()),
     };
     Ok(MediaInfo::from_meta(meta, ColorGamut::Srgb))
+}
+
+/// voidreel patch: every audio stream's language, name and channel count, in order.
+pub(in crate::video) fn audio_tracks(source: &MediaSource) -> Result<Vec<AudioTrack>, String> {
+    let target = mf::Target::from_source(source)?;
+    // Reverse declaration drop order: `reader` -> `media_source.Shutdown()` -> `_com`.
+    let _com = ComGuard::init_mta()?;
+    let lib = mf::library()?;
+    let media_source = SourceGuard(lib.resolve(&target)?);
+    let reader = mf::create_raw_reader(lib, &media_source.0, Decode::Cpu)?;
+    // SAFETY: `reader` is a live `IMFSourceReader` uniquely owned by this thread; attribute
+    // reads on it and on the native types it returns.
+    unsafe {
+        let text = |index: u32, key| {
+            reader
+                .GetPresentationAttribute(index, key)
+                .ok()
+                .and_then(|v| v.as_wide_string())
+                .map(|s| s.trim().to_owned())
+                .filter(|s| !s.is_empty())
+        };
+        Ok(mf::audio_streams(&reader)
+            .into_iter()
+            .map(|index| AudioTrack {
+                language: text(index, &MF_SD_LANGUAGE),
+                name: text(index, &MF_SD_STREAM_NAME),
+                channels: reader
+                    .GetNativeMediaType(index, 0)
+                    .ok()
+                    .and_then(|t| t.GetUINT32(&MF_MT_AUDIO_NUM_CHANNELS).ok())
+                    .and_then(|n| u16::try_from(n).ok()),
+            })
+            .collect())
+    }
 }
 
 /// Reads the first video stream's picture facts directly from its native media type (avoiding
