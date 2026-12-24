@@ -20,6 +20,7 @@ All videos
 Also delete my settings
 Always on top
 Appearance
+Ask GitHub right away. You have voidreel {current}.
 Audio
 Audio and subtitles
 Audio: {name}
@@ -39,6 +40,8 @@ Cancel download
 Cancelled
 Change…
 Check for updates
+Check for updates now
+Check now
 Check that the file still exists and you can read it.
 Checking…
 Choose the color theme and whether it is light or dark
@@ -53,6 +56,7 @@ Contrast
 Copying voidreel…
 Couldn't download yt-dlp. {why}
 Couldn't find your Pictures folder
+Couldn't reach GitHub to check for updates.
 Couldn't read subtitles from {name}
 Couldn't save the frame
 Couldn't save the frame: {why}
@@ -341,6 +345,7 @@ When a video ends, the queue moves on to the next one.
 Windows didn't let voidreel be removed. Close voidreel and try again.
 Windows didn't say where programs go.
 Yes
+You have the latest version, voidreel {v}.
 Your theme, library, watch history and the download tools.
 Zoom in
 Zoom in / out

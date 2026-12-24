@@ -86,5 +86,60 @@
     "ru": "Дорожка {n}",
     "ja": "トラック {n}",
     "tr": "Parça {n}"
+  },
+  "Check now": {
+    "ar": "تحقّق الآن",
+    "zh": "立即检查",
+    "es": "Comprobar ahora",
+    "fr": "Vérifier maintenant",
+    "de": "Jetzt prüfen",
+    "pt": "Verificar agora",
+    "ru": "Проверить сейчас",
+    "ja": "今すぐ確認",
+    "tr": "Şimdi denetle"
+  },
+  "Check for updates now": {
+    "ar": "البحث عن تحديثات الآن",
+    "zh": "立即检查更新",
+    "es": "Buscar actualizaciones ahora",
+    "fr": "Rechercher des mises à jour maintenant",
+    "de": "Jetzt nach Updates suchen",
+    "pt": "Procurar atualizações agora",
+    "ru": "Проверить обновления сейчас",
+    "ja": "今すぐアップデートを確認",
+    "tr": "Güncellemeleri şimdi denetle"
+  },
+  "Ask GitHub right away. You have voidreel {current}.": {
+    "ar": "اسأل GitHub الآن. لديك voidreel {current}.",
+    "zh": "立即询问 GitHub。你当前的版本是 voidreel {current}。",
+    "es": "Pregunta a GitHub ahora mismo. Tienes voidreel {current}.",
+    "fr": "Demande à GitHub tout de suite. Vous avez voidreel {current}.",
+    "de": "Fragt sofort bei GitHub nach. Du hast voidreel {current}.",
+    "pt": "Pergunta ao GitHub agora mesmo. Você tem o voidreel {current}.",
+    "ru": "Спросить у GitHub прямо сейчас. У вас voidreel {current}.",
+    "ja": "今すぐ GitHub に確認します。現在のバージョンは voidreel {current} です。",
+    "tr": "GitHub'a hemen sor. Sendeki sürüm voidreel {current}."
+  },
+  "Couldn't reach GitHub to check for updates.": {
+    "ar": "تعذّر الوصول إلى GitHub للبحث عن تحديثات.",
+    "zh": "无法连接 GitHub 检查更新。",
+    "es": "No se pudo conectar con GitHub para buscar actualizaciones.",
+    "fr": "Impossible de joindre GitHub pour rechercher des mises à jour.",
+    "de": "GitHub war nicht erreichbar, um nach Updates zu suchen.",
+    "pt": "Não foi possível acessar o GitHub para procurar atualizações.",
+    "ru": "Не удалось связаться с GitHub для проверки обновлений.",
+    "ja": "アップデートを確認するために GitHub に接続できませんでした。",
+    "tr": "Güncellemeleri denetlemek için GitHub'a ulaşılamadı."
+  },
+  "You have the latest version, voidreel {v}.": {
+    "ar": "لديك أحدث إصدار، voidreel {v}.",
+    "zh": "你使用的是最新版本 voidreel {v}。",
+    "es": "Tienes la versión más reciente, voidreel {v}.",
+    "fr": "Vous avez la dernière version, voidreel {v}.",
+    "de": "Du hast die neueste Version, voidreel {v}.",
+    "pt": "Você tem a versão mais recente, voidreel {v}.",
+    "ru": "У вас последняя версия, voidreel {v}.",
+    "ja": "最新バージョンの voidreel {v} を使っています。",
+    "tr": "En son sürüm sende: voidreel {v}."
   }
 }

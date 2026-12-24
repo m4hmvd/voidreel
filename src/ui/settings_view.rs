@@ -864,6 +864,21 @@ fn update_card(s: &State) -> El {
         t("Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent."),
         switch("check_updates", t("Check for updates"), s.check_updates),
     ));
+    let label = if s.checking_update() {
+        t("Checking…")
+    } else {
+        t("Check now")
+    };
+    rows.push(setting(
+        "setting-check-now",
+        t("Check now"),
+        tf(
+            "Ask GitHub right away. You have voidreel {current}.",
+            &[("current", &crate::update::CURRENT)],
+        ),
+        small_button("check-update-now", t("Check for updates now"), label)
+            .on_press(|s: &mut State, _: &mut Tx| s.check_update_now()),
+    ));
     col().w_full().max_w(560.0).mt(18.0).child(group(rows))
 }
 

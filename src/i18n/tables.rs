@@ -32,6 +32,10 @@ pub(super) const AR: &[(&str, &str)] = &[
     ("Also delete my settings", "احذف إعداداتي أيضًا"),
     ("Always on top", "دائمًا في المقدمة"),
     ("Appearance", "المظهر"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "اسأل GitHub الآن. لديك voidreel {current}.",
+    ),
     ("Audio", "الصوت"),
     ("Audio and subtitles", "الصوت والترجمة"),
     ("Audio: {name}", "الصوت: {name}"),
@@ -57,6 +61,8 @@ pub(super) const AR: &[(&str, &str)] = &[
     ("Cancelled", "أُلغي"),
     ("Change…", "تغيير…"),
     ("Check for updates", "البحث عن تحديثات"),
+    ("Check for updates now", "البحث عن تحديثات الآن"),
+    ("Check now", "تحقّق الآن"),
     (
         "Check that the file still exists and you can read it.",
         "تأكد من أن الملف ما زال موجودًا وأنه يمكنك قراءته.",
@@ -82,6 +88,10 @@ pub(super) const AR: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "تعذّر العثور على مجلد الصور",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "تعذّر الوصول إلى GitHub للبحث عن تحديثات.",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -564,6 +574,10 @@ pub(super) const AR: &[(&str, &str)] = &[
     ),
     ("Yes", "نعم"),
     (
+        "You have the latest version, voidreel {v}.",
+        "لديك أحدث إصدار، voidreel {v}.",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "السمة والمكتبة وسجل المشاهدة وأدوات التنزيل.",
     ),
@@ -631,6 +645,10 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ("Also delete my settings", "同时删除我的设置"),
     ("Always on top", "始终置顶"),
     ("Appearance", "外观"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "立即询问 GitHub。你当前的版本是 voidreel {current}。",
+    ),
     ("Audio", "音频"),
     ("Audio and subtitles", "音频和字幕"),
     ("Audio: {name}", "音频：{name}"),
@@ -653,6 +671,8 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ("Cancelled", "已取消"),
     ("Change…", "更改…"),
     ("Check for updates", "检查更新"),
+    ("Check for updates now", "立即检查更新"),
+    ("Check now", "立即检查"),
     (
         "Check that the file still exists and you can read it.",
         "请确认文件仍然存在并且可以读取。",
@@ -673,6 +693,10 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ("Copying voidreel…", "正在复制 voidreel…"),
     ("Couldn't download yt-dlp. {why}", "无法下载 yt-dlp。{why}"),
     ("Couldn't find your Pictures folder", "找不到“图片”文件夹"),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "无法连接 GitHub 检查更新。",
+    ),
     (
         "Couldn't read subtitles from {name}",
         "无法读取 {name} 中的字幕",
@@ -1130,6 +1154,10 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ),
     ("Yes", "是"),
     (
+        "You have the latest version, voidreel {v}.",
+        "你使用的是最新版本 voidreel {v}。",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "你的主题、媒体库、观看记录和下载工具。",
     ),
@@ -1206,6 +1234,10 @@ pub(super) const ES: &[(&str, &str)] = &[
     ("Also delete my settings", "Eliminar también mis ajustes"),
     ("Always on top", "Siempre visible"),
     ("Appearance", "Apariencia"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "Pregunta a GitHub ahora mismo. Tienes voidreel {current}.",
+    ),
     ("Audio", "Audio"),
     ("Audio and subtitles", "Audio y subtítulos"),
     ("Audio: {name}", "Audio: {name}"),
@@ -1228,6 +1260,8 @@ pub(super) const ES: &[(&str, &str)] = &[
     ("Cancelled", "Cancelado"),
     ("Change…", "Cambiar…"),
     ("Check for updates", "Buscar actualizaciones"),
+    ("Check for updates now", "Buscar actualizaciones ahora"),
+    ("Check now", "Comprobar ahora"),
     (
         "Check that the file still exists and you can read it.",
         "Comprueba que el archivo sigue existiendo y que puedes leerlo.",
@@ -1256,6 +1290,10 @@ pub(super) const ES: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "No se encontró tu carpeta Imágenes",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "No se pudo conectar con GitHub para buscar actualizaciones.",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -1756,6 +1794,10 @@ pub(super) const ES: &[(&str, &str)] = &[
     ),
     ("Yes", "Sí"),
     (
+        "You have the latest version, voidreel {v}.",
+        "Tienes la versión más reciente, voidreel {v}.",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "Tu tema, biblioteca, historial y las herramientas de descarga.",
     ),
@@ -1835,6 +1877,10 @@ pub(super) const FR: &[(&str, &str)] = &[
     ("Also delete my settings", "Supprimer aussi mes réglages"),
     ("Always on top", "Toujours au premier plan"),
     ("Appearance", "Apparence"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "Demande à GitHub tout de suite. Vous avez voidreel {current}.",
+    ),
     ("Audio", "Audio"),
     ("Audio and subtitles", "Audio et sous-titres"),
     ("Audio: {name}", "Audio : {name}"),
@@ -1857,6 +1903,11 @@ pub(super) const FR: &[(&str, &str)] = &[
     ("Cancelled", "Annulé"),
     ("Change…", "Modifier…"),
     ("Check for updates", "Rechercher des mises à jour"),
+    (
+        "Check for updates now",
+        "Rechercher des mises à jour maintenant",
+    ),
+    ("Check now", "Vérifier maintenant"),
     (
         "Check that the file still exists and you can read it.",
         "Vérifiez que le fichier existe toujours et que vous pouvez le lire.",
@@ -1885,6 +1936,10 @@ pub(super) const FR: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "Dossier Images introuvable",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "Impossible de joindre GitHub pour rechercher des mises à jour.",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -2400,6 +2455,10 @@ pub(super) const FR: &[(&str, &str)] = &[
     ),
     ("Yes", "Oui"),
     (
+        "You have the latest version, voidreel {v}.",
+        "Vous avez la dernière version, voidreel {v}.",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "Votre thème, votre bibliothèque, votre historique et les outils de téléchargement.",
     ),
@@ -2485,6 +2544,10 @@ pub(super) const DE: &[(&str, &str)] = &[
     ),
     ("Always on top", "Immer im Vordergrund"),
     ("Appearance", "Darstellung"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "Fragt sofort bei GitHub nach. Du hast voidreel {current}.",
+    ),
     ("Audio", "Audio"),
     ("Audio and subtitles", "Audio und Untertitel"),
     ("Audio: {name}", "Audio: {name}"),
@@ -2510,6 +2573,8 @@ pub(super) const DE: &[(&str, &str)] = &[
     ("Cancelled", "Abgebrochen"),
     ("Change…", "Ändern…"),
     ("Check for updates", "Nach Updates suchen"),
+    ("Check for updates now", "Jetzt nach Updates suchen"),
+    ("Check now", "Jetzt prüfen"),
     (
         "Check that the file still exists and you can read it.",
         "Prüfe, ob die Datei noch existiert und lesbar ist.",
@@ -2538,6 +2603,10 @@ pub(super) const DE: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "Bilder-Ordner nicht gefunden",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "GitHub war nicht erreichbar, um nach Updates zu suchen.",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -3050,6 +3119,10 @@ pub(super) const DE: &[(&str, &str)] = &[
     ),
     ("Yes", "Ja"),
     (
+        "You have the latest version, voidreel {v}.",
+        "Du hast die neueste Version, voidreel {v}.",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "Dein Design, deine Bibliothek, dein Verlauf und die Download-Werkzeuge.",
     ),
@@ -3132,6 +3205,10 @@ pub(super) const PT: &[(&str, &str)] = &[
     ),
     ("Always on top", "Sempre no topo"),
     ("Appearance", "Aparência"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "Pergunta ao GitHub agora mesmo. Você tem o voidreel {current}.",
+    ),
     ("Audio", "Áudio"),
     ("Audio and subtitles", "Áudio e legendas"),
     ("Audio: {name}", "Áudio: {name}"),
@@ -3154,6 +3231,8 @@ pub(super) const PT: &[(&str, &str)] = &[
     ("Cancelled", "Cancelado"),
     ("Change…", "Alterar…"),
     ("Check for updates", "Procurar atualizações"),
+    ("Check for updates now", "Procurar atualizações agora"),
+    ("Check now", "Verificar agora"),
     (
         "Check that the file still exists and you can read it.",
         "Verifique se o arquivo ainda existe e se você pode lê-lo.",
@@ -3182,6 +3261,10 @@ pub(super) const PT: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "Não foi possível encontrar a pasta Imagens",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "Não foi possível acessar o GitHub para procurar atualizações.",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -3685,6 +3768,10 @@ pub(super) const PT: &[(&str, &str)] = &[
     ),
     ("Yes", "Sim"),
     (
+        "You have the latest version, voidreel {v}.",
+        "Você tem a versão mais recente, voidreel {v}.",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "Seu tema, biblioteca, histórico e as ferramentas de download.",
     ),
@@ -3758,6 +3845,10 @@ pub(super) const RU: &[(&str, &str)] = &[
     ("Also delete my settings", "Также удалить мои настройки"),
     ("Always on top", "Поверх всех окон"),
     ("Appearance", "Оформление"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "Спросить у GitHub прямо сейчас. У вас voidreel {current}.",
+    ),
     ("Audio", "Звук"),
     ("Audio and subtitles", "Звук и субтитры"),
     ("Audio: {name}", "Звук: {name}"),
@@ -3780,6 +3871,8 @@ pub(super) const RU: &[(&str, &str)] = &[
     ("Cancelled", "Отменено"),
     ("Change…", "Изменить…"),
     ("Check for updates", "Проверять обновления"),
+    ("Check for updates now", "Проверить обновления сейчас"),
+    ("Check now", "Проверить сейчас"),
     (
         "Check that the file still exists and you can read it.",
         "Убедитесь, что файл существует и доступен для чтения.",
@@ -3805,6 +3898,10 @@ pub(super) const RU: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "Не найдена папка «Изображения»",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "Не удалось связаться с GitHub для проверки обновлений.",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -4290,6 +4387,10 @@ pub(super) const RU: &[(&str, &str)] = &[
     ),
     ("Yes", "Да"),
     (
+        "You have the latest version, voidreel {v}.",
+        "У вас последняя версия, voidreel {v}.",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "Тема, библиотека, история просмотра и инструменты загрузки.",
     ),
@@ -4369,6 +4470,10 @@ pub(super) const JA: &[(&str, &str)] = &[
     ("Also delete my settings", "設定も削除する"),
     ("Always on top", "常に手前に表示"),
     ("Appearance", "外観"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "今すぐ GitHub に確認します。現在のバージョンは voidreel {current} です。",
+    ),
     ("Audio", "音声"),
     ("Audio and subtitles", "音声と字幕"),
     ("Audio: {name}", "音声: {name}"),
@@ -4391,6 +4496,8 @@ pub(super) const JA: &[(&str, &str)] = &[
     ("Cancelled", "キャンセルしました"),
     ("Change…", "変更…"),
     ("Check for updates", "アップデートを確認"),
+    ("Check for updates now", "今すぐアップデートを確認"),
+    ("Check now", "今すぐ確認"),
     (
         "Check that the file still exists and you can read it.",
         "ファイルがまだ存在し、読み取れることを確認してください。",
@@ -4416,6 +4523,10 @@ pub(super) const JA: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "ピクチャ フォルダーが見つかりません",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "アップデートを確認するために GitHub に接続できませんでした。",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -4919,6 +5030,10 @@ pub(super) const JA: &[(&str, &str)] = &[
     ),
     ("Yes", "はい"),
     (
+        "You have the latest version, voidreel {v}.",
+        "最新バージョンの voidreel {v} を使っています。",
+    ),
+    (
         "Your theme, library, watch history and the download tools.",
         "テーマ、ライブラリ、視聴履歴、ダウンロード ツール。",
     ),
@@ -4995,6 +5110,10 @@ pub(super) const TR: &[(&str, &str)] = &[
     ("Also delete my settings", "Ayarlarımı da sil"),
     ("Always on top", "Her zaman üstte"),
     ("Appearance", "Görünüm"),
+    (
+        "Ask GitHub right away. You have voidreel {current}.",
+        "GitHub'a hemen sor. Sendeki sürüm voidreel {current}.",
+    ),
     ("Audio", "Ses"),
     ("Audio and subtitles", "Ses ve altyazılar"),
     ("Audio: {name}", "Ses: {name}"),
@@ -5017,6 +5136,8 @@ pub(super) const TR: &[(&str, &str)] = &[
     ("Cancelled", "İptal edildi"),
     ("Change…", "Değiştir…"),
     ("Check for updates", "Güncellemeleri denetle"),
+    ("Check for updates now", "Güncellemeleri şimdi denetle"),
+    ("Check now", "Şimdi denetle"),
     (
         "Check that the file still exists and you can read it.",
         "Dosyanın hâlâ var olduğunu ve okunabildiğini kontrol et.",
@@ -5045,6 +5166,10 @@ pub(super) const TR: &[(&str, &str)] = &[
     (
         "Couldn't find your Pictures folder",
         "Resimler klasörün bulunamadı",
+    ),
+    (
+        "Couldn't reach GitHub to check for updates.",
+        "Güncellemeleri denetlemek için GitHub'a ulaşılamadı.",
     ),
     (
         "Couldn't read subtitles from {name}",
@@ -5538,6 +5663,10 @@ pub(super) const TR: &[(&str, &str)] = &[
         "Windows programların nereye kurulacağını bildirmedi.",
     ),
     ("Yes", "Evet"),
+    (
+        "You have the latest version, voidreel {v}.",
+        "En son sürüm sende: voidreel {v}.",
+    ),
     (
         "Your theme, library, watch history and the download tools.",
         "Temanı, kitaplığını, izleme geçmişini ve indirme araçlarını.",

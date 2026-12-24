@@ -182,6 +182,8 @@ struct State {
     /// A newer voidreel that's out, by version ("0.1.1").
     update_available: Option<String>,
     update_job: Option<mpsc::Receiver<Option<String>>>,
+    /// Whether the running check was asked for with Check now, so its answer is always said.
+    pub(crate) update_asked: bool,
     /// The interface language, or `None` to follow Windows.
     lang: Option<i18n::Lang>,
     prefs: Prefs,
@@ -300,6 +302,7 @@ impl Default for State {
             check_updates: true,
             update_available: None,
             update_job: None,
+            update_asked: false,
             lang: None,
             prefs: Prefs::memory(),
             message: None,
@@ -1688,6 +1691,21 @@ impl State {
         }
     }
 
+    /// Whether an update check is running.
+    pub(crate) fn checking_update(&self) -> bool {
+        self.update_job.is_some()
+    }
+
+    /// Check now in Settings › About: asks GitHub right away, even with daily checks off, and
+    /// says what it found.
+    pub(crate) fn check_update_now(&mut self) {
+        if self.update_job.is_some() {
+            return;
+        }
+        self.update_asked = true;
+        self.start_update_check();
+    }
+
     /// Asks GitHub for the latest voidreel off the UI thread, unless it was asked in the last
     /// day (or `now`).
     fn check_for_update(&mut self, now: bool) {
@@ -1698,6 +1716,10 @@ impl State {
         if !now && update::now_secs().saturating_sub(last) < update::CHECK_EVERY {
             return;
         }
+        self.start_update_check();
+    }
+
+    fn start_update_check(&mut self) {
         let (tx, rx) = mpsc::channel();
         let waker = self.waker.clone();
         std::thread::Builder::new()
@@ -1717,18 +1739,28 @@ impl State {
             return false;
         };
         self.update_job = None;
+        let asked = std::mem::take(&mut self.update_asked);
         // Offline or GitHub unreachable: try again next launch.
         let Some(latest) = latest else {
-            return false;
+            if asked {
+                self.toast(t("Couldn't reach GitHub to check for updates."));
+            }
+            return true;
         };
         self.save("update_checked", &update::now_secs());
         self.save("update_latest", &latest);
         if !update::is_newer(&latest, update::CURRENT) {
             self.update_available = None;
+            if asked {
+                self.toast(tf(
+                    "You have the latest version, voidreel {v}.",
+                    &[("v", &update::CURRENT)],
+                ));
+            }
             return true;
         }
         let seen: Option<String> = self.prefs.get("update_told");
-        if seen.as_deref() != Some(latest.as_str()) {
+        if asked || seen.as_deref() != Some(latest.as_str()) {
             self.save("update_told", &latest);
             self.toast(tf(
                 "voidreel {v} is out. Settings › About has the download.",

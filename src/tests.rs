@@ -1052,3 +1052,40 @@ fn audio_tracks_switch_from_the_menu_and_the_sound_delay_steps() {
     rt.frame(0.016);
     assert_eq!(rt.state.audio_delay, 0.0);
 }
+
+#[test]
+fn check_now_always_says_what_it_found() {
+    let dir = std::env::temp_dir().join(format!("voidreel-update-{}", std::process::id()));
+    let mut s = State::default();
+    s.load_prefs(Prefs::at(dir.join("prefs.json")));
+    // Feeds an answer as if GitHub had given it, after Check now was pressed.
+    let answer = |s: &mut State, latest: Option<&str>| {
+        let (tx, rx) = mpsc::channel();
+        tx.send(latest.map(str::to_owned)).unwrap();
+        s.update_job = Some(rx);
+        s.update_asked = true;
+        s.toast = None;
+        assert!(s.checking_update());
+        assert!(s.receive_update());
+        assert!(!s.checking_update());
+        s.toast
+            .as_ref()
+            .map(|(text, _)| text.clone())
+            .unwrap_or_default()
+    };
+    assert!(answer(&mut s, Some(update::CURRENT)).contains(update::CURRENT));
+    assert_eq!(s.update_available, None);
+    assert!(answer(&mut s, None).contains("GitHub"));
+    // A newer version is said again on Check now, even after the daily check said it once.
+    assert!(answer(&mut s, Some("99.0.0")).contains("99.0.0"));
+    assert!(answer(&mut s, Some("99.0.0")).contains("99.0.0"));
+    assert_eq!(s.update_available.as_deref(), Some("99.0.0"));
+    // The daily check (not asked for) stays quiet once it has said it.
+    let (tx, rx) = mpsc::channel();
+    tx.send(Some("99.0.0".to_owned())).unwrap();
+    s.update_job = Some(rx);
+    s.toast = None;
+    s.receive_update();
+    assert!(s.toast.is_none());
+    std::fs::remove_dir_all(dir).ok();
+}

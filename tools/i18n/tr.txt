@@ -20,340 +20,345 @@
 20|Ayarlarımı da sil
 21|Her zaman üstte
 22|Görünüm
-23|Ses
-24|Ses ve altyazılar
-25|Ses: {name}
-26|Uygulamaya dön
-27|Videoya dön
-28|{time} için yer imi ekle
-29|{time} yer imlerine eklendi
-30|Yer imleri
-31|Yer imleri ve zamana git
-32|Yer imleri zaman çizelgesinde görünür. Ctrl+← ve Ctrl+→ aralarında atlar.
-33|Daha parlak
-34|Parlaklık
-35|Kitaplığını oluştur
-36|Video açılamıyor
-37|İptal
-38|İndirmeyi iptal et
-39|İptal edildi
-40|Değiştir…
-41|Güncellemeleri denetle
-42|Dosyanın hâlâ var olduğunu ve okunabildiğini kontrol et.
-43|Denetleniyor…
-44|Renk temasını ve açık mı koyu mu olacağını seç
-45|İndirmelerin kaydedileceği yeri seç
-46|Kapat
-47|Sırayı kapat
-48|voidreel kapatılıyor…
-49|Renk düzeni
-50|İzlemeye devam et
-51|{name} devam et
-52|Kontrast
-53|voidreel kopyalanıyor…
-54|yt-dlp indirilemedi. {why}
-55|Resimler klasörün bulunamadı
-56|{name} içindeki altyazılar okunamadı
-57|Kare kaydedilemedi
-58|Kare kaydedilemedi: {why}
-59|Çalma listesi kaydedilemedi: {why}
-60|Koyu
-61|Daha koyu
-62|Gecikme {s} sn
-63|Masaüstü kısayolu
-64|Ayrıntılar
-65|Kapat
-66|İndir
-67|İndiriliyor…
-68|İndirmeler
-69|Sıralamak için sürükleyin
-70|Dosyaları ya da bir klasörü pencerenin herhangi bir yerine bırak veya bilgisayarından seç.
-71|Oynatmak için bırak
-72|Tüm klavye kısayolları
-73|Tam ekrandan çık
-74|Dosya
-75|Doldur
-76|Başlat menüsünde bulabilir ya da şimdi açabilirsin.
-77|O sayfadaki video aranıyor…
-78|Aranıyor…
-79|Sığdır
-80|Klasör
-81|Klasörler
-82|Windows'u izle ya da temanın her zaman açık veya koyu sürümünü kullan.
-83|Kare hızı
-84|Tam ekran
-85|Genel
-86|İndirme araçlarını al
-87|YouTube gibi sitelerin gerektirdiği yt-dlp'yi al
-88|Video hazırlanıyor…
-89|Hazırlanıyor…
-90|Zamana git
-91|{time} konumuna git
-92|En iyi H.264 / AAC MP4 oynar
-93|Ok tuşları ve atlama düğmeleri ne kadar atlar. Shift+ok her zaman 30 sn atlar.
-94|Renk tonu
-95|Yükle
-96|Yükleme konumu
-97|voidreel'i yükle
-98|voidreel'in yükleneceği yer
-99|voidreel yükleniyor…
-100|Yalnızca senin için yüklenir. Yönetici izni gerekmez.
-101|Arayüz Rune ile, MIT Lisansı
-102|%0–90'a git
-103|Kalsın
-104|Ekranı açık tut
-105|Pencereyi üstte tut
-106|Klavye
-107|Dil
-108|En büyük
-109|Süre
-110|Daha az renk
-111|Daha az kontrast
-112|Kitaplık
-113|Açık
-114|Bağlantı
-115|Eşleşen altyazıları yükle
-116|Altyazıları otomatik yükleme, boyut ve zamanlama
-117|En uzun
-118|Videolar aranıyor…
-119|{from} noktasından döngü. Bitişi belirlemek için B'ye tekrar bas
-120|Döngü kapalı
-121|Döngü {from} – {to}
-122|İzlemek için yapıldı, beklemek için değil.
-123|Rust ile yapıldı
-124|voidreel'i varsayılan video oynatıcın yap
-125|Mini oynatıcı
-126|Aynala
-127|Mod
-128|Daha fazla renk
-129|Daha fazla kontrast
-130|Sesi kapat
-131|Ad
-132|En yeni
-133|Sonraki / önceki video
-134|Sonraki video
-135|Ses parçası yok
-136|Henüz yer imi yok. Eklemek için Ctrl+B'ye basın.
-137|Klasör yok
-138|yt-dlp için klasör yok.
-139|Henüz klasör yok. Videolarını sakladığın klasörleri ekle.
-140|Artık üstte değil
-141|Eşleşme yok
-142|Eşleşen ayar yok
-143|Altyazı yok. Pencereye bir .srt, .vtt veya .ass dosyası bırak
-144|Video bulunamadı
-145|Burada video yok
-146|Normal hız
-147|Kitaplıkta “{query}” ile eşleşen bir şey yok.
-148|Kapalı
-149|Günde bir kez GitHub'a daha yeni bir voidreel çıkıp çıkmadığını sorar. Seninle ilgili hiçbir şey gönderilmez.
-150|Bağlantı aç
-151|Altyazı eklemeden önce bir video aç
-152|Başlamak için bir video aç
-153|Videoyla aynı ada sahip .srt, .vtt veya .ass dosyasını otomatik aç.
-154|Çalma listesi aç
-155|Sırayı doldurmak için birkaç video ya da bir klasör aç.
-156|Son çökme kaydını aç
-157|Video aç
-158|Videoları aç
-159|Videoları voidreel ile aç
-160|voidreel'i aç
-161|{name} aç
-162|Video açılıyor
-163|Windows'un Varsayılan uygulamalar sayfasını açar, orada seçersin.
-164|YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo ve diğer çoğu siteden ya da bir video dosyası veya yayından bağlantı yapıştır. Şimdi oynat ya da sonra izlemek için indir.
-165|Duraklat
-166|Bu videonun sonunda duraklat
-167|{n} dakika sonra duraklat
-168|Bu videonun sonunda duraklatılacak
-169|{n} dk sonra duraklatılacak
-170|Görüntü
-171|Görüntü sığdırma
-172|Görüntü aynalandı
-173|Görüntü aynalanmadı
-174|Görüntü sola döndürüldü
-175|Görüntü sağa döndürüldü
-176|Görüntü düz
-177|Görüntü baş aşağı
-178|Görüntü: {fit}
-179|Oynat
-180|Bu klasördeki her şeyi gösterilen sırayla oynat
-181|Klasörü oynat
-182|Oynat veya duraklat
-183|Oynatma sırası
-184|Sonraki videoyu oynat
-185|Sesi öne al
-186|Sesi geciktir
-187|{name} oynat
-188|Oynatma
-189|Oynatma konumu
-190|Oynatma hızı
-191|Çalma listesi
-192|Eski oynatıcılar için çalma listesi
-193|Çalma listeleri
-194|Video oynarken altyazıları 0,1 sn erken veya geç göstermek için Z ya da X'e bas.
-195|Önceki / sonraki yer imi
-196|Önceki video
-197|voidreel'i Başlat menüsünün yanı sıra masaüstüne de koyar.
-198|Sıra
-199|Videolar okunuyor… {done} / {n}
-200|Son açılanlar
-201|Kaldır
-202|Sıradan kaldır
-203|{time} konumundaki yer imini kaldır
-204|voidreel kaldırılsın mı?
-205|voidreel kaldırılıyor…
-206|Bir dakikadan uzun bir video yeniden açıldığında kaldığı yerden devam eder.
-207|Tekrarla
-208|Tümünü tekrarla
-209|Tekrar kapalı
-210|Bu videoyu tekrarla
-211|Tekrar: tümü
-212|Tekrar: kapalı
-213|Tekrar: bu video
-214|Yeniden oynat
-215|Rengi sıfırla
-216|Yakınlaştırmayı sıfırla
-217|Kaldığın yerden devam et
-218|Devam etme, otomatik oynatma, atlama süresi ve ses çıkışı
-219|{time} noktasından devam edildi. Baştan başlamak için Home'a bas
-220|Windows ile aynı
-221|Doygunluk
-222|Çalma listesi olarak kaydet
-223|İndirmeleri şuraya kaydet
-224|Kareyi kaydet
-225|Çalma listesini kaydet
-226|Kaydedildi
-227|“{name}” çalma listesi kaydedildi
-228|{name} kaydedildi
-229|“{title}” kaydedildi
-230|Kare kaydediliyor…
-231|Yeniden tara
-232|Klasörleri yeniden tara
-233|Taranıyor… şu ana kadar {n} video bulundu
-234|Ara
-235|Ayarlarda ara
-236|Kitaplıkta ara
-237|Ayarlar
-238|Ayar bölümleri
-239|Kurulum
-240|Kurulum tamamlanamadı
-241|Renk tonunu sola kaydır
-242|Renk tonunu sağa kaydır
-243|Kısayollar
-244|Göster
-245|Klasörde göster
-246|Altyazıları erken göster
-247|Altyazıları geç göster
-248|Karıştır
-249|Karıştırma kapalı
-250|Karıştırma açık
-251|YouTube gibi siteler yt-dlp gerektirir. Bağlantı penceresinde İndirme araçlarını al'ı kullan (Ctrl+U).
-252|Boyut
-253|10 sn atla
-254|30 sn atla
-255|Geri atla
-256|Geri / ileri atla
-257|İleri atla
-258|Atlama süresi
-259|Uyku zamanlayıcısı
-260|Uyku zamanlayıcısı kapalı
-261|Uyku zamanlayıcısı · video sonu
-262|Uyku zamanlayıcısı · {n} dk kaldı
-263|Uyku zamanlayıcısı: duraklatıldı
-264|Daha yavaş / daha hızlı
-265|Sırala
-266|Ses
-267|Ses gecikmesi {d}
-268|Ses önce / sonra
-269|Ses çıkışı
-270|Hız
-271|Hız {rate}
-272|Başlangıç / son
-273|Ana sayfa
-274|Başlatılıyor…
-275|Diğer pencerelerin üstünde kal. Ctrl+T değiştirir; mini oynatıcı (Ctrl+M) her zaman üsttedir.
-276|Bir kare ilerle
-277|Video oynarken Windows'un uykuya geçmesini veya ekranı karartmasını engelle.
-278|İzlemeyi bırak
-279|Bu klasörü izlemeyi bırak
-280|{time} noktasında durdu
-281|Uzat
-282|Altyazı gecikmesi {s} sn
-283|Altyazı boyutu {size}
-284|Altyazı zamanlaması
-285|Altyazılar
-286|Altyazılar kapalı
-287|Altyazılar bu boyuttan başlayarak pencereyle büyür.
-288|Altyazılar: {name}
-289|Sistem
-290|Metin boyutu
-291|Onunla izlediğin için teşekkürler.
-292|O klasörde voidreel'in oynatabileceği video yok.
-293|O klasör kullanılamıyor
-294|Bu bir bağlantı değil. Bağlantılar http:// veya https:// ile başlar.
-295|O bağlantıda voidreel'in oynatabileceği video yok.
-296|voidreel bu çalma listesinde video bulamadı.
-297|İndirme durdu.
-298|İndirilen yt-dlp yayımlanan sağlama toplamıyla eşleşmedi, bu yüzden voidreel onu sildi.
-299|İndirilen yt-dlp çalışmıyor.
-300|Dosya seçici açılamadı. Bunun yerine buraya bir video bırak.
-301|voidreel'in video aradığı klasörler
-302|Tema
-303|Temalar OpenCode'dan, MIT Lisansı, © 2025 opencode
-304|Burada zaten bir yer imi var
-305|İndirmeleri kaydedecek klasör yok. Ayarlar › Kitaplık'tan bir klasör seç.
-306|Bu klasörlerde voidreel'in oynatabileceği video yok. Başka bir klasör ekle ya da yeniden tara.
-307|Bu klasörde voidreel'in oynatabileceği video yok.
-308|Bu işlem voidreel'i, kısayollarını ve Birlikte aç listesindeki yerini kaldırır. Videoların yerinde kalır.
-309|Birkaç saniye sürer.
-310|Zamanlama
-311|Oynat/duraklat
-312|Parça {n}
-313|Tekrar dene
-314|Başka bir dosya ya da H.264 videolu bir MP4 dene.
-315|Döndür
-316|Sola döndür
-317|Sağa döndür
-318|Görüntüyü döndür
-319|1:23, 1:02:03 veya %50 gibi bir zaman yazın.
-320|Yazı tipleri Inter ve OpenMono
-321|Bilinmiyor
-322|Sesi aç
-323|Kitaplıkta bir üst klasöre çık
-324|Sıradaki
-325|Bir üst klasöre çık
-326|Güncelle
-327|voidreel'i güncelle
-328|voidreel güncelleniyor…
-329|yt-dlp güncelleniyor…
-330|Sürüm ve emeği geçenler
-331|Sürüm {v}
-332|Video Windows Media Foundation ile
-333|Video ayrıntıları
-334|Videolar ve klasörler sıraya eklenir. Altyazı dosyaları açık videoya bağlanır.
-335|Videolar ve çalma listeleri
-336|Videolar, çalma listeleri ve altyazılar
-337|Ses düzeyi
-338|İzlenen klasörler
-339|{name} izleniyor
-340|Bir video bittiğinde sıra sonrakine geçer.
-341|Windows voidreel'in kaldırılmasına izin vermedi. voidreel'i kapatıp tekrar dene.
-342|Windows programların nereye kurulacağını bildirmedi.
-343|Evet
-344|Temanı, kitaplığını, izleme geçmişini ve indirme araçlarını.
-345|Yakınlaştır
-346|Yakınlaştır / uzaklaştır
-347|Uzaklaştır
-348|Yakınlaştırma {z}
-349|voidreel geçen sefer beklenmedik şekilde kapandı. Çökme kaydı Ayarlar › Hakkında'da.
-350|voidreel kaldırılamadı
-351|voidreel hazır
-352|voidreel hâlâ açık. Kapatıp tekrar dene.
-353|voidreel kaldırıldı
-354|voidreel {v} çıktı. İndirme bağlantısı Ayarlar › Hakkında'da.
-355|voidreel {v} indirilmeye hazır. Sendeki sürüm {current}.
-356|{name} · OpenCode'dan {n} tema, her birinin açık ve koyu sürümü var
-357|{n} video
-358|Kitaplıkta {n} video
-359|{time} kaldı
+23|GitHub'a hemen sor. Sendeki sürüm voidreel {current}.
+24|Ses
+25|Ses ve altyazılar
+26|Ses: {name}
+27|Uygulamaya dön
+28|Videoya dön
+29|{time} için yer imi ekle
+30|{time} yer imlerine eklendi
+31|Yer imleri
+32|Yer imleri ve zamana git
+33|Yer imleri zaman çizelgesinde görünür. Ctrl+← ve Ctrl+→ aralarında atlar.
+34|Daha parlak
+35|Parlaklık
+36|Kitaplığını oluştur
+37|Video açılamıyor
+38|İptal
+39|İndirmeyi iptal et
+40|İptal edildi
+41|Değiştir…
+42|Güncellemeleri denetle
+43|Güncellemeleri şimdi denetle
+44|Şimdi denetle
+45|Dosyanın hâlâ var olduğunu ve okunabildiğini kontrol et.
+46|Denetleniyor…
+47|Renk temasını ve açık mı koyu mu olacağını seç
+48|İndirmelerin kaydedileceği yeri seç
+49|Kapat
+50|Sırayı kapat
+51|voidreel kapatılıyor…
+52|Renk düzeni
+53|İzlemeye devam et
+54|{name} devam et
+55|Kontrast
+56|voidreel kopyalanıyor…
+57|yt-dlp indirilemedi. {why}
+58|Resimler klasörün bulunamadı
+59|Güncellemeleri denetlemek için GitHub'a ulaşılamadı.
+60|{name} içindeki altyazılar okunamadı
+61|Kare kaydedilemedi
+62|Kare kaydedilemedi: {why}
+63|Çalma listesi kaydedilemedi: {why}
+64|Koyu
+65|Daha koyu
+66|Gecikme {s} sn
+67|Masaüstü kısayolu
+68|Ayrıntılar
+69|Kapat
+70|İndir
+71|İndiriliyor…
+72|İndirmeler
+73|Sıralamak için sürükleyin
+74|Dosyaları ya da bir klasörü pencerenin herhangi bir yerine bırak veya bilgisayarından seç.
+75|Oynatmak için bırak
+76|Tüm klavye kısayolları
+77|Tam ekrandan çık
+78|Dosya
+79|Doldur
+80|Başlat menüsünde bulabilir ya da şimdi açabilirsin.
+81|O sayfadaki video aranıyor…
+82|Aranıyor…
+83|Sığdır
+84|Klasör
+85|Klasörler
+86|Windows'u izle ya da temanın her zaman açık veya koyu sürümünü kullan.
+87|Kare hızı
+88|Tam ekran
+89|Genel
+90|İndirme araçlarını al
+91|YouTube gibi sitelerin gerektirdiği yt-dlp'yi al
+92|Video hazırlanıyor…
+93|Hazırlanıyor…
+94|Zamana git
+95|{time} konumuna git
+96|En iyi H.264 / AAC MP4 oynar
+97|Ok tuşları ve atlama düğmeleri ne kadar atlar. Shift+ok her zaman 30 sn atlar.
+98|Renk tonu
+99|Yükle
+100|Yükleme konumu
+101|voidreel'i yükle
+102|voidreel'in yükleneceği yer
+103|voidreel yükleniyor…
+104|Yalnızca senin için yüklenir. Yönetici izni gerekmez.
+105|Arayüz Rune ile, MIT Lisansı
+106|%0–90'a git
+107|Kalsın
+108|Ekranı açık tut
+109|Pencereyi üstte tut
+110|Klavye
+111|Dil
+112|En büyük
+113|Süre
+114|Daha az renk
+115|Daha az kontrast
+116|Kitaplık
+117|Açık
+118|Bağlantı
+119|Eşleşen altyazıları yükle
+120|Altyazıları otomatik yükleme, boyut ve zamanlama
+121|En uzun
+122|Videolar aranıyor…
+123|{from} noktasından döngü. Bitişi belirlemek için B'ye tekrar bas
+124|Döngü kapalı
+125|Döngü {from} – {to}
+126|İzlemek için yapıldı, beklemek için değil.
+127|Rust ile yapıldı
+128|voidreel'i varsayılan video oynatıcın yap
+129|Mini oynatıcı
+130|Aynala
+131|Mod
+132|Daha fazla renk
+133|Daha fazla kontrast
+134|Sesi kapat
+135|Ad
+136|En yeni
+137|Sonraki / önceki video
+138|Sonraki video
+139|Ses parçası yok
+140|Henüz yer imi yok. Eklemek için Ctrl+B'ye basın.
+141|Klasör yok
+142|yt-dlp için klasör yok.
+143|Henüz klasör yok. Videolarını sakladığın klasörleri ekle.
+144|Artık üstte değil
+145|Eşleşme yok
+146|Eşleşen ayar yok
+147|Altyazı yok. Pencereye bir .srt, .vtt veya .ass dosyası bırak
+148|Video bulunamadı
+149|Burada video yok
+150|Normal hız
+151|Kitaplıkta “{query}” ile eşleşen bir şey yok.
+152|Kapalı
+153|Günde bir kez GitHub'a daha yeni bir voidreel çıkıp çıkmadığını sorar. Seninle ilgili hiçbir şey gönderilmez.
+154|Bağlantı aç
+155|Altyazı eklemeden önce bir video aç
+156|Başlamak için bir video aç
+157|Videoyla aynı ada sahip .srt, .vtt veya .ass dosyasını otomatik aç.
+158|Çalma listesi aç
+159|Sırayı doldurmak için birkaç video ya da bir klasör aç.
+160|Son çökme kaydını aç
+161|Video aç
+162|Videoları aç
+163|Videoları voidreel ile aç
+164|voidreel'i aç
+165|{name} aç
+166|Video açılıyor
+167|Windows'un Varsayılan uygulamalar sayfasını açar, orada seçersin.
+168|YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo ve diğer çoğu siteden ya da bir video dosyası veya yayından bağlantı yapıştır. Şimdi oynat ya da sonra izlemek için indir.
+169|Duraklat
+170|Bu videonun sonunda duraklat
+171|{n} dakika sonra duraklat
+172|Bu videonun sonunda duraklatılacak
+173|{n} dk sonra duraklatılacak
+174|Görüntü
+175|Görüntü sığdırma
+176|Görüntü aynalandı
+177|Görüntü aynalanmadı
+178|Görüntü sola döndürüldü
+179|Görüntü sağa döndürüldü
+180|Görüntü düz
+181|Görüntü baş aşağı
+182|Görüntü: {fit}
+183|Oynat
+184|Bu klasördeki her şeyi gösterilen sırayla oynat
+185|Klasörü oynat
+186|Oynat veya duraklat
+187|Oynatma sırası
+188|Sonraki videoyu oynat
+189|Sesi öne al
+190|Sesi geciktir
+191|{name} oynat
+192|Oynatma
+193|Oynatma konumu
+194|Oynatma hızı
+195|Çalma listesi
+196|Eski oynatıcılar için çalma listesi
+197|Çalma listeleri
+198|Video oynarken altyazıları 0,1 sn erken veya geç göstermek için Z ya da X'e bas.
+199|Önceki / sonraki yer imi
+200|Önceki video
+201|voidreel'i Başlat menüsünün yanı sıra masaüstüne de koyar.
+202|Sıra
+203|Videolar okunuyor… {done} / {n}
+204|Son açılanlar
+205|Kaldır
+206|Sıradan kaldır
+207|{time} konumundaki yer imini kaldır
+208|voidreel kaldırılsın mı?
+209|voidreel kaldırılıyor…
+210|Bir dakikadan uzun bir video yeniden açıldığında kaldığı yerden devam eder.
+211|Tekrarla
+212|Tümünü tekrarla
+213|Tekrar kapalı
+214|Bu videoyu tekrarla
+215|Tekrar: tümü
+216|Tekrar: kapalı
+217|Tekrar: bu video
+218|Yeniden oynat
+219|Rengi sıfırla
+220|Yakınlaştırmayı sıfırla
+221|Kaldığın yerden devam et
+222|Devam etme, otomatik oynatma, atlama süresi ve ses çıkışı
+223|{time} noktasından devam edildi. Baştan başlamak için Home'a bas
+224|Windows ile aynı
+225|Doygunluk
+226|Çalma listesi olarak kaydet
+227|İndirmeleri şuraya kaydet
+228|Kareyi kaydet
+229|Çalma listesini kaydet
+230|Kaydedildi
+231|“{name}” çalma listesi kaydedildi
+232|{name} kaydedildi
+233|“{title}” kaydedildi
+234|Kare kaydediliyor…
+235|Yeniden tara
+236|Klasörleri yeniden tara
+237|Taranıyor… şu ana kadar {n} video bulundu
+238|Ara
+239|Ayarlarda ara
+240|Kitaplıkta ara
+241|Ayarlar
+242|Ayar bölümleri
+243|Kurulum
+244|Kurulum tamamlanamadı
+245|Renk tonunu sola kaydır
+246|Renk tonunu sağa kaydır
+247|Kısayollar
+248|Göster
+249|Klasörde göster
+250|Altyazıları erken göster
+251|Altyazıları geç göster
+252|Karıştır
+253|Karıştırma kapalı
+254|Karıştırma açık
+255|YouTube gibi siteler yt-dlp gerektirir. Bağlantı penceresinde İndirme araçlarını al'ı kullan (Ctrl+U).
+256|Boyut
+257|10 sn atla
+258|30 sn atla
+259|Geri atla
+260|Geri / ileri atla
+261|İleri atla
+262|Atlama süresi
+263|Uyku zamanlayıcısı
+264|Uyku zamanlayıcısı kapalı
+265|Uyku zamanlayıcısı · video sonu
+266|Uyku zamanlayıcısı · {n} dk kaldı
+267|Uyku zamanlayıcısı: duraklatıldı
+268|Daha yavaş / daha hızlı
+269|Sırala
+270|Ses
+271|Ses gecikmesi {d}
+272|Ses önce / sonra
+273|Ses çıkışı
+274|Hız
+275|Hız {rate}
+276|Başlangıç / son
+277|Ana sayfa
+278|Başlatılıyor…
+279|Diğer pencerelerin üstünde kal. Ctrl+T değiştirir; mini oynatıcı (Ctrl+M) her zaman üsttedir.
+280|Bir kare ilerle
+281|Video oynarken Windows'un uykuya geçmesini veya ekranı karartmasını engelle.
+282|İzlemeyi bırak
+283|Bu klasörü izlemeyi bırak
+284|{time} noktasında durdu
+285|Uzat
+286|Altyazı gecikmesi {s} sn
+287|Altyazı boyutu {size}
+288|Altyazı zamanlaması
+289|Altyazılar
+290|Altyazılar kapalı
+291|Altyazılar bu boyuttan başlayarak pencereyle büyür.
+292|Altyazılar: {name}
+293|Sistem
+294|Metin boyutu
+295|Onunla izlediğin için teşekkürler.
+296|O klasörde voidreel'in oynatabileceği video yok.
+297|O klasör kullanılamıyor
+298|Bu bir bağlantı değil. Bağlantılar http:// veya https:// ile başlar.
+299|O bağlantıda voidreel'in oynatabileceği video yok.
+300|voidreel bu çalma listesinde video bulamadı.
+301|İndirme durdu.
+302|İndirilen yt-dlp yayımlanan sağlama toplamıyla eşleşmedi, bu yüzden voidreel onu sildi.
+303|İndirilen yt-dlp çalışmıyor.
+304|Dosya seçici açılamadı. Bunun yerine buraya bir video bırak.
+305|voidreel'in video aradığı klasörler
+306|Tema
+307|Temalar OpenCode'dan, MIT Lisansı, © 2025 opencode
+308|Burada zaten bir yer imi var
+309|İndirmeleri kaydedecek klasör yok. Ayarlar › Kitaplık'tan bir klasör seç.
+310|Bu klasörlerde voidreel'in oynatabileceği video yok. Başka bir klasör ekle ya da yeniden tara.
+311|Bu klasörde voidreel'in oynatabileceği video yok.
+312|Bu işlem voidreel'i, kısayollarını ve Birlikte aç listesindeki yerini kaldırır. Videoların yerinde kalır.
+313|Birkaç saniye sürer.
+314|Zamanlama
+315|Oynat/duraklat
+316|Parça {n}
+317|Tekrar dene
+318|Başka bir dosya ya da H.264 videolu bir MP4 dene.
+319|Döndür
+320|Sola döndür
+321|Sağa döndür
+322|Görüntüyü döndür
+323|1:23, 1:02:03 veya %50 gibi bir zaman yazın.
+324|Yazı tipleri Inter ve OpenMono
+325|Bilinmiyor
+326|Sesi aç
+327|Kitaplıkta bir üst klasöre çık
+328|Sıradaki
+329|Bir üst klasöre çık
+330|Güncelle
+331|voidreel'i güncelle
+332|voidreel güncelleniyor…
+333|yt-dlp güncelleniyor…
+334|Sürüm ve emeği geçenler
+335|Sürüm {v}
+336|Video Windows Media Foundation ile
+337|Video ayrıntıları
+338|Videolar ve klasörler sıraya eklenir. Altyazı dosyaları açık videoya bağlanır.
+339|Videolar ve çalma listeleri
+340|Videolar, çalma listeleri ve altyazılar
+341|Ses düzeyi
+342|İzlenen klasörler
+343|{name} izleniyor
+344|Bir video bittiğinde sıra sonrakine geçer.
+345|Windows voidreel'in kaldırılmasına izin vermedi. voidreel'i kapatıp tekrar dene.
+346|Windows programların nereye kurulacağını bildirmedi.
+347|Evet
+348|En son sürüm sende: voidreel {v}.
+349|Temanı, kitaplığını, izleme geçmişini ve indirme araçlarını.
+350|Yakınlaştır
+351|Yakınlaştır / uzaklaştır
+352|Uzaklaştır
+353|Yakınlaştırma {z}
+354|voidreel geçen sefer beklenmedik şekilde kapandı. Çökme kaydı Ayarlar › Hakkında'da.
+355|voidreel kaldırılamadı
+356|voidreel hazır
+357|voidreel hâlâ açık. Kapatıp tekrar dene.
+358|voidreel kaldırıldı
+359|voidreel {v} çıktı. İndirme bağlantısı Ayarlar › Hakkında'da.
+360|voidreel {v} indirilmeye hazır. Sendeki sürüm {current}.
+361|{name} · OpenCode'dan {n} tema, her birinin açık ve koyu sürümü var
+362|{n} video
+363|Kitaplıkta {n} video
+364|{time} kaldı
