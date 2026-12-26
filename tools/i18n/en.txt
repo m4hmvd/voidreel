@@ -63,6 +63,7 @@ Couldn't save the frame: {why}
 Couldn't save the playlist: {why}
 Dark
 Darker
+Default player
 Delay {s} s
 Desktop shortcut
 Details
@@ -151,6 +152,7 @@ Normal speed
 Nothing in the library matches “{query}”.
 Off
 Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.
+Open Windows settings
 Open a link
 Open a video before adding subtitles
 Open a video to start
@@ -164,6 +166,7 @@ Open videos with voidreel
 Open voidreel
 Open {name}
 Opening video
+Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.
 Opens Windows' Default apps, where you choose it.
 Paste a link from YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo and most other sites, or to a video file or stream. Play it now, or download it to watch later.
 Pause

@@ -237,6 +237,9 @@ fn install_steps(
     wi::write_receipt(&spec, &root)?;
     send(Event::Progress(0.92));
     wi::register(&spec, &root, desktop)?;
+    if file_types {
+        crate::default_app::register(&exe, &video_exts())?;
+    }
     send(Event::Progress(1.0));
     Ok(exe)
 }
@@ -281,8 +284,40 @@ pub(crate) fn uninstall(root: &Path, purge: bool, tx: &Sender<Event>) {
     send(Event::Done(root.to_path_buf()));
 }
 
+/// The extensions voidreel registers itself for.
+fn video_exts() -> Vec<&'static str> {
+    VIDEO_TYPES.iter().map(|(ext, _)| *ext).collect()
+}
+
+/// Lists this installed copy on Windows' Default apps page if it handles videos but isn't
+/// listed yet (installs made before voidreel listed itself there).
+pub(crate) fn list_for_default_apps() {
+    if crate::default_app::registered() {
+        return;
+    }
+    let (Ok(me), Some(root)) = (std::env::current_exe(), installed()) else {
+        return;
+    };
+    if !rune_update::win_install::same_path(me.parent().unwrap_or(&me), &root) {
+        return;
+    }
+    let handles_videos = crate::default_app::opens("mp4");
+    if handles_videos {
+        let _ = crate::default_app::register(&me, &video_exts());
+    }
+}
+
 /// Rune's quiet install and uninstall steps; exits when they're done.
 pub(crate) fn run_quiet() -> ! {
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--uninstall") {
+        let root = args
+            .iter()
+            .position(|a| a == "--root")
+            .and_then(|i| args.get(i + 1))
+            .map(PathBuf::from);
+        crate::default_app::unregister(root.as_deref());
+    }
     rune_update::win_install::run_if_asked_with_product(
         || Some(product(true)),
         || rune::dirs::AppDirs::new(crate::APP_ID).map(|d| d.data().to_path_buf()),
@@ -345,9 +380,7 @@ pub(crate) fn launch(exe: &Path) {
 
 /// Opens Windows' Default apps page, where people can make voidreel their player.
 pub(crate) fn open_default_apps() {
-    let _ = crate::download::quiet("cmd")
-        .args(["/c", "start", "", "ms-settings:defaultapps"])
-        .spawn();
+    crate::default_app::open_settings();
 }
 
 #[cfg(test)]

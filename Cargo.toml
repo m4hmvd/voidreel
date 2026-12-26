@@ -18,6 +18,8 @@ sha2 = "0.10"
 rune-win32 = { git = "https://github.com/anomalyco/rune", rev = "a7d992412fea7099612f56abfa0741921b1bfd36" }
 # The installer: per-user install, Start menu shortcut, Apps & features entry, file types, and
 # a clean uninstall (Rune's own, so it matches what Rune apps do).
+# Rune's registry wrapper, for listing voidreel on Windows' Default apps page.
+rune-core = { git = "https://github.com/anomalyco/rune", rev = "a7d992412fea7099612f56abfa0741921b1bfd36" }
 rune-update = { git = "https://github.com/anomalyco/rune", rev = "a7d992412fea7099612f56abfa0741921b1bfd36", default-features = false, features = ["win-install"] }
 
 [target.'cfg(windows)'.build-dependencies]

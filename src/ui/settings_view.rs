@@ -586,6 +586,26 @@ fn playback(s: &State) -> El {
             ),
         ]))
         .children(sound_output(s))
+        .child(default_player())
+}
+
+/// Making voidreel the player Windows opens videos with. Windows only lets people choose that
+/// themselves, on its Default apps page.
+fn default_player() -> El {
+    col()
+        .w_full()
+        .child(heading(t("Default player"), None))
+        .child(group(vec![setting(
+            "setting-default-player",
+            t("Make voidreel your default video player"),
+            t("Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it."),
+            small_button(
+                "open-default-apps",
+                t("Open Windows settings"),
+                t("Open Windows settings"),
+            )
+            .on_press(|_: &mut State, _: &mut Tx| crate::setup::open_default_apps()),
+        )]))
 }
 
 /// The speakers or headphones videos play through, where Windows lets an app choose.

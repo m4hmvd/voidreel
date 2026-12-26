@@ -2,6 +2,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod crash;
+#[cfg(windows)]
+mod default_app;
 mod download;
 mod i18n;
 mod library;
@@ -2436,6 +2438,9 @@ fn main() {
     }
     #[cfg(windows)]
     rune::set_app_icon_resource(1);
+    // Installs from before 0.2.2 aren't on Windows' Default apps page yet.
+    #[cfg(windows)]
+    setup::list_for_default_apps();
     let spec = AppSpec {
         min_size: Some((380.0, 300.0)),
         fonts: &[

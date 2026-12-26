@@ -141,5 +141,38 @@
     "ru": "У вас последняя версия, voidreel {v}.",
     "ja": "最新バージョンの voidreel {v} を使っています。",
     "tr": "En son sürüm sende: voidreel {v}."
+  },
+  "Default player": {
+    "ar": "المشغّل الافتراضي",
+    "zh": "默认播放器",
+    "es": "Reproductor predeterminado",
+    "fr": "Lecteur par défaut",
+    "de": "Standardplayer",
+    "pt": "Player padrão",
+    "ru": "Проигрыватель по умолчанию",
+    "ja": "既定のプレーヤー",
+    "tr": "Varsayılan oynatıcı"
+  },
+  "Open Windows settings": {
+    "ar": "فتح إعدادات Windows",
+    "zh": "打开 Windows 设置",
+    "es": "Abrir la configuración de Windows",
+    "fr": "Ouvrir les paramètres Windows",
+    "de": "Windows-Einstellungen öffnen",
+    "pt": "Abrir as configurações do Windows",
+    "ru": "Открыть параметры Windows",
+    "ja": "Windows の設定を開く",
+    "tr": "Windows ayarlarını aç"
+  },
+  "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.": {
+    "ar": "يفتح صفحة التطبيقات الافتراضية في Windows عند voidreel. اختر تعيين كافتراضي هناك لفتح كل أنواع الفيديو به.",
+    "zh": "打开 Windows“默认应用”页面中的 voidreel。在那里选择“设置默认值”，即可用它打开所有视频类型。",
+    "es": "Abre la página Aplicaciones predeterminadas de Windows en voidreel. Elige Establecer como predeterminada allí para abrir todos los tipos de vídeo con él.",
+    "fr": "Ouvre la page Applications par défaut de Windows sur voidreel. Choisissez Définir par défaut pour ouvrir tous les types de vidéo avec lui.",
+    "de": "Öffnet die Windows-Seite „Standard-Apps“ bei voidreel. Wähle dort „Als Standard festlegen“, um alle Videotypen damit zu öffnen.",
+    "pt": "Abre a página Aplicativos padrão do Windows no voidreel. Escolha Definir padrão lá para abrir todos os tipos de vídeo com ele.",
+    "ru": "Открывает страницу «Приложения по умолчанию» Windows на voidreel. Выберите там «Установить по умолчанию», чтобы открывать им все типы видео.",
+    "ja": "Windows の［既定のアプリ］ページで voidreel を開きます。そこで［既定に設定］を選ぶと、すべての動画の種類を voidreel で開けます。",
+    "tr": "Windows'un Varsayılan uygulamalar sayfasını voidreel'de açar. Tüm video türlerini onunla açmak için orada Varsayılan olarak ayarla'yı seç."
   }
 }

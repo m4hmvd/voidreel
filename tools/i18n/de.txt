@@ -63,302 +63,305 @@
 63|Playlist konnte nicht gespeichert werden: {why}
 64|Dunkel
 65|Dunkler
-66|Verzögerung {s} s
-67|Desktop-Verknüpfung
-68|Details
-69|Schließen
-70|Herunterladen
-71|Wird heruntergeladen…
-72|Downloads
-73|Zum Umsortieren ziehen
-74|Ziehe Dateien oder einen Ordner irgendwo ins Fenster oder wähle sie auf deinem Computer aus.
-75|Zum Abspielen ablegen
-76|Alle Tastenkürzel
-77|Vollbild beenden
-78|Datei
-79|Füllen
-80|Du findest es im Startmenü – oder öffne es jetzt.
-81|Video auf der Seite wird gesucht…
-82|Wird gesucht…
-83|Einpassen
-84|Ordner
+66|Standardplayer
+67|Verzögerung {s} s
+68|Desktop-Verknüpfung
+69|Details
+70|Schließen
+71|Herunterladen
+72|Wird heruntergeladen…
+73|Downloads
+74|Zum Umsortieren ziehen
+75|Ziehe Dateien oder einen Ordner irgendwo ins Fenster oder wähle sie auf deinem Computer aus.
+76|Zum Abspielen ablegen
+77|Alle Tastenkürzel
+78|Vollbild beenden
+79|Datei
+80|Füllen
+81|Du findest es im Startmenü – oder öffne es jetzt.
+82|Video auf der Seite wird gesucht…
+83|Wird gesucht…
+84|Einpassen
 85|Ordner
-86|Windows folgen oder immer die helle bzw. dunkle Version des Themas verwenden.
-87|Bildrate
-88|Vollbild
-89|Allgemein
-90|Download-Werkzeuge holen
-91|yt-dlp holen, das Seiten wie YouTube brauchen
-92|Video wird vorbereitet…
-93|Wird vorbereitet…
-94|Zu Zeit springen
-95|Zu {time} springen
-96|MP4 mit H.264 / AAC läuft am besten
-97|Wie weit Pfeiltasten und Sprungtasten springen. Umschalt+Pfeil springt immer 30 s.
-98|Farbton
-99|Installieren
-100|Installieren in
-101|voidreel installieren
-102|voidreel installieren in
-103|voidreel wird installiert…
-104|Wird nur für dich installiert. Keine Administratorrechte nötig.
-105|Oberfläche mit Rune, MIT-Lizenz
-106|Zu 0–90 % springen
-107|Behalten
-108|Bildschirm eingeschaltet lassen
-109|Fenster im Vordergrund halten
-110|Tastatur
-111|Sprache
-112|Größte
-113|Länge
-114|Weniger Farbe
-115|Weniger Kontrast
-116|Mediathek
-117|Hell
-118|Link
-119|Passende Untertitel laden
-120|Untertitel automatisch laden, Größe und Timing
-121|Längste
-122|Videos werden gesucht…
-123|Schleife ab {from}. Drücke erneut B, um das Ende festzulegen
-124|Schleife aus
-125|Schleife {from} – {to}
-126|Gemacht zum Schauen, nicht zum Warten.
-127|Mit Rust gemacht
-128|voidreel als Standard-Videoplayer festlegen
-129|Miniplayer
-130|Spiegeln
-131|Modus
-132|Mehr Farbe
-133|Mehr Kontrast
-134|Stumm
-135|Name
-136|Neueste
-137|Nächstes / vorheriges Video
-138|Nächstes Video
-139|Keine Tonspur
-140|Noch keine Lesezeichen. Mit Strg+B setzen Sie eines.
-141|Kein Ordner
-142|Kein Ordner für yt-dlp.
-143|Noch keine Ordner. Füge die Ordner hinzu, in denen du Videos aufbewahrst.
-144|Nicht mehr im Vordergrund
-145|Keine Treffer
-146|Keine passenden Einstellungen
-147|Keine Untertitel. Ziehe eine .srt-, .vtt- oder .ass-Datei ins Fenster
-148|Keine Videos gefunden
-149|Hier sind keine Videos
-150|Normale Geschwindigkeit
-151|Nichts in der Mediathek passt zu „{query}“.
-152|Aus
-153|Fragt einmal am Tag bei GitHub nach, ob es ein neueres voidreel gibt. Es wird nichts über dich gesendet.
-154|Link öffnen
-155|Öffne ein Video, bevor du Untertitel hinzufügst
-156|Öffne ein Video, um zu beginnen
-157|Eine .srt-, .vtt- oder .ass-Datei mit demselben Namen wie das Video automatisch öffnen.
-158|Playlist öffnen
-159|Öffne mehrere Videos oder einen Ordner, um die Warteschlange zu füllen.
-160|Letztes Absturzprotokoll öffnen
-161|Video öffnen
-162|Videos öffnen
-163|Videos mit voidreel öffnen
-164|voidreel öffnen
-165|{name} öffnen
-166|Video wird geöffnet
-167|Öffnet die Standard-Apps von Windows, wo du es auswählst.
-168|Füge einen Link von YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo und den meisten anderen Seiten ein oder zu einer Videodatei oder einem Stream. Jetzt abspielen oder für später herunterladen.
-169|Pause
-170|Am Ende dieses Videos pausieren
-171|In {n} Minuten pausieren
-172|Pause am Ende dieses Videos
-173|Pause in {n} Min.
-174|Bild
-175|Bildanpassung
-176|Bild gespiegelt
-177|Bild nicht gespiegelt
-178|Bild nach links gedreht
-179|Bild nach rechts gedreht
-180|Bild aufrecht
-181|Bild auf dem Kopf
-182|Bild: {fit}
-183|Abspielen
-184|Alles in diesem Ordner in der angezeigten Reihenfolge abspielen
-185|Ordner abspielen
-186|Abspielen oder pausieren
-187|Warteschlange
-188|Nächstes Video abspielen
-189|Ton früher abspielen
-190|Ton später abspielen
-191|{name} abspielen
-192|Wiedergabe
-193|Wiedergabeposition
-194|Wiedergabegeschwindigkeit
-195|Playlist
-196|Playlist für ältere Player
-197|Playlists
-198|Drücke während der Wiedergabe Z oder X, um Untertitel 0,1 s früher oder später zu zeigen.
-199|Vorheriges / nächstes Lesezeichen
-200|Vorheriges Video
-201|voidreel zusätzlich zum Startmenü auf den Desktop legen.
-202|Warteschlange
-203|Videos werden gelesen… {done} von {n}
-204|Zuletzt
-205|Entfernen
-206|Aus der Warteschlange entfernen
-207|Lesezeichen bei {time} entfernen
-208|voidreel entfernen?
-209|voidreel wird entfernt…
-210|Ein Video über einer Minute wird beim erneuten Öffnen an der letzten Stelle fortgesetzt.
-211|Wiederholen
-212|Alle wiederholen
-213|Wiederholung aus
-214|Dieses Video wiederholen
-215|Wiederholen: alle
-216|Wiederholen: aus
-217|Wiederholen: dieses Video
-218|Nochmal
-219|Farbe zurücksetzen
-220|Zoom zurücksetzen
-221|Dort weitermachen, wo du aufgehört hast
-222|Fortsetzen, automatische Wiedergabe, Sprungweite und Tonausgabe
-223|Fortgesetzt bei {time}. Drücke Pos1, um neu zu starten
-224|Wie Windows
-225|Sättigung
-226|Als Playlist speichern
-227|Downloads speichern in
-228|Bild speichern
-229|Playlist speichern
-230|Gespeichert
-231|Playlist „{name}“ gespeichert
-232|{name} gespeichert
-233|„{title}“ gespeichert
-234|Bild wird gespeichert…
-235|Erneut durchsuchen
-236|Ordner erneut durchsuchen
-237|Durchsuche… bisher {n} Videos gefunden
-238|Suchen
-239|Einstellungen durchsuchen
-240|Mediathek durchsuchen
-241|Einstellungen
-242|Einstellungsbereiche
-243|Einrichtung
-244|Die Einrichtung konnte nicht abgeschlossen werden
-245|Farbton nach links
-246|Farbton nach rechts
-247|Tastenkürzel
-248|Anzeigen
-249|Im Ordner anzeigen
-250|Untertitel früher zeigen
-251|Untertitel später zeigen
-252|Zufällig
-253|Zufall aus
-254|Zufall an
-255|Seiten wie YouTube brauchen yt-dlp. Nutze „Download-Werkzeuge holen“ im Link-Fenster (Strg+U).
-256|Größe
-257|10 s springen
-258|30 s springen
-259|Zurückspringen
-260|Zurück / vor
-261|Vorspringen
-262|Sprunglänge
-263|Sleep-Timer
-264|Sleep-Timer aus
-265|Sleep-Timer · Ende des Videos
-266|Sleep-Timer · noch {n} Min.
-267|Sleep-Timer: pausiert
-268|Langsamer / schneller
-269|Sortieren nach
-270|Ton
-271|Tonverzögerung {d}
-272|Ton früher / später
-273|Tonausgabe
-274|Geschwindigkeit
-275|Geschwindigkeit {rate}
-276|Anfang / Ende
-277|Start
-278|Wird gestartet…
-279|Über anderen Fenstern bleiben. Strg+T schaltet um; der Miniplayer (Strg+M) ist immer im Vordergrund.
-280|Ein Bild weiter
-281|Verhindert, dass Windows während der Wiedergabe in den Ruhezustand geht oder abdunkelt.
-282|Nicht mehr beobachten
-283|Diesen Ordner nicht mehr beobachten
-284|Angehalten bei {time}
-285|Strecken
-286|Untertitelverzögerung {s} s
-287|Untertitelgröße {size}
-288|Untertitel-Timing
-289|Untertitel
-290|Untertitel aus
-291|Untertitel wachsen mit dem Fenster, ausgehend von dieser Größe.
-292|Untertitel: {name}
-293|System
-294|Textgröße
-295|Danke, dass du damit geschaut hast.
-296|Dieser Ordner enthält keine Videos, die voidreel abspielen kann.
-297|Dieser Ordner ist nicht verfügbar
-298|Das ist kein Link. Links beginnen mit http:// oder https://.
-299|Dieser Link enthält kein Video, das voidreel abspielen kann.
-300|voidreel findet in dieser Playlist keine Videos.
-301|Der Download wurde angehalten.
-302|Das heruntergeladene yt-dlp passte nicht zu seiner veröffentlichten Prüfsumme, daher hat voidreel es gelöscht.
-303|Das heruntergeladene yt-dlp läuft nicht.
-304|Die Dateiauswahl konnte nicht geöffnet werden. Lege stattdessen ein Video hier ab.
-305|Die Ordner, die voidreel nach Videos durchsucht
-306|Thema
-307|Themen von OpenCode, MIT-Lizenz, © 2025 opencode
-308|Hier gibt es schon ein Lesezeichen
-309|Kein Ordner zum Speichern von Downloads. Wähle einen unter Einstellungen › Mediathek.
-310|Diese Ordner enthalten keine Videos, die voidreel abspielen kann. Füge einen anderen Ordner hinzu oder suche erneut.
-311|Dieser Ordner enthält keine Videos, die voidreel abspielen kann.
-312|Entfernt voidreel, seine Verknüpfungen und seinen Eintrag in „Öffnen mit“. Deine Videos bleiben, wo sie sind.
-313|Das dauert nur ein paar Sekunden.
-314|Timing
-315|Wiedergabe umschalten
-316|Spur {n}
-317|Erneut versuchen
-318|Probiere eine andere Datei oder eine MP4 mit H.264-Video.
-319|Drehen
-320|Nach links drehen
-321|Nach rechts drehen
-322|Bild drehen
-323|Geben Sie eine Zeit wie 1:23, 1:02:03 oder 50% ein.
-324|Gesetzt in Inter und OpenMono
-325|Unbekannt
-326|Ton an
-327|Bibliothek: einen Ordner nach oben
-328|Als Nächstes
-329|Einen Ordner nach oben
-330|Aktualisieren
-331|voidreel aktualisieren
-332|voidreel wird aktualisiert…
-333|yt-dlp wird aktualisiert …
-334|Version und Mitwirkende
-335|Version {v}
-336|Video über Windows Media Foundation
-337|Videodetails
-338|Videos und Ordner kommen in die Warteschlange. Untertitel werden dem offenen Video zugeordnet.
-339|Videos und Playlists
-340|Videos, Playlists und Untertitel
-341|Lautstärke
-342|Beobachtete Ordner
-343|{name} wird beobachtet
-344|Wenn ein Video endet, geht die Warteschlange zum nächsten.
-345|Windows hat das Entfernen von voidreel verhindert. Schließe voidreel und versuche es erneut.
-346|Windows hat nicht angegeben, wohin Programme gehören.
-347|Ja
-348|Du hast die neueste Version, voidreel {v}.
-349|Dein Design, deine Bibliothek, dein Verlauf und die Download-Werkzeuge.
-350|Vergrößern
-351|Vergrößern / verkleinern
-352|Verkleinern
-353|Zoom {z}
-354|voidreel wurde beim letzten Mal unerwartet beendet. Einstellungen › Info enthält das Absturzprotokoll.
-355|voidreel konnte nicht entfernt werden
-356|voidreel ist bereit
-357|voidreel ist noch geöffnet. Schließe es und versuche es erneut.
-358|voidreel wurde entfernt
-359|voidreel {v} ist da. Den Download findest du unter Einstellungen › Info.
-360|voidreel {v} steht zum Download bereit. Du hast {current}.
-361|{name} · {n} Themen von OpenCode, jeweils in Hell und Dunkel
-362|{n} Videos
-363|{n} Videos in der Mediathek
-364|Noch {time}
+86|Ordner
+87|Windows folgen oder immer die helle bzw. dunkle Version des Themas verwenden.
+88|Bildrate
+89|Vollbild
+90|Allgemein
+91|Download-Werkzeuge holen
+92|yt-dlp holen, das Seiten wie YouTube brauchen
+93|Video wird vorbereitet…
+94|Wird vorbereitet…
+95|Zu Zeit springen
+96|Zu {time} springen
+97|MP4 mit H.264 / AAC läuft am besten
+98|Wie weit Pfeiltasten und Sprungtasten springen. Umschalt+Pfeil springt immer 30 s.
+99|Farbton
+100|Installieren
+101|Installieren in
+102|voidreel installieren
+103|voidreel installieren in
+104|voidreel wird installiert…
+105|Wird nur für dich installiert. Keine Administratorrechte nötig.
+106|Oberfläche mit Rune, MIT-Lizenz
+107|Zu 0–90 % springen
+108|Behalten
+109|Bildschirm eingeschaltet lassen
+110|Fenster im Vordergrund halten
+111|Tastatur
+112|Sprache
+113|Größte
+114|Länge
+115|Weniger Farbe
+116|Weniger Kontrast
+117|Mediathek
+118|Hell
+119|Link
+120|Passende Untertitel laden
+121|Untertitel automatisch laden, Größe und Timing
+122|Längste
+123|Videos werden gesucht…
+124|Schleife ab {from}. Drücke erneut B, um das Ende festzulegen
+125|Schleife aus
+126|Schleife {from} – {to}
+127|Gemacht zum Schauen, nicht zum Warten.
+128|Mit Rust gemacht
+129|voidreel als Standard-Videoplayer festlegen
+130|Miniplayer
+131|Spiegeln
+132|Modus
+133|Mehr Farbe
+134|Mehr Kontrast
+135|Stumm
+136|Name
+137|Neueste
+138|Nächstes / vorheriges Video
+139|Nächstes Video
+140|Keine Tonspur
+141|Noch keine Lesezeichen. Mit Strg+B setzen Sie eines.
+142|Kein Ordner
+143|Kein Ordner für yt-dlp.
+144|Noch keine Ordner. Füge die Ordner hinzu, in denen du Videos aufbewahrst.
+145|Nicht mehr im Vordergrund
+146|Keine Treffer
+147|Keine passenden Einstellungen
+148|Keine Untertitel. Ziehe eine .srt-, .vtt- oder .ass-Datei ins Fenster
+149|Keine Videos gefunden
+150|Hier sind keine Videos
+151|Normale Geschwindigkeit
+152|Nichts in der Mediathek passt zu „{query}“.
+153|Aus
+154|Fragt einmal am Tag bei GitHub nach, ob es ein neueres voidreel gibt. Es wird nichts über dich gesendet.
+155|Windows-Einstellungen öffnen
+156|Link öffnen
+157|Öffne ein Video, bevor du Untertitel hinzufügst
+158|Öffne ein Video, um zu beginnen
+159|Eine .srt-, .vtt- oder .ass-Datei mit demselben Namen wie das Video automatisch öffnen.
+160|Playlist öffnen
+161|Öffne mehrere Videos oder einen Ordner, um die Warteschlange zu füllen.
+162|Letztes Absturzprotokoll öffnen
+163|Video öffnen
+164|Videos öffnen
+165|Videos mit voidreel öffnen
+166|voidreel öffnen
+167|{name} öffnen
+168|Video wird geöffnet
+169|Öffnet die Windows-Seite „Standard-Apps“ bei voidreel. Wähle dort „Als Standard festlegen“, um alle Videotypen damit zu öffnen.
+170|Öffnet die Standard-Apps von Windows, wo du es auswählst.
+171|Füge einen Link von YouTube, TikTok, Instagram, X, Facebook, Reddit, Vimeo und den meisten anderen Seiten ein oder zu einer Videodatei oder einem Stream. Jetzt abspielen oder für später herunterladen.
+172|Pause
+173|Am Ende dieses Videos pausieren
+174|In {n} Minuten pausieren
+175|Pause am Ende dieses Videos
+176|Pause in {n} Min.
+177|Bild
+178|Bildanpassung
+179|Bild gespiegelt
+180|Bild nicht gespiegelt
+181|Bild nach links gedreht
+182|Bild nach rechts gedreht
+183|Bild aufrecht
+184|Bild auf dem Kopf
+185|Bild: {fit}
+186|Abspielen
+187|Alles in diesem Ordner in der angezeigten Reihenfolge abspielen
+188|Ordner abspielen
+189|Abspielen oder pausieren
+190|Warteschlange
+191|Nächstes Video abspielen
+192|Ton früher abspielen
+193|Ton später abspielen
+194|{name} abspielen
+195|Wiedergabe
+196|Wiedergabeposition
+197|Wiedergabegeschwindigkeit
+198|Playlist
+199|Playlist für ältere Player
+200|Playlists
+201|Drücke während der Wiedergabe Z oder X, um Untertitel 0,1 s früher oder später zu zeigen.
+202|Vorheriges / nächstes Lesezeichen
+203|Vorheriges Video
+204|voidreel zusätzlich zum Startmenü auf den Desktop legen.
+205|Warteschlange
+206|Videos werden gelesen… {done} von {n}
+207|Zuletzt
+208|Entfernen
+209|Aus der Warteschlange entfernen
+210|Lesezeichen bei {time} entfernen
+211|voidreel entfernen?
+212|voidreel wird entfernt…
+213|Ein Video über einer Minute wird beim erneuten Öffnen an der letzten Stelle fortgesetzt.
+214|Wiederholen
+215|Alle wiederholen
+216|Wiederholung aus
+217|Dieses Video wiederholen
+218|Wiederholen: alle
+219|Wiederholen: aus
+220|Wiederholen: dieses Video
+221|Nochmal
+222|Farbe zurücksetzen
+223|Zoom zurücksetzen
+224|Dort weitermachen, wo du aufgehört hast
+225|Fortsetzen, automatische Wiedergabe, Sprungweite und Tonausgabe
+226|Fortgesetzt bei {time}. Drücke Pos1, um neu zu starten
+227|Wie Windows
+228|Sättigung
+229|Als Playlist speichern
+230|Downloads speichern in
+231|Bild speichern
+232|Playlist speichern
+233|Gespeichert
+234|Playlist „{name}“ gespeichert
+235|{name} gespeichert
+236|„{title}“ gespeichert
+237|Bild wird gespeichert…
+238|Erneut durchsuchen
+239|Ordner erneut durchsuchen
+240|Durchsuche… bisher {n} Videos gefunden
+241|Suchen
+242|Einstellungen durchsuchen
+243|Mediathek durchsuchen
+244|Einstellungen
+245|Einstellungsbereiche
+246|Einrichtung
+247|Die Einrichtung konnte nicht abgeschlossen werden
+248|Farbton nach links
+249|Farbton nach rechts
+250|Tastenkürzel
+251|Anzeigen
+252|Im Ordner anzeigen
+253|Untertitel früher zeigen
+254|Untertitel später zeigen
+255|Zufällig
+256|Zufall aus
+257|Zufall an
+258|Seiten wie YouTube brauchen yt-dlp. Nutze „Download-Werkzeuge holen“ im Link-Fenster (Strg+U).
+259|Größe
+260|10 s springen
+261|30 s springen
+262|Zurückspringen
+263|Zurück / vor
+264|Vorspringen
+265|Sprunglänge
+266|Sleep-Timer
+267|Sleep-Timer aus
+268|Sleep-Timer · Ende des Videos
+269|Sleep-Timer · noch {n} Min.
+270|Sleep-Timer: pausiert
+271|Langsamer / schneller
+272|Sortieren nach
+273|Ton
+274|Tonverzögerung {d}
+275|Ton früher / später
+276|Tonausgabe
+277|Geschwindigkeit
+278|Geschwindigkeit {rate}
+279|Anfang / Ende
+280|Start
+281|Wird gestartet…
+282|Über anderen Fenstern bleiben. Strg+T schaltet um; der Miniplayer (Strg+M) ist immer im Vordergrund.
+283|Ein Bild weiter
+284|Verhindert, dass Windows während der Wiedergabe in den Ruhezustand geht oder abdunkelt.
+285|Nicht mehr beobachten
+286|Diesen Ordner nicht mehr beobachten
+287|Angehalten bei {time}
+288|Strecken
+289|Untertitelverzögerung {s} s
+290|Untertitelgröße {size}
+291|Untertitel-Timing
+292|Untertitel
+293|Untertitel aus
+294|Untertitel wachsen mit dem Fenster, ausgehend von dieser Größe.
+295|Untertitel: {name}
+296|System
+297|Textgröße
+298|Danke, dass du damit geschaut hast.
+299|Dieser Ordner enthält keine Videos, die voidreel abspielen kann.
+300|Dieser Ordner ist nicht verfügbar
+301|Das ist kein Link. Links beginnen mit http:// oder https://.
+302|Dieser Link enthält kein Video, das voidreel abspielen kann.
+303|voidreel findet in dieser Playlist keine Videos.
+304|Der Download wurde angehalten.
+305|Das heruntergeladene yt-dlp passte nicht zu seiner veröffentlichten Prüfsumme, daher hat voidreel es gelöscht.
+306|Das heruntergeladene yt-dlp läuft nicht.
+307|Die Dateiauswahl konnte nicht geöffnet werden. Lege stattdessen ein Video hier ab.
+308|Die Ordner, die voidreel nach Videos durchsucht
+309|Thema
+310|Themen von OpenCode, MIT-Lizenz, © 2025 opencode
+311|Hier gibt es schon ein Lesezeichen
+312|Kein Ordner zum Speichern von Downloads. Wähle einen unter Einstellungen › Mediathek.
+313|Diese Ordner enthalten keine Videos, die voidreel abspielen kann. Füge einen anderen Ordner hinzu oder suche erneut.
+314|Dieser Ordner enthält keine Videos, die voidreel abspielen kann.
+315|Entfernt voidreel, seine Verknüpfungen und seinen Eintrag in „Öffnen mit“. Deine Videos bleiben, wo sie sind.
+316|Das dauert nur ein paar Sekunden.
+317|Timing
+318|Wiedergabe umschalten
+319|Spur {n}
+320|Erneut versuchen
+321|Probiere eine andere Datei oder eine MP4 mit H.264-Video.
+322|Drehen
+323|Nach links drehen
+324|Nach rechts drehen
+325|Bild drehen
+326|Geben Sie eine Zeit wie 1:23, 1:02:03 oder 50% ein.
+327|Gesetzt in Inter und OpenMono
+328|Unbekannt
+329|Ton an
+330|Bibliothek: einen Ordner nach oben
+331|Als Nächstes
+332|Einen Ordner nach oben
+333|Aktualisieren
+334|voidreel aktualisieren
+335|voidreel wird aktualisiert…
+336|yt-dlp wird aktualisiert …
+337|Version und Mitwirkende
+338|Version {v}
+339|Video über Windows Media Foundation
+340|Videodetails
+341|Videos und Ordner kommen in die Warteschlange. Untertitel werden dem offenen Video zugeordnet.
+342|Videos und Playlists
+343|Videos, Playlists und Untertitel
+344|Lautstärke
+345|Beobachtete Ordner
+346|{name} wird beobachtet
+347|Wenn ein Video endet, geht die Warteschlange zum nächsten.
+348|Windows hat das Entfernen von voidreel verhindert. Schließe voidreel und versuche es erneut.
+349|Windows hat nicht angegeben, wohin Programme gehören.
+350|Ja
+351|Du hast die neueste Version, voidreel {v}.
+352|Dein Design, deine Bibliothek, dein Verlauf und die Download-Werkzeuge.
+353|Vergrößern
+354|Vergrößern / verkleinern
+355|Verkleinern
+356|Zoom {z}
+357|voidreel wurde beim letzten Mal unerwartet beendet. Einstellungen › Info enthält das Absturzprotokoll.
+358|voidreel konnte nicht entfernt werden
+359|voidreel ist bereit
+360|voidreel ist noch geöffnet. Schließe es und versuche es erneut.
+361|voidreel wurde entfernt
+362|voidreel {v} ist da. Den Download findest du unter Einstellungen › Info.
+363|voidreel {v} steht zum Download bereit. Du hast {current}.
+364|{name} · {n} Themen von OpenCode, jeweils in Hell und Dunkel
+365|{n} Videos
+366|{n} Videos in der Mediathek
+367|Noch {time}

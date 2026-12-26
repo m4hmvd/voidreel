@@ -105,6 +105,7 @@ pub(super) const AR: &[(&str, &str)] = &[
     ),
     ("Dark", "داكن"),
     ("Darker", "أغمق"),
+    ("Default player", "المشغّل الافتراضي"),
     ("Delay {s} s", "تأخير {s} ث"),
     ("Desktop shortcut", "اختصار على سطح المكتب"),
     ("Details", "التفاصيل"),
@@ -247,6 +248,7 @@ pub(super) const AR: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "مرة يوميًا، اسأل GitHub إن كان قد صدر إصدار أحدث من voidreel. لا يُرسَل أي شيء عنك.",
     ),
+    ("Open Windows settings", "فتح إعدادات Windows"),
     ("Open a link", "فتح رابط"),
     (
         "Open a video before adding subtitles",
@@ -272,6 +274,10 @@ pub(super) const AR: &[(&str, &str)] = &[
     ("Open voidreel", "افتح voidreel"),
     ("Open {name}", "فتح {name}"),
     ("Opening video", "جارٍ فتح الفيديو"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "يفتح صفحة التطبيقات الافتراضية في Windows عند voidreel. اختر تعيين كافتراضي هناك لفتح كل أنواع الفيديو به.",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "يفتح «التطبيقات الافتراضية» في Windows لتختاره هناك.",
@@ -709,6 +715,7 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ),
     ("Dark", "深色"),
     ("Darker", "更暗"),
+    ("Default player", "默认播放器"),
     ("Delay {s} s", "延迟 {s} 秒"),
     ("Desktop shortcut", "桌面快捷方式"),
     ("Details", "详细信息"),
@@ -848,6 +855,7 @@ pub(super) const ZH: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "每天询问一次 GitHub 是否有更新的 voidreel。不会发送任何关于你的信息。",
     ),
+    ("Open Windows settings", "打开 Windows 设置"),
     ("Open a link", "打开链接"),
     (
         "Open a video before adding subtitles",
@@ -870,6 +878,10 @@ pub(super) const ZH: &[(&str, &str)] = &[
     ("Open voidreel", "打开 voidreel"),
     ("Open {name}", "打开 {name}"),
     ("Opening video", "正在打开视频"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "打开 Windows“默认应用”页面中的 voidreel。在那里选择“设置默认值”，即可用它打开所有视频类型。",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "打开 Windows 的“默认应用”，在那里选择它。",
@@ -1310,6 +1322,7 @@ pub(super) const ES: &[(&str, &str)] = &[
     ),
     ("Dark", "Oscuro"),
     ("Darker", "Menos brillo"),
+    ("Default player", "Reproductor predeterminado"),
     ("Delay {s} s", "Retraso {s} s"),
     ("Desktop shortcut", "Acceso directo en el escritorio"),
     ("Details", "Detalles"),
@@ -1455,6 +1468,7 @@ pub(super) const ES: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "Una vez al día, pregunta a GitHub si hay un voidreel más nuevo. No se envía nada sobre ti.",
     ),
+    ("Open Windows settings", "Abrir la configuración de Windows"),
     ("Open a link", "Abrir un enlace"),
     (
         "Open a video before adding subtitles",
@@ -1480,6 +1494,10 @@ pub(super) const ES: &[(&str, &str)] = &[
     ("Open voidreel", "Abrir voidreel"),
     ("Open {name}", "Abrir {name}"),
     ("Opening video", "Abriendo vídeo"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "Abre la página Aplicaciones predeterminadas de Windows en voidreel. Elige Establecer como predeterminada allí para abrir todos los tipos de vídeo con él.",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "Abre Aplicaciones predeterminadas de Windows, donde puedes elegirlo.",
@@ -1959,6 +1977,7 @@ pub(super) const FR: &[(&str, &str)] = &[
     ),
     ("Dark", "Sombre"),
     ("Darker", "Plus sombre"),
+    ("Default player", "Lecteur par défaut"),
     ("Delay {s} s", "Décalage {s} s"),
     ("Desktop shortcut", "Raccourci sur le bureau"),
     ("Details", "Détails"),
@@ -2110,6 +2129,7 @@ pub(super) const FR: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "Une fois par jour, demande à GitHub si une version plus récente de voidreel est sortie. Rien vous concernant n'est envoyé.",
     ),
+    ("Open Windows settings", "Ouvrir les paramètres Windows"),
     ("Open a link", "Ouvrir un lien"),
     (
         "Open a video before adding subtitles",
@@ -2138,6 +2158,10 @@ pub(super) const FR: &[(&str, &str)] = &[
     ("Open voidreel", "Ouvrir voidreel"),
     ("Open {name}", "Ouvrir {name}"),
     ("Opening video", "Ouverture de la vidéo"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "Ouvre la page Applications par défaut de Windows sur voidreel. Choisissez Définir par défaut pour ouvrir tous les types de vidéo avec lui.",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "Ouvre les Applications par défaut de Windows, où vous le choisissez.",
@@ -2626,6 +2650,7 @@ pub(super) const DE: &[(&str, &str)] = &[
     ),
     ("Dark", "Dunkel"),
     ("Darker", "Dunkler"),
+    ("Default player", "Standardplayer"),
     ("Delay {s} s", "Verzögerung {s} s"),
     ("Desktop shortcut", "Desktop-Verknüpfung"),
     ("Details", "Details"),
@@ -2768,6 +2793,7 @@ pub(super) const DE: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "Fragt einmal am Tag bei GitHub nach, ob es ein neueres voidreel gibt. Es wird nichts über dich gesendet.",
     ),
+    ("Open Windows settings", "Windows-Einstellungen öffnen"),
     ("Open a link", "Link öffnen"),
     (
         "Open a video before adding subtitles",
@@ -2790,6 +2816,10 @@ pub(super) const DE: &[(&str, &str)] = &[
     ("Open voidreel", "voidreel öffnen"),
     ("Open {name}", "{name} öffnen"),
     ("Opening video", "Video wird geöffnet"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "Öffnet die Windows-Seite „Standard-Apps“ bei voidreel. Wähle dort „Als Standard festlegen“, um alle Videotypen damit zu öffnen.",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "Öffnet die Standard-Apps von Windows, wo du es auswählst.",
@@ -3284,6 +3314,7 @@ pub(super) const PT: &[(&str, &str)] = &[
     ),
     ("Dark", "Escuro"),
     ("Darker", "Mais escuro"),
+    ("Default player", "Player padrão"),
     ("Delay {s} s", "Atraso {s} s"),
     ("Desktop shortcut", "Atalho na área de trabalho"),
     ("Details", "Detalhes"),
@@ -3429,6 +3460,7 @@ pub(super) const PT: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "Uma vez por dia, pergunta ao GitHub se há um voidreel mais novo. Nada sobre você é enviado.",
     ),
+    ("Open Windows settings", "Abrir as configurações do Windows"),
     ("Open a link", "Abrir um link"),
     (
         "Open a video before adding subtitles",
@@ -3454,6 +3486,10 @@ pub(super) const PT: &[(&str, &str)] = &[
     ("Open voidreel", "Abrir o voidreel"),
     ("Open {name}", "Abrir {name}"),
     ("Opening video", "Abrindo vídeo"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "Abre a página Aplicativos padrão do Windows no voidreel. Escolha Definir padrão lá para abrir todos os tipos de vídeo com ele.",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "Abre os Aplicativos padrão do Windows, onde você o escolhe.",
@@ -3918,6 +3954,7 @@ pub(super) const RU: &[(&str, &str)] = &[
     ),
     ("Dark", "Тёмная"),
     ("Darker", "Темнее"),
+    ("Default player", "Проигрыватель по умолчанию"),
     ("Delay {s} s", "Задержка {s} с"),
     ("Desktop shortcut", "Ярлык на рабочем столе"),
     ("Details", "Подробности"),
@@ -4060,6 +4097,7 @@ pub(super) const RU: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "Раз в день спрашивать у GitHub, не вышла ли новая версия voidreel. Никаких данных о вас не отправляется.",
     ),
+    ("Open Windows settings", "Открыть параметры Windows"),
     ("Open a link", "Открыть ссылку"),
     (
         "Open a video before adding subtitles",
@@ -4082,6 +4120,10 @@ pub(super) const RU: &[(&str, &str)] = &[
     ("Open voidreel", "Открыть voidreel"),
     ("Open {name}", "Открыть {name}"),
     ("Opening video", "Открытие видео"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "Открывает страницу «Приложения по умолчанию» Windows на voidreel. Выберите там «Установить по умолчанию», чтобы открывать им все типы видео.",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "Откроет «Приложения по умолчанию» в Windows, где его можно выбрать.",
@@ -4543,6 +4585,7 @@ pub(super) const JA: &[(&str, &str)] = &[
     ),
     ("Dark", "ダーク"),
     ("Darker", "暗く"),
+    ("Default player", "既定のプレーヤー"),
     ("Delay {s} s", "遅延 {s} 秒"),
     ("Desktop shortcut", "デスクトップのショートカット"),
     ("Details", "詳細"),
@@ -4691,6 +4734,7 @@ pub(super) const JA: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "1 日に 1 回、新しい voidreel が出ていないか GitHub に確認します。あなたに関する情報は送信されません。",
     ),
+    ("Open Windows settings", "Windows の設定を開く"),
     ("Open a link", "リンクを開く"),
     (
         "Open a video before adding subtitles",
@@ -4713,6 +4757,10 @@ pub(super) const JA: &[(&str, &str)] = &[
     ("Open voidreel", "voidreel を開く"),
     ("Open {name}", "{name} を開く"),
     ("Opening video", "動画を開いています"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "Windows の［既定のアプリ］ページで voidreel を開きます。そこで［既定に設定］を選ぶと、すべての動画の種類を voidreel で開けます。",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "Windows の「既定のアプリ」を開きます。そこで選んでください。",
@@ -5186,6 +5234,7 @@ pub(super) const TR: &[(&str, &str)] = &[
     ),
     ("Dark", "Koyu"),
     ("Darker", "Daha koyu"),
+    ("Default player", "Varsayılan oynatıcı"),
     ("Delay {s} s", "Gecikme {s} sn"),
     ("Desktop shortcut", "Masaüstü kısayolu"),
     ("Details", "Ayrıntılar"),
@@ -5325,6 +5374,7 @@ pub(super) const TR: &[(&str, &str)] = &[
         "Once a day, ask GitHub whether a newer voidreel is out. Nothing about you is sent.",
         "Günde bir kez GitHub'a daha yeni bir voidreel çıkıp çıkmadığını sorar. Seninle ilgili hiçbir şey gönderilmez.",
     ),
+    ("Open Windows settings", "Windows ayarlarını aç"),
     ("Open a link", "Bağlantı aç"),
     (
         "Open a video before adding subtitles",
@@ -5347,6 +5397,10 @@ pub(super) const TR: &[(&str, &str)] = &[
     ("Open voidreel", "voidreel'i aç"),
     ("Open {name}", "{name} aç"),
     ("Opening video", "Video açılıyor"),
+    (
+        "Opens Windows' Default apps page at voidreel. Choose Set default there to open every video type with it.",
+        "Windows'un Varsayılan uygulamalar sayfasını voidreel'de açar. Tüm video türlerini onunla açmak için orada Varsayılan olarak ayarla'yı seç.",
+    ),
     (
         "Opens Windows' Default apps, where you choose it.",
         "Windows'un Varsayılan uygulamalar sayfasını açar, orada seçersin.",
